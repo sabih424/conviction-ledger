@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Label clusters</title>
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    :root { --ink: #142c33; --muted: #52686b; --line: #d4ddda; --teal: #006b56; }
+    body { margin: 0; background: #f6f7f3; color: var(--ink); font: 15px/1.5 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+    header { background: #102e34; color: white; padding: 14px 4%; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    header strong { font: bold 20px Georgia, serif; margin-right: auto; }
+    progress { width: 180px; accent-color: #a3e5c7; }
+    main { width: min(1120px, 92%); margin: 24px auto 170px; }
+    h1 { font: normal 32px/1.2 Georgia, serif; margin: 0 0 4px; }
+    p { margin: 6px 0; color: var(--muted); }
+    .panel { background: white; border: 1px solid var(--line); border-radius: 12px; margin-top: 16px; padding: 16px 20px; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { text-align: left; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .n { text-align: right; }
+    a { color: var(--teal); }
+    blockquote { margin: 10px 0; padding: 2px 14px; border-left: 3px solid #90bdad; overflow-wrap: anywhere; }
+    button, select, input { font: inherit; padding: 9px 14px; border: 1px solid #bfcfca; border-radius: 7px; background: white; color: inherit; }
+    button { cursor: pointer; }
+    button:disabled { opacity: 0.45; cursor: default; }
+    button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: white; }
+    #bar { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid var(--line); padding: 12px 4%; }
+    #bar div { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    #note { flex: 1; min-width: 160px; }
+    #status { min-height: 22px; font-size: 14px; margin: 6px 0 0; }
+    summary { cursor: pointer; font-weight: 600; }
+  </style>
+  <header>
+    <strong>Label clusters</strong>
+    <span id="count"></span><progress id="meter" value="0" max="1" aria-label="Labeled"></progress>
+  </header>
+  <main>
+    <details id="guide" class="panel" open>
+      <summary>How to decide</summary>
+      <p><b>Real:</b> at least three of these people each chose to buy shares on the open market.</p>
+      <p><b>Not real:</b> fewer than three did. These don't count: shares sold by the company (offering, IPO, private deal), conversions, pay or automatic plans, unlisted funds, or one decision reported by several people.</p>
+      <p><b>Can't tell:</b> the filings don't settle it. Open them before choosing this. A guess is worse than "can't tell".</p>
+      <p>Worth checking: do all buyers have the same price and day? Does the price match the market that day? What do the notes about the trade say?</p>
+    </details>
+    <section id="cluster" hidden>
+      <div class="panel">
+        <p id="position"></p>
+        <h1 id="title"></h1>
+        <p id="facts"></p>
+        <table>
+          <thead><tr><th>Buyer</th><th>Role</th><th>Traded</th><th>Filed</th><th class="n">Shares</th><th class="n">Price</th><th class="n">Value</th><th>Filing</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="panel"><h2 style="font-size: 17px; margin: 0">Footnotes</h2><div id="notes"></div></div>
+    </section>
+  </main>
+  <div id="bar">
+    <div>
+      <button id="back">←</button>
+      <button data-label="real">1 · Real</button>
+      <button data-label="not real">2 · Not real</button>
+      <button data-label="unsure">3 · Can't tell</button>
+      <select id="reason" aria-label="Reason it is not real">
+        <option value="">Why not real?</option>
+        <option>company offering or IPO</option>
+        <option>private or negotiated deal</option>
+        <option>conversion or compensation</option>
+        <option>reinvestment or purchase plan</option>
+        <option>unlisted fund at a set price</option>
+        <option>one decision, several filers</option>
+        <option>data error</option>
+        <option>other</option>
+      </select>
+      <input id="note" placeholder="Short note (optional)" aria-label="Note" maxlength="2000" />
+      <button id="save">Save and next</button>
+      <button id="forward">→</button>
+      <button id="skip">Next unlabeled</button>
+    </div>
+    <p id="status" role="status"></p>
+  </div>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const choices = [...document.querySelectorAll("[data-label]")];
+    const money = (v) => Number(v).toLocaleString("en-US", { style: "currency", currency: "USD" });
+    let queue = [], at = 0, choice = "", saving = false;
+    function el(tag, text, cls) {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      if (cls) node.className = cls;
+      return node;
+    }
+    function choose(label) {
+      choice = label;
+      choices.forEach((b) => b.setAttribute("aria-pressed", b.dataset.label === label));
+      $("reason").hidden = label !== "not real";
+      $("save").disabled = !label;
+      $("status").textContent = "";
+    }
+    function show(i) {
+      at = Math.max(0, Math.min(queue.length - 1, i));
+      const c = queue[at];
+      const done = queue.filter((q) => q.answer).length;
+      $("count").textContent = `${done} of ${queue.length} labeled`;
+      $("meter").max = queue.length;
+      $("meter").value = done;
+      $("position").textContent = `Cluster ${at + 1} of ${queue.length}`;
+      $("title").textContent = `${c.company} (${c.ticker})`;
+      $("facts").textContent = `Filed ${c.filing_date} · ${c.buyers} buyers · ${money(c.reported_value)}`;
+      const notes = new Map();
+      $("rows").replaceChildren(
+        ...[...c.rows]
+          .sort((a, b) => a.owner.localeCompare(b.owner) || a.traded.localeCompare(b.traded))
+          .map((r) => {
+            for (const [kind, list] of [["trade", r.trade_notes], ["other", r.other_notes]])
+              for (const text of list) {
+                const key = `${kind}|${text}`;
+                if (!notes.has(key)) notes.set(key, { kind, text, owners: new Set() });
+                notes.get(key).owners.add(r.owner);
+              }
+            const tr = document.createElement("tr");
+            const link = el("a", "Open ↗");
+            link.href = `https://www.sec.gov/Archives/edgar/data/${Number(c.issuer_cik)}/${r.accession.replaceAll("-", "")}/${r.accession}-index.html`;
+            link.target = "_blank";
+            link.rel = "noopener";
+            const cell = document.createElement("td");
+            cell.append(link);
+            tr.append(el("td", r.owner), el("td", r.role), el("td", r.traded), el("td", r.filed),
+              el("td", Number(r.shares).toLocaleString("en-US"), "n"), el("td", "$" + r.price, "n"), el("td", money(r.value), "n"), cell);
+            return tr;
+          }),
+      );
+      const list = [...notes.values()].sort((a, b) => (a.kind === "trade" ? 0 : 1) - (b.kind === "trade" ? 0 : 1));
+      $("notes").replaceChildren(
+        ...(list.length ? list.map((n) => {
+          const quote = document.createElement("blockquote");
+          quote.append(el("b", n.kind === "trade" ? "About the trade" : "About holdings or ownership"), el("p", n.text), el("small", [...n.owners].join(", ")));
+          return quote;
+        }) : [el("p", "No footnotes on these purchases.")]),
+      );
+      $("reason").value = c.answer?.reason || "";
+      $("note").value = c.answer?.note || "";
+      choose(c.answer?.label || "");
+      $("back").disabled = at === 0;
+      $("forward").disabled = at === queue.length - 1;
+      $("cluster").hidden = false;
+      window.scrollTo(0, 0);
+    }
+    function nextOpen() {
+      for (let k = 1; k <= queue.length; k++) {
+        const i = (at + k) % queue.length;
+        if (!queue[i].answer) return show(i);
+      }
+      show(at);
+      $("status").textContent = "Every cluster is labeled.";
+    }
+    async function save() {
+      if (!choice || saving) return;
+      if (choice === "not real" && !$("reason").value) {
+        $("status").textContent = "Choose why it is not real.";
+        return $("reason").focus();
+      }
+      saving = true;
+      const c = queue[at];
+      const answer = { label: choice, reason: choice === "not real" ? $("reason").value : "", note: $("note").value };
+      try {
+        const response = await fetch("/label", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: c.id, ...answer }),
+        });
+        if (!response.ok) throw Error();
+        c.answer = answer;
+        nextOpen();
+      } catch {
+        $("status").textContent = "Not saved. Is the labeling server still running?";
+      } finally {
+        saving = false;
+      }
+    }
+    choices.forEach((b) => (b.onclick = () => choose(b.dataset.label)));
+    $("save").onclick = save;
+    $("back").onclick = () => show(at - 1);
+    $("forward").onclick = () => show(at + 1);
+    $("skip").onclick = nextOpen;
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || !queue.length) return;
+      if (e.key === "Enter" && (e.target === $("note") || e.target === document.body)) return save();
+      if (["INPUT", "SELECT"].includes(e.target.tagName)) return;
+      if ("123".includes(e.key)) choose(choices[e.key - 1].dataset.label);
+      if (e.key === "ArrowLeft") show(at - 1);
+      if (e.key === "ArrowRight") show(at + 1);
+    });
+    fetch("/queue").then((r) => r.json()).then((q) => {
+      queue = q;
+      const first = q.findIndex((c) => !c.answer);
+      show(first < 0 ? 0 : first);
+    }).catch(() => ($("status").textContent = "Could not load the clusters."));
+  </script>
+</html>

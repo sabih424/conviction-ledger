@@ -92,6 +92,21 @@ excerpts with original SEC complete-submission files saved under the same filena
 Each command exits nonzero on disagreement. See [the validation notes](VALIDATION.md)
 for source examples and the version change.
 
+### Measure accuracy by hand
+
+```sh
+python -m pip install -r server-requirements.txt
+python -m ledger.label
+python -m ledger.label --score
+```
+
+The first `ledger.label` command serves a local page at `http://127.0.0.1:8792` that shows one cluster
+at a time from the SEC archives in `data/`. A person marks it real, not real or can't tell. A fixed
+random sample of 100 comes first, then every other cluster that looks suspicious. Only
+the random sample estimates precision, and `--score` gives no figure until all 100 are
+labeled. Answers are saved in `labels/`, tied to the rule version and exact rows.
+This measures how many published clusters are real, not how many real ones were missed.
+
 ## Run the backend
 
 Use a fresh PostgreSQL database with a role that can create tables and views.
