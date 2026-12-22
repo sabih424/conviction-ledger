@@ -1,0 +1,159 @@
+<SEC-HEADER>0001079973-25-000529.hdr.sgml : 20250328
+<ACCEPTANCE-DATETIME>20250328175027
+ACCESSION NUMBER:		0001079973-25-000529
+FILED AS OF DATE:		20250328
+</SEC-HEADER>
+<DOCUMENT>
+<TYPE>4
+<SEQUENCE>1
+<FILENAME>ownership.xml
+<TEXT>
+<XML>
+<?xml version="1.0"?>
+<ownershipDocument>
+
+    <schemaVersion>X0508</schemaVersion>
+
+    <documentType>4</documentType>
+
+    <periodOfReport>2025-03-26</periodOfReport>
+
+    <notSubjectToSection16>0</notSubjectToSection16>
+
+    <issuer>
+        <issuerCik>0001799191</issuerCik>
+        <issuerName>Oncology Institute, Inc.</issuerName>
+        <issuerTradingSymbol>TOI</issuerTradingSymbol>
+    </issuer>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0001891107</rptOwnerCik>
+            <rptOwnerName>Virnich Daniel</rptOwnerName>
+        </reportingOwnerId>
+            <reportingOwnerRelationship>
+            <isDirector>0</isDirector>
+            <isOfficer>1</isOfficer>
+            <isTenPercentOwner>0</isTenPercentOwner>
+            <isOther>0</isOther>
+            <officerTitle>Chief Executive Officer</officerTitle>
+            <otherText></otherText>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <aff10b5One>0</aff10b5One>
+
+    <nonDerivativeTable>
+        <nonDerivativeTransaction>
+            <securityTitle>
+                <value>Common Stock</value>
+            </securityTitle>
+            <transactionDate>
+                <value>2025-03-26</value>
+            </transactionDate>
+            <deemedExecutionDate></deemedExecutionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>P</transactionCode>
+                <equitySwapInvolved>0</equitySwapInvolved>
+                <footnoteId id="F1"/>
+                <footnoteId id="F2"/>
+            </transactionCoding>
+            <transactionTimeliness></transactionTimeliness>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>22640</value>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <value>1.0417</value>
+                    <footnoteId id="F3"/>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>A</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>724363</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>D</value>
+                </directOrIndirectOwnership>
+            </ownershipNature>
+        </nonDerivativeTransaction>
+    </nonDerivativeTable>
+
+    <derivativeTable>
+        <derivativeTransaction>
+            <securityTitle>
+                <value>Common Warrant</value>
+                <footnoteId id="F1"/>
+            </securityTitle>
+            <conversionOrExercisePrice>
+                <value>1.1980</value>
+            </conversionOrExercisePrice>
+            <transactionDate>
+                <value>2025-03-26</value>
+            </transactionDate>
+            <deemedExecutionDate></deemedExecutionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>P</transactionCode>
+                <equitySwapInvolved>0</equitySwapInvolved>
+                <footnoteId id="F1"/>
+                <footnoteId id="F2"/>
+            </transactionCoding>
+            <transactionTimeliness></transactionTimeliness>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>11320</value>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <value>0.1250</value>
+                    <footnoteId id="F3"/>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>A</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <exerciseDate>
+                <value>2025-03-26</value>
+                <footnoteId id="F4"/>
+            </exerciseDate>
+            <expirationDate>
+                <value>2030-03-26</value>
+            </expirationDate>
+            <underlyingSecurity>
+                <underlyingSecurityTitle>
+                    <value>Common Stock</value>
+                </underlyingSecurityTitle>
+                <underlyingSecurityShares>
+                    <value>11320</value>
+                </underlyingSecurityShares>
+            </underlyingSecurity>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>11320</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>D</value>
+                </directOrIndirectOwnership>
+            </ownershipNature>
+        </derivativeTransaction>
+    </derivativeTable>
+
+    <footnotes>
+        <footnote id="F1">Represents securities purchased in a private placement transaction directly from the Company pursuant to a Securities Purchase Agreement, dated March 24, 2025 (the &quot;Private Placement&quot;). Pursuant to the terms of the Securities Purchase Agreement, the Company issued the reporting person Private Placement units consisting of two shares of the Company's common stock (&quot;Common Stock&quot;) and a common warrant (&quot;Common Warrant&quot;) to purchase one share of Common Stock (the &quot;Private Placement Unit&quot;).</footnote>
+        <footnote id="F2">The issuance of the securities to the reporting person pursuant to the Private Placement was approved by the Company's board of directors and was deemed an exempt transaction pursuant to Rule 16b-3 of the Securities Exchange Act of 1934, as amended (the &quot;Exchange Act&quot;).</footnote>
+        <footnote id="F3">Each Private Placement Unit was purchased at a price of $2.2084 per unit, with a cost per share of Common Stock of $1.0417 and a cost per Common Warrant of $0.1250.</footnote>
+        <footnote id="F4">The reporting person may not exercise any portion of a Common Warrant to the extent that the reporting person would beneficially own more than 9.99% of the number of shares of Common Stock outstanding immediately prior to or after giving effect to such exercise, as such percentage ownership is determined in accordance with Section 13(d) under the Exchange Act.</footnote>
+    </footnotes>
+
+</ownershipDocument>
+</XML>
+</TEXT>
+</DOCUMENT>

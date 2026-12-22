@@ -1,0 +1,1147 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>__BRAND__ · Form 4 research</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' fill='%23102e34' rx='6'/%3E%3Cpath fill='%23a3e5c7' d='M1 9l16-8 16 8-16 8zM1 17l5-2.5L17 20l11-5.5 5 2.5-16 8zM1 25l5-2.5L17 28l11-5.5 5 2.5-16 8z'/%3E%3C/svg%3E"
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    :root {
+      --ink: #142c33;
+      --muted: #52686b;
+      --line: #d4ddda;
+      --teal: #006b56;
+      --pale: #e1f3eb;
+    }
+    body {
+      margin: 0;
+      background: #f6f7f3;
+      font:
+        15px/1.5 system-ui,
+        sans-serif;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    header {
+      background: #102e34;
+      color: white;
+    }
+    nav,
+    main {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+    nav,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    nav {
+      min-height: 74px;
+      padding: 12px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font:
+        bold 23px Georgia,
+        serif;
+      letter-spacing: -0.6px;
+    }
+    nav a {
+      display: inline-block;
+      color: #bcd2d3;
+      text-decoration: none;
+      padding: 8px 14px;
+      font-size: 14px;
+    }
+    nav a[aria-current],
+    nav a:hover {
+      color: white;
+      background: #25494e;
+      border-radius: 6px;
+    }
+    main {
+      margin: 38px auto 60px;
+    }
+    section {
+      margin-bottom: 32px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font:
+        normal clamp(36px, 5vw, 52px)/1.12 Georgia,
+        serif;
+      letter-spacing: -1.8px;
+      margin: 7px 0 12px;
+    }
+    h2 {
+      font-size: 19px;
+      letter-spacing: -0.5px;
+    }
+    p,
+    small {
+      color: var(--muted);
+    }
+    .kicker {
+      font: bold 12px/1.4 monospace;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: var(--teal);
+    }
+    .panel {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-top: 22px;
+      overflow: hidden;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) 2.4fr;
+      align-items: center;
+      padding: 22px 0;
+    }
+    #monitor .stats {
+      grid-template-columns: repeat(3, 1fr) 1.6fr;
+    }
+    #monitor .grid {
+      grid-template-columns: 1.1fr 3fr 0.6fr 1.65fr 24px;
+    }
+    #monitor .grid > :nth-child(3)::after {
+      content: "";
+    }
+    #meter {
+      width: 100%;
+      accent-color: var(--teal);
+      height: 14px;
+    }
+    #monitorStatus {
+      margin-top: 14px;
+      font-size: 13px;
+    }
+    #windowPanel {
+      padding: 18px 22px;
+    }
+    #windowPanel summary {
+      font-weight: 600;
+    }
+    #windowPanel summary::after {
+      content: "Show days +";
+      color: var(--teal);
+      font-size: 13px;
+    }
+    #windowPanel[open] summary::after {
+      content: "Hide days −";
+    }
+    #windowPanel p {
+      font-size: 14px;
+      margin: 12px 0;
+    }
+    #windowDays {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+      gap: 12px;
+    }
+    #windowDays progress {
+      display: block;
+      width: 100%;
+      height: 12px;
+      accent-color: var(--teal);
+    }
+    #windowDays small {
+      font-size: 12px;
+    }
+    #monitor .detail a {
+      display: inline-block;
+      margin-top: 8px;
+    }
+    #monitor .detail .row span {
+      overflow-wrap: anywhere;
+      min-width: 0;
+    }
+    #monitor .detail small {
+      display: block;
+      margin-top: 12px;
+    }
+    #monitor .detail .row strong {
+      max-width: 100%;
+    }
+    .stat {
+      padding: 0 24px;
+      border-right: 1px solid var(--line);
+      display: grid;
+      gap: 4px;
+    }
+    .stat b {
+      font:
+        normal clamp(24px, 3vw, 40px) Georgia,
+        serif;
+      letter-spacing: -1px;
+    }
+    .stat small {
+      font-size: 13px;
+    }
+    .chart {
+      padding: 0 24px;
+    }
+    #bars {
+      display: flex;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      font-size: 14px;
+      color: inherit;
+      border: 1px solid #bfcfca;
+      background: white;
+      border-radius: 7px;
+      padding: 9px 13px;
+    }
+    button,
+    summary,
+    select {
+      cursor: pointer;
+    }
+    a {
+      color: var(--teal);
+    }
+    button:hover,
+    summary:hover {
+      background: #f2f7f4;
+    }
+    button:disabled {
+      opacity: 0.48;
+      cursor: default;
+    }
+    button.primary,
+    button[aria-pressed="true"] {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+    #bars button {
+      padding: 0;
+      background: transparent;
+      color: var(--muted);
+      border: 0;
+      flex: 1;
+      display: grid;
+      justify-items: center;
+      align-content: end;
+      height: 90px;
+      font-size: 11px;
+      gap: 3px;
+    }
+    #bars i {
+      background: #90bdad;
+      width: 80%;
+      border-radius: 3px 3px 0 0;
+    }
+    #bars button:is(:hover, [aria-pressed="true"]) i {
+      background: var(--teal);
+    }
+    .tag {
+      color: var(--teal);
+      background: var(--pale);
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .tools {
+      margin: 32px 0 14px;
+    }
+    .tools .row {
+      gap: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.3fr 3.1fr 1fr 1.5fr 25px;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 22px;
+    }
+    .grid > * {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .grid > :nth-child(4) {
+      text-align: right;
+    }
+    .label {
+      background: #eef2ef;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    summary {
+      list-style: none;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary strong {
+      margin-right: 10px;
+    }
+    summary span:last-child {
+      font-size: 20px;
+      text-align: center;
+      color: var(--teal);
+    }
+    details[open] summary span:last-child {
+      transform: rotate(45deg);
+    }
+    details,
+    .bottom {
+      border-top: 1px solid var(--line);
+    }
+    .detail {
+      padding: 18px 24px;
+      background: #f6faf8;
+      overflow-wrap: anywhere;
+    }
+    .detail .row {
+      padding: 8px 0;
+      font-size: 14px;
+      border-bottom: 1px solid #e0e8e3;
+    }
+    .bottom {
+      padding: 15px 22px;
+    }
+    .box {
+      padding: 24px;
+    }
+    .box p,
+    .detail p {
+      margin-top: 8px;
+      max-width: 80ch;
+    }
+    blockquote {
+      margin: 14px 0;
+      padding: 4px 16px;
+      border-left: 3px solid #90bdad;
+      color: var(--muted);
+    }
+    .event {
+      margin-top: 20px;
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      text-align: right;
+      font-size: 14px;
+    }
+    th,
+    td {
+      padding: 12px 6px;
+      border-bottom: 1px solid var(--line);
+    }
+    tr.selected {
+      background: var(--pale);
+    }
+    footer {
+      margin-top: 30px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    @media (max-width: 820px) {
+      .stats,
+      #monitor .stats {
+        grid-template-columns: repeat(3, 1fr);
+        row-gap: 20px;
+      }
+      .stat {
+        padding: 0 12px;
+      }
+      .chart {
+        grid-column: 1/-1;
+        padding: 0 12px;
+      }
+      .stat:nth-child(3) {
+        border: 0;
+      }
+      .grid,
+      #monitor .grid {
+        grid-template-columns: 1fr 1fr 22px;
+        gap: 4px;
+        padding: 12px;
+        font-size: 14px;
+      }
+      .grid > :nth-child(2) {
+        grid-column: 1/3;
+        grid-row: 1;
+      }
+      .grid > :nth-child(3) {
+        grid-column: 1;
+        grid-row: 3;
+      }
+      .grid > :nth-child(3):after {
+        content: " buyers";
+      }
+      .grid > :nth-child(5) {
+        grid-column: 3;
+        grid-row: 1/3;
+      }
+      .label {
+        display: none;
+      }
+      .box,
+      .detail {
+        padding: 15px;
+      }
+      nav a {
+        padding: 8px 6px;
+        font-size: 13px;
+      }
+      main {
+        margin-top: 24px;
+      }
+      .tools input {
+        width: 100%;
+      }
+      .tools .row {
+        width: 100%;
+      }
+    }
+  </style>
+  <header>
+    <nav>
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <path
+            fill="#a3e5c7"
+            d="M1 9l16-8 16 8-16 8zM1 17l5-2.5L17 20l11-5.5 5 2.5-16 8zM1 25l5-2.5L17 28l11-5.5 5 2.5-16 8z"
+          /></svg
+        >__BRAND__
+      </div>
+      <div>
+        <a href="#explore">Explore</a
+        ><a id="monitorTab" href="#monitor" hidden>SEC monitor</a
+        ><a href="#replay">Filing replay</a><a href="#method">Methodology</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section id="explore">
+      <div class="kicker">2025 archive &nbsp; / &nbsp; SEC Form 4</div>
+      <div class="row">
+        <h1>Insider purchase clusters</h1>
+        <button class="primary" id="launch">Replay a filing sequence →</button>
+      </div>
+      <p>
+        Three or more officers or directors reporting at least $100,000 combined
+        within 14 calendar days.
+      </p>
+      <div class="panel stats">
+        <div class="stat">
+          <small>Form 4s screened</small><b id="count"></b>
+        </div>
+        <div class="stat">
+          <small>Candidate clusters</small><b id="total"></b>
+        </div>
+        <div class="stat"><small>Issuers</small><b id="issuers"></b></div>
+        <div class="chart">
+          <div class="row">
+            <small>Clusters by filing month</small
+            ><small id="monthLabel"></small>
+          </div>
+          <div id="bars"></div>
+        </div>
+      </div>
+      <div class="row tools">
+        <h2 id="heading" aria-live="polite"></h2>
+        <div class="row">
+          <input
+            id="search"
+            type="search"
+            aria-label="Find issuer"
+            placeholder="Ticker, company or CIK"
+          />
+          <select id="sort" aria-label="Sort clusters">
+            <option value="recent">Newest first</option>
+            <option value="size">Largest value</option>
+            <option value="buyers">Most buyers</option>
+          </select>
+          <button id="reset">Reset</button>
+        </div>
+      </div>
+      <div class="panel" style="margin: 0">
+        <div class="grid label">
+          <span>Filing date</span><span>Issuer</span><span>Buyers</span
+          ><span>Reported value</span><span></span>
+        </div>
+        <div id="list"></div>
+        <div class="bottom row">
+          <small id="range"></small>
+          <div>
+            <button id="prev">← Previous</button>
+            <button id="next">Next →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="monitor" hidden>
+      <div class="kicker" id="monitorMode">SEC EDGAR / Filing day</div>
+      <div class="row">
+        <h1>Filing monitor</h1>
+        <div class="row">
+          <select id="filingDay" aria-label="Filing day"></select>
+          <button class="primary" id="reloadDay">Refresh</button>
+        </div>
+      </div>
+      <p>
+        Original Form 4 filings and amendments. A qualifying purchase alone does
+        not establish an insider cluster.
+      </p>
+      <p id="monitorStatus" role="status"></p>
+      <div id="dayResults" hidden>
+        <div class="panel stats">
+          <div class="stat">
+            <small>Filings parsed</small><b id="fileCount"></b>
+          </div>
+          <div class="stat">
+            <small>With purchases¹</small><b id="buyCount"></b>
+          </div>
+          <div class="stat">
+            <small>Amendments</small><b id="amendCount"></b>
+          </div>
+          <div class="chart">
+            <div class="row">
+              <small>Daily index coverage</small><strong id="ratio"></strong>
+            </div>
+            <progress
+              id="meter"
+              aria-label="Daily index coverage"
+              value="0"
+              max="1"
+            ></progress>
+            <small id="coverageText"></small>
+          </div>
+        </div>
+        <details id="windowPanel" class="panel">
+          <summary class="row" id="windowSummary"></summary>
+          <p id="windowRange"></p>
+          <div id="windowDays"></div>
+          <p>
+            Each day compares unique filings against the SEC index. Missing
+            weekday indexes, including possible holidays, stay unverified. Full
+            filing coverage does not rule out late trades or corrections.
+          </p>
+        </details>
+        <div class="row tools">
+          <h2 id="matches" aria-live="polite"></h2>
+          <div class="row">
+            <input
+              id="filingQuery"
+              type="search"
+              placeholder="Ticker, owner or accession"
+              aria-label="Search filings"
+            />
+            <select id="filingType" aria-label="Filter filing type">
+              <option value="all">All filings</option>
+              <option value="purchases">Qualifying purchases</option>
+              <option value="amendments">Amendments</option>
+            </select>
+            <button id="clearFilings">Reset</button>
+          </div>
+        </div>
+        <div class="panel" style="margin: 0">
+          <div class="grid label">
+            <span>Accepted (ET)</span><span>Issuer</span><span>Form</span
+            ><span>Screen result</span><span></span>
+          </div>
+          <div id="filings"></div>
+          <div class="bottom row">
+            <small id="filingRange"></small>
+            <div>
+              <button id="earlierPage">← Previous</button>
+              <button id="laterPage">Next →</button>
+            </div>
+          </div>
+        </div>
+        <footer>
+          ¹ Filings with at least one qualifying Table I purchase. Counts are by
+          accession, not reporting person. Amendments are held for review.
+          Coverage compares parsed accessions against the selected SEC daily
+          index, not the historical study.
+        </footer>
+      </div>
+    </section>
+    <section id="replay" hidden>
+      <div class="kicker">Original XML &nbsp; / &nbsp; Selected cases</div>
+      <h1>Filing replay</h1>
+      <p>
+        Step through three filings in EDGAR acceptance order. Compare a
+        candidate with a private placement.
+      </p>
+      <div class="panel box">
+        <div class="row">
+          <div>
+            <button id="SCHW">SCHW</button> <button id="TOI">TOI</button>
+          </div>
+          <div>
+            <button id="back">← Back</button>
+            <button class="primary" id="advance">Next filing →</button>
+          </div>
+        </div>
+        <div id="sequence" aria-live="polite"></div>
+      </div>
+      <footer>
+        Acceptance is a disclosure proxy, not the exact moment a filing became
+        publicly accessible. All times Eastern (Toronto).
+      </footer>
+    </section>
+    <section id="method" hidden>
+      <div class="kicker">Study design &nbsp; / &nbsp; 2025</div>
+      <h1>What counts as a cluster?</h1>
+      <div class="panel box">
+        <h2>Purchase screen</h2>
+        <p id="funnel"></p>
+        <p>
+          We keep direct, positively priced purchases of common or ordinary
+          equity reported by a single officer or director. We screen linked
+          notes for private transactions and offerings. We check trade-specific
+          notes for dividend reinvestment and compensation programs, ignoring
+          notes attached only to the balance held afterwards. We hold out
+          plan-flagged filings and amendments. A missing flag is not proof of
+          discretion.
+        </p>
+        <p id="contrast"></p>
+      </div>
+      <div class="panel box">
+        <h2>Check the published evidence</h2>
+        <p>
+          Recount distinct buyers, check transaction windows and filing dates,
+          add the reported values and look for reused rows. This runs on the
+          included data. It cannot verify intent or detect missing SEC filings.
+        </p>
+        <p>
+          <button class="primary" id="verify">Check all candidates</button>
+          <button id="export">Download evidence JSON</button>
+        </p>
+        <p id="result" role="status"></p>
+        <details style="margin-top: 16px; overflow-wrap: anywhere">
+          <summary style="padding: 12px 0">
+            Source archives and SHA-256 digests
+          </summary>
+          <p>
+            Run <code>python -m ledger.verify --archives data</code> with the
+            four ZIPs to reproduce the report and independently replay the
+            windows.
+          </p>
+          <div id="sources"></div>
+        </details>
+      </div>
+      <div class="panel box">
+        <h2>Threshold sensitivity</h2>
+        <p>
+          One rule changes at a time. Counts are descriptive, not investment
+          returns.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Buyers</th>
+              <th>Days</th>
+              <th>Floor</th>
+              <th>Clusters</th>
+              <th>Issuers</th>
+            </tr>
+          </thead>
+          <tbody id="rules"></tbody>
+        </table>
+      </div>
+      <div class="panel box">
+        <h2>How to read the archive</h2>
+        <p>
+          We group disclosures by filing date, count distinct reporting CIKs
+          within transaction-date windows and stop reusing trade dates through
+          each qualifying window’s end. Late filings can complete earlier
+          windows. The four SEC archives have no prior-year warm-up and provide
+          dates, not acceptance times.
+        </p>
+        <p>
+          Bulk prices can be rounded. Values assume USD and use reported shares
+          × price. We have not verified every venue, security, currency or buyer
+          relationship. These candidates are not recommendations or evidence of
+          outperformance.
+        </p>
+        <p>
+          <a
+            href="https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets"
+            target="_blank"
+            rel="noopener"
+            >SEC quarterly archives ↗</a
+          >
+          ·
+          <a
+            href="https://www.sec.gov/about/forms/form4.pdf"
+            target="_blank"
+            rel="noopener"
+            >Form 4 instructions ↗</a
+          >
+        </p>
+      </div>
+    </section>
+    <footer id="archiveFooter">
+      Historical research only · Not a live feed or investment advice.
+      <a href="#method">Review the limitations</a>
+    </footer>
+  </main>
+  <script type="application/json" id="data">
+    __STUDY__
+  </script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const data = JSON.parse($("data").textContent),
+      all = data.baseline,
+      n = data.filings_and_coverage;
+    const fmt = (v) =>
+      Number(v).toLocaleString("en-US", { maximumFractionDigits: 6 });
+    const usd = (v) =>
+      Number(v).toLocaleString("en-US", { style: "currency", currency: "USD" });
+    function esc(v) {
+      const node = document.createElement("span");
+      node.textContent = v;
+      return node.innerHTML;
+    }
+    function link(cik, a) {
+      if (!/^\d+$/.test(cik) || !/^\d{10}-\d\d-\d{6}$/.test(a))
+        return "No link";
+      return `<a target="_blank" rel="noopener" href="https://www.sec.gov/Archives/edgar/data/${Number(cik)}/${a.replaceAll("-", "")}/${a}-index.html">Form 4 ↗</a>`;
+    }
+    const hasMonitor = Boolean(data.monitor_api || data.monitor);
+    $("monitorTab").hidden = !hasMonitor;
+    function route() {
+      const tab =
+        ["#replay", "#method"].includes(location.hash) ||
+        (hasMonitor && location.hash === "#monitor")
+          ? location.hash
+          : "#explore";
+      document
+        .querySelectorAll("section")
+        .forEach((el) => (el.hidden = "#" + el.id !== tab));
+      document.querySelectorAll("nav a").forEach((a) => {
+        if (a.hash === tab) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+      });
+      $("archiveFooter").hidden = tab === "#monitor";
+      if (tab === "#monitor") loadDay();
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", route);
+    $("launch").onclick = () => (location.hash = "replay");
+    $("count").textContent = fmt(n.original_form_4);
+    $("total").textContent = all.length;
+    $("issuers").textContent = new Set(all.map((s) => s.issuer_cik)).size;
+    let month = "",
+      page = 0;
+    const months = Object.entries(data.baseline_by_filing_month),
+      peak = Math.max(...months.map((m) => m[1]));
+    const monthName = (m) =>
+      new Date(m + "-01T12:00:00").toLocaleString("en-US", { month: "short" });
+    for (const [m, count] of months) {
+      const b = document.createElement("button");
+      b.innerHTML = `${count}<i style="height:${(count / peak) * 50}px"></i>${monthName(m)}`;
+      b.setAttribute("aria-label", `Filter ${monthName(m)}: ${count} clusters`);
+      b.onclick = () => {
+        month = month === m ? "" : m;
+        refresh();
+      };
+      $("bars").append(b);
+    }
+    function item(s) {
+      const detail = s.rows
+        .map(
+          (r) =>
+            `<div class="row"><strong>${esc(r.owner)}</strong><span>Traded ${esc(r.traded)}</span><span>Filed ${esc(r.filed)}</span><span>${usd(r.value)}</span>${link(s.issuer_cik, r.accession)}</div>`,
+        )
+        .join("");
+      return `<details><summary class="grid"><span>${esc(s.filing_date)}</span><span><strong>${esc(s.ticker)}</strong>${esc(s.company)}</span><span>${s.buyers}</span><b>${usd(s.reported_value)}</b><span>+</span></summary><div class="detail"><small>CIK ${esc(s.issuer_cik)} · ${s.rows.length} qualifying purchase rows</small>${detail}<p>Estimates from quarterly data. See the original filings for prices and context.</p></div></details>`;
+    }
+    function refresh(p = 0) {
+      page = p;
+      [...$("bars").children].forEach((b, i) =>
+        b.setAttribute("aria-pressed", months[i][0] === month),
+      );
+      $("monthLabel").textContent = month
+        ? monthName(month) + " selected"
+        : "Full year";
+      const q = $("search").value.trim().toLowerCase();
+      const rows = all.filter(
+        (s) =>
+          s.filing_date.startsWith(month) &&
+          [s.company, s.ticker, s.issuer_cik].some((v) =>
+            v.toLowerCase().includes(q),
+          ),
+      );
+      const key = { size: "reported_value", buyers: "buyers" }[$("sort").value];
+      rows.sort(
+        (a, b) =>
+          (key ? b[key] - a[key] : 0) ||
+          b.filing_date.localeCompare(a.filing_date),
+      );
+      const start = page * 12,
+        batch = rows.slice(start, start + 12);
+      $("heading").textContent =
+        `${rows.length} candidate${rows.length === 1 ? "" : "s"}`;
+      $("list").innerHTML =
+        batch.map(item).join("") ||
+        '<p class="box">No matches. Try a different issuer or reset the filters.</p>';
+      $("range").textContent = rows.length
+        ? `${start + 1}–${start + batch.length} of ${rows.length}`
+        : "No results";
+      $("prev").disabled = !page;
+      $("next").disabled = start + 12 >= rows.length;
+    }
+    $("search").oninput = $("sort").onchange = () => refresh();
+    $("reset").onclick = () => {
+      month = $("search").value = "";
+      $("sort").value = "recent";
+      refresh();
+    };
+    for (const [id, d] of [
+      ["next", 1],
+      ["prev", -1],
+    ])
+      $(id).onclick = () => {
+        refresh(page + d);
+        $("heading").scrollIntoView();
+      };
+    let ticker = "SCHW",
+      step = 1;
+    function replay() {
+      const rows = data.cases[ticker].slice(0, step),
+        last = rows.at(-1);
+      const buys = rows.filter((r) => r.reason === "candidate");
+      const status = last.trigger
+        ? "Candidate detected"
+        : buys.length
+          ? "Waiting for more buyers"
+          : "Excluded · private placement";
+      $("back").disabled = step === 1;
+      $("advance").textContent = step === 3 ? "Restart ↺" : "Next filing →";
+      for (const t of Object.keys(data.cases))
+        $(t).setAttribute("aria-pressed", t === ticker);
+      $("sequence").innerHTML =
+        `<div class="row event"><h2>${esc(last.company)}</h2><span class="tag">${status}</span></div>
+ <p>Filing ${step} of 3 · ${buys.length} eligible ${buys.length === 1 ? "buyer" : "buyers"} · ${usd(buys.reduce((v, r) => v + Number(r.value), 0))} eligible value</p>` +
+        rows
+          .map(
+            (
+              r,
+            ) => `<div class="event"><div class="row"><strong>${esc(r.owner)} · ${esc(r.role)}</strong><b>${usd(r.value)}</b></div>
+ <p>Accepted ${esc(r.filed)} at ${esc(r.at)} · ${link(r.issuer, r.accession)}</p>
+ <p>Traded ${esc(r.traded)} · ${fmt(r.shares)} shares at $${esc(r.price)} · ${esc(r.reason)}</p>
+ ${r.note ? `<blockquote>${esc(r.note)}</blockquote>` : ""}</div>`,
+          )
+          .join("");
+    }
+    for (const t of Object.keys(data.cases))
+      $(t).onclick = () => {
+        ticker = t;
+        step = 1;
+        replay();
+      };
+    $("back").onclick = () => {
+      step--;
+      replay();
+    };
+    $("advance").onclick = () => {
+      step = (step % 3) + 1;
+      replay();
+    };
+    $("funnel").textContent =
+      `Of ${fmt(n.original_form_4)} original Form 4s, ${fmt(n.filings_with_table_i_p)} included a Table I purchase code. ${fmt(n.candidate_filings)} filings contributed eligible rows. Code P includes both open-market and private purchases.`;
+    $("contrast").textContent =
+      `${data.rule_version}: ${data.episodes_before_note_screens} candidates before note checks, ${data.episodes_before_offering_screen} after private purchase checks, ${data.episodes_before_program_screen} after offering checks and ${all.length} after reinvestment and compensation checks.`;
+    $("sources").innerHTML = data.sources
+      .map((s) => `<p>${esc(s.archive)}<br><code>${esc(s.sha256)}</code></p>`)
+      .join("");
+    $("export").onclick = () => {
+      const { cases, monitor, monitor_api, ...report } = data;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob([JSON.stringify(report, null, 2)], {
+          type: "application/json",
+        }),
+      );
+      a.download = "study-2025.json";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+    function verifyRows() {
+      const used = new Set(),
+        filings = new Set();
+      const base = data.thresholds.find(
+        (r) => r.buyers === 3 && r.days === 14 && r.floor === 100000,
+      );
+      if (
+        !all.length ||
+        base.episodes !== all.length ||
+        base.issuers !== new Set(all.map((s) => s.issuer_cik)).size ||
+        months.some(
+          ([m, n]) =>
+            all.filter((s) => s.filing_date.startsWith(m)).length !== n,
+        )
+      )
+        throw Error();
+      for (const s of all) {
+        const dates = s.rows.map((r) => Date.parse(r.traded));
+        const values = [s.reported_value, ...s.rows.map((r) => r.value)];
+        // Scale decimal strings to the same precision; never round per row.
+        if (values.some((v) => !/^\d+(\.\d+)?$/.test(v))) throw Error();
+        const scale = Math.max(
+          ...values.map((v) => (v.split(".")[1] || "").length),
+        );
+        const [total, ...amounts] = values.map((v) => {
+          const [whole, fraction = ""] = v.split(".");
+          return BigInt(whole + fraction.padEnd(scale, "0"));
+        });
+        if (
+          s.buyers < 3 ||
+          new Set(s.rows.map((r) => r.owner_cik)).size !== s.buyers ||
+          Math.max(...dates) - Math.min(...dates) >= 14 * 86400000 ||
+          Math.max(...s.rows.map((r) => Date.parse(r.filed))) !==
+            Date.parse(s.filing_date) ||
+          total < 100000n * 10n ** BigInt(scale) ||
+          amounts.reduce((a, b) => a + b, 0n) !== total
+        )
+          throw Error();
+        s.rows.forEach((r, i) => {
+          const key = `${r.accession}:${r.row}`;
+          if (
+            used.has(key) ||
+            !r.owner_cik ||
+            !r.accession ||
+            !r.row ||
+            !Number.isFinite(dates[i]) ||
+            dates[i] > Date.parse(r.filed) ||
+            amounts[i] <= 0n
+          )
+            throw Error();
+          used.add(key);
+          filings.add(r.accession);
+        });
+      }
+      return `${fmt(all.length)} candidates checked · ${fmt(used.size)} unique purchase rows from ${fmt(filings.size)} filings. All included rows reconcile.`;
+    }
+    $("verify").onclick = () => {
+      try {
+        $("result").textContent = verifyRows();
+      } catch {
+        $("result").textContent =
+          "Evidence check failed. Rebuild from the original archives before relying on this report.";
+      }
+    };
+    $("rules").innerHTML = data.thresholds
+      .map(
+        (r) =>
+          `<tr class="${r.buyers === 3 && r.days === 14 && r.floor === 100000 ? "selected" : ""}">${[r.buyers, r.days, "$" + fmt(r.floor), r.episodes, r.issuers].map((v) => `<td>${v}</td>`).join("")}</tr>`,
+      )
+      .join("");
+    let dayData,
+      filingPage = 0,
+      requestNumber = 0;
+    const eastern = (stamp, short = false) =>
+      new Date(stamp).toLocaleString("en-US", {
+        timeZone: "America/Toronto",
+        ...(short ? {} : { month: "short", day: "numeric", year: "numeric" }),
+        hour: "numeric",
+        minute: "2-digit",
+        ...(short ? { second: "2-digit" } : {}),
+      });
+    function filingCard(f) {
+      const verdict =
+        f.form === "4/A"
+          ? "Review amendment"
+          : f.purchases
+            ? `${f.purchases} qualifying`
+            : "No match";
+      const trades = f.rows
+        .map(
+          (r) => `<div class="row">
+        <span>${esc(r.traded || "Date unavailable")} · ${esc(r.security)} · ${esc(r.code || "—")}/${esc(r.side || "—")}</span>
+        <strong>${r.value ? usd(r.value) + " · " : ""}${esc(r.decision)}</strong></div>`,
+        )
+        .join("");
+      return `<details>
+        <summary class="grid">
+          <span>${eastern(f.accepted, true)}</span>
+          <span><strong>${esc(f.ticker)}</strong> ${esc(f.company)}</span>
+          <span>${esc(f.form)}</span>
+          <span>${f.purchases ? `<b class="tag">${verdict}</b>` : verdict}</span><span>+</span>
+        </summary>
+        <div class="detail"><strong>${esc(f.owners.join(" · ") || "Unknown reporting person")}</strong>
+          <p>${esc(f.accession)} · Issuer CIK ${esc(f.issuer)}</p>
+          ${trades || "<p>No Table I transactions.</p>"}
+          <small>Accepted ${eastern(f.accepted)} ET · First seen ${eastern(f.discovered)} ET · Processed ${eastern(f.processed)} ET</small>
+          ${link(f.issuer, f.accession)}
+        </div>
+      </details>`;
+    }
+    function showFilings(page = 0) {
+      if (!dayData) return;
+      filingPage = page;
+      const q = $("filingQuery").value.trim().toLowerCase(),
+        type = $("filingType").value;
+      const results = dayData.items.filter(
+        (f) =>
+          (type === "all" ||
+            (type === "purchases" ? f.purchases > 0 : f.form === "4/A")) &&
+          [f.ticker, f.company, f.issuer, f.accession, ...f.owners].some((v) =>
+            v.toLowerCase().includes(q),
+          ),
+      );
+      const start = page * 12,
+        batch = results.slice(start, start + 12);
+      $("matches").textContent =
+        `${fmt(results.length)} filing${results.length === 1 ? "" : "s"}`;
+      $("filings").innerHTML =
+        batch.map(filingCard).join("") ||
+        '<p class="box">No matching filings.</p>';
+      $("filingRange").textContent = results.length
+        ? `${start + 1}–${start + batch.length} of ${fmt(results.length)}`
+        : "No results";
+      $("earlierPage").disabled = !page;
+      $("laterPage").disabled = start + 12 >= results.length;
+    }
+    function showWindow(w) {
+      $("windowPanel").hidden = !w;
+      if (!w) return;
+      $("windowSummary").textContent =
+        `14-day filing coverage · ${w.days_matched} of ${w.days_expected} weekdays verified`;
+      $("windowRange").textContent =
+        `${w.start} to ${w.through} · ${fmt(w.matched)} of ${fmt(w.indexed)} known index entries matched.`;
+      $("windowDays").innerHTML = w.days
+        .map((d) => {
+          const status = !d.indexed
+            ? "No index"
+            : `${fmt(d.matched)} / ${fmt(d.indexed)}`;
+          const problem = d.extra
+            ? `${d.extra} extra`
+            : d.failed
+              ? `${d.failed} failed`
+              : "";
+          return `<div><b>${esc(d.day.slice(5))}</b>
+          <progress max="${d.indexed || 1}" value="${d.matched}" aria-label="${esc(d.day)}"></progress>
+          <small>${status}${problem ? ` · ${problem}` : ""}</small></div>`;
+        })
+        .join("");
+    }
+    async function loadDay(day = "") {
+      const ticket = ++requestNumber;
+      $("monitorStatus").textContent = "Loading filing evidence…";
+      $("dayResults").hidden = true;
+      $("reloadDay").hidden = !data.monitor_api;
+      $("monitorMode").textContent = data.monitor_api
+        ? "SEC EDGAR / Database"
+        : "SEC EDGAR / Saved snapshot";
+      try {
+        let view = data.monitor;
+        if (data.monitor_api) {
+          const response = await fetch(
+            "/api/monitor" + (day ? `?day=${encodeURIComponent(day)}` : ""),
+            { cache: "no-store" },
+          );
+          if (!response.ok) throw Error();
+          view = await response.json();
+        }
+        if (ticket !== requestNumber) return;
+        dayData = view;
+        $("filingDay").replaceChildren(
+          ...view.days.map((d) => new Option(d, d, false, d === view.day)),
+        );
+        $("filingDay").disabled = view.days.length < 2;
+        const overdue =
+          view.next_check && Date.now() > Date.parse(view.next_check) + 600000;
+        const state = data.monitor_api
+          ? `${overdue ? "Check overdue" : view.status} · `
+          : "";
+        $("monitorStatus").textContent =
+          `${state}As of ${eastern(view.as_of)} ET` +
+          (view.last_feed
+            ? ` · Last feed check ${eastern(view.last_feed)} ET`
+            : "") +
+          (data.monitor_api && view.next_check && !overdue
+            ? ` · Next check ${eastern(view.next_check)} ET`
+            : "");
+        if (!view.day) {
+          $("monitorStatus").textContent += " · No SEC submissions loaded yet.";
+          return;
+        }
+        const { indexed, matched, failed } = view.coverage;
+        showWindow(view.window);
+        const selected = view.window?.days.find((d) => d.day === view.day);
+        $("fileCount").textContent = fmt(view.items.length);
+        $("buyCount").textContent = fmt(
+          view.items.filter((f) => f.purchases > 0).length,
+        );
+        $("amendCount").textContent = fmt(
+          view.items.filter((f) => f.form === "4/A").length,
+        );
+        $("ratio").textContent = indexed
+          ? `${fmt(matched)} / ${fmt(indexed)}`
+          : "Pending";
+        $("meter").hidden = !indexed;
+        $("meter").max = indexed || 1;
+        $("meter").value = matched;
+        $("coverageText").textContent = !indexed
+          ? "Daily index not loaded"
+          : selected?.extra
+            ? `${selected.extra} filings outside the index`
+            : matched === indexed
+              ? "All indexed filings matched"
+              : `${indexed - matched} unmatched · ${failed} failed`;
+        showFilings();
+        $("dayResults").hidden = false;
+      } catch {
+        if (ticket === requestNumber)
+          $("monitorStatus").textContent =
+            "Unable to load filing evidence. Try refreshing.";
+      }
+    }
+    $("filingDay").onchange = () => loadDay($("filingDay").value);
+    $("reloadDay").onclick = () => loadDay();
+    $("filingQuery").oninput = $("filingType").onchange = () => showFilings();
+    $("clearFilings").onclick = () => {
+      $("filingQuery").value = "";
+      $("filingType").value = "all";
+      showFilings();
+    };
+    for (const [id, delta] of [
+      ["earlierPage", -1],
+      ["laterPage", 1],
+    ]) {
+      $(id).onclick = () => {
+        showFilings(filingPage + delta);
+        $("matches").scrollIntoView();
+      };
+    }
+    refresh();
+    replay();
+    route();
+  </script>
+</html>
