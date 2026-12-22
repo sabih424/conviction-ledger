@@ -2,7 +2,7 @@
 
 import os
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import redirect_stdout
+from contextlib import contextmanager, redirect_stdout
 from datetime import date, datetime
 from io import StringIO
 from pathlib import Path
@@ -32,6 +32,7 @@ from ledger.monitor import (
     watch,
 )
 from ledger.release import package
+from ledger.signals import RULE_VERSION, classify
 from ledger.store import (
     connect,
     enqueue,
@@ -39,6 +40,8 @@ from ledger.store import (
     import_study,
     migrate,
     process_one,
+    publish,
+    reclassify,
     verify_database,
 )
 from ledger.window import backfill, coverage, filing_days
@@ -493,3 +496,97 @@ class BackendTests(TestCase):
             self.assertRaises(psycopg.OperationalError),
         ):
             self.run_worker("watch")
+
+    @contextmanager
+    def rule(self, version, decide=classify):
+        with (
+            patch("ledger.store.RULE_VERSION", version),
+            patch("ledger.store.classify", decide),
+        ):
+            yield
+
+    def live_clusters(self, version):
+        return self.db.execute(
+            """SELECT e.id,e.payload FROM episodes e JOIN current_revisions r ON r.id=e.revision
+               WHERE r.source='examples' AND r.rule_version=%s""",
+            (version,),
+        ).fetchall()
+
+    def test_reclassify_applies_a_new_rule_and_keeps_the_old_results(self):
+        self.seed()
+        drain(self.db)
+        before = self.live_clusters(RULE_VERSION)
+        self.assertEqual(len(before), 1)
+        with self.rule("same"):
+            self.assertEqual(self.live_clusters("same"), [])
+            result = reclassify(self.db)
+            self.assertEqual(
+                (result["issuers"], result["filings_reclassified"]), (2, 6)
+            )
+            self.assertEqual(reclassify(self.db)["filings_reclassified"], 0)
+            (after,) = self.live_clusters("same")
+            self.assertEqual(after["payload"], before[0]["payload"])
+        with self.rule("strict", lambda f, row: "excluded"):
+            reclassify(self.db)
+            self.assertEqual(self.live_clusters("strict"), [])
+            decisions = self.db.execute(
+                "SELECT DISTINCT evidence->'rows'->0->>'decision' AS d FROM filings"
+            ).fetchall()
+            self.assertEqual(decisions, [{"d": "excluded"}])
+        self.assertEqual(self.live_clusters(RULE_VERSION), before)
+        # Restoring a version reuses its revisions, and the full replay check still holds.
+        import_study(self.db)
+        reclassify(self.db)
+        self.assertEqual(self.live_clusters(RULE_VERSION), before)
+        self.assertEqual(verify_database(self.db)["filing_revisions"], 6)
+
+    def test_new_filing_never_mixes_rule_versions(self):
+        for sample in SAMPLES[:2]:
+            enqueue(self.db, "examples", sample.stem, sample.read_bytes())
+        with self.rule("old", lambda f, row: "excluded"):
+            drain(self.db)
+        enqueue(self.db, "examples", SAMPLES[2].stem, SAMPLES[2].read_bytes())
+        drain(self.db)
+        self.assertEqual(len(self.live_clusters(RULE_VERSION)), 1)
+        self.assertEqual(reclassify(self.db)["filings_reclassified"], 0)
+
+    def test_unreadable_history_holds_out_only_the_new_filing(self):
+        self.seed()
+        with self.rule("old"):
+            drain(self.db)
+        self.db.execute("UPDATE inbox SET raw='changed' WHERE accession=%s", (FIRST,))
+        accession = "0001062993-23-009999"
+        raw = SAMPLES[0].read_text().replace(FIRST, accession)
+        enqueue(self.db, "examples", accession, raw.encode())
+        self.assertEqual(drain(self.db), {"processed": 0, "failed": 1})
+        with self.rule("old"):
+            self.assertEqual(len(self.live_clusters("old")), 1)
+
+    def test_interrupted_reclassify_resumes(self):
+        self.seed()
+        drain(self.db)
+        real, calls = publish, []
+
+        def interrupted(*args):
+            calls.append(args)
+            if len(calls) == 5:
+                raise RuntimeError("interrupt")
+            return real(*args)
+
+        with self.rule("next"):
+            with (
+                patch("ledger.store.publish", interrupted),
+                self.assertRaises(RuntimeError),
+            ):
+                reclassify(self.db)
+            self.assertEqual(reclassify(self.db)["filings_reclassified"], 3)
+            self.assertEqual(len(self.live_clusters("next")), 1)
+
+    def test_init_upgrades_a_database_without_rule_versions(self):
+        self.seed()
+        drain(self.db)
+        self.db.execute("ALTER TABLE filings DROP COLUMN rule_version")
+        migrate(self.db)
+        migrate(self.db)
+        rows = self.db.execute("SELECT DISTINCT rule_version FROM filings").fetchall()
+        self.assertEqual(rows, [{"rule_version": RULE_VERSION}])

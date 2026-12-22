@@ -171,6 +171,21 @@ nonzero. If a manual `poll` or `backfill` is downloading, it waits for the next 
 if the database restarts, it reconnects. A running API is not proof the worker is running; check the timestamps.
 This is a local process, not a hosted service or an uptime guarantee.
 
+### Change the rule
+
+Give every change to the screen a new `RULE_VERSION`, regenerate `study-2025.json`, then run:
+
+```sh
+python -m ledger.worker init
+python -m ledger.worker reclassify
+```
+
+`reclassify` re-reads the saved filings under the current rule and makes no SEC requests.
+It commits one issuer at a time, so an interrupted run can be repeated. Clusters found by
+earlier versions keep their IDs and evidence, but `/api/filings` shows only the current
+decisions. A new filing also brings its issuer up to date. Until the run finishes,
+`/api/stats` counts the remaining filings in `filings_on_another_rule`.
+
 ### Check coverage and share a snapshot
 
 For a rolling 14-calendar-day window ending at a past filing day:

@@ -109,6 +109,9 @@ def stats(db: DB):
         "last_successful_discovery": db.execute(
             "SELECT * FROM discoveries ORDER BY id DESC LIMIT 1"
         ).fetchone(),
+        "filings_on_another_rule": db.execute(
+            "SELECT count(*) AS n FROM filings WHERE rule_version<>%s", (RULE_VERSION,)
+        ).fetchone()["n"],
         "amendments_held_for_review": db.execute(
             "SELECT count(*) AS n FROM filings WHERE form='4/A'"
         ).fetchone()["n"],

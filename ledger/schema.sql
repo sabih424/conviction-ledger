@@ -42,6 +42,17 @@ CREATE TABLE IF NOT EXISTS revisions (
     UNIQUE (source,issuer,rule_version,cause)
 );
 CREATE INDEX IF NOT EXISTS revision_idx ON revisions (source,rule_version,issuer,id DESC);
+
+-- The rule behind the decisions in filings.evidence. Earlier databases recorded it
+-- only on the revision that each filing caused.
+ALTER TABLE filings ADD COLUMN IF NOT EXISTS rule_version text;
+UPDATE filings f SET rule_version=(
+    SELECT r.rule_version FROM revisions r
+    WHERE r.source=f.source AND r.issuer=f.issuer AND r.cause=f.accession
+    ORDER BY r.id DESC LIMIT 1
+) WHERE rule_version IS NULL;
+ALTER TABLE filings ALTER COLUMN rule_version SET NOT NULL;
+CREATE INDEX IF NOT EXISTS filings_rule ON filings (rule_version,source,issuer);
 CREATE TABLE IF NOT EXISTS episodes (
     id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     revision bigint NOT NULL REFERENCES revisions,

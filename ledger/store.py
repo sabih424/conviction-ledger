@@ -168,6 +168,69 @@ def project(documents):
     return events
 
 
+def lock_issuer(db, issuer):
+    db.execute("SELECT pg_advisory_xact_lock(%s::bigint)", (int(issuer),))
+
+
+def reclassify_issuer(db, source, issuer):
+    """Re-read one issuer's saved filings under the current rule, in a transaction.
+
+    Earlier versions keep their revisions and episodes. The replay follows the order
+    in which filings were first processed, so each still has its own revision.
+    """
+    lock_issuer(db, issuer)
+    if not db.execute(
+        "SELECT 1 FROM filings WHERE source=%s AND issuer=%s AND rule_version<>%s LIMIT 1",
+        (source, issuer, RULE_VERSION),
+    ).fetchone():
+        return 0
+    # Present if this rule version was active before and is being restored.
+    done = {
+        r["cause"]
+        for r in db.execute(
+            "SELECT cause FROM revisions WHERE source=%s AND issuer=%s AND rule_version=%s",
+            (source, issuer, RULE_VERSION),
+        )
+    }
+    history = []
+    for r in db.execute(
+        """SELECT f.accession,i.raw,i.digest FROM filings f JOIN inbox i USING(source,accession)
+           WHERE f.source=%s AND f.issuer=%s ORDER BY (
+               SELECT min(r.id) FROM revisions r
+               WHERE r.source=f.source AND r.issuer=f.issuer AND r.cause=f.accession)""",
+        (source, issuer),
+    ).fetchall():
+        require(digest(r["raw"]) == r["digest"], "Input checksum mismatch")
+        doc = evidence(parse(r["raw"].decode("utf-8-sig")))
+        history.append(doc)
+        db.execute(
+            "UPDATE filings SET evidence=%s,rule_version=%s WHERE source=%s AND accession=%s",
+            (Jsonb(doc), RULE_VERSION, source, r["accession"]),
+        )
+        if r["accession"] not in done:
+            review = any(d["form"] == "4/A" for d in history)
+            publish(db, source, issuer, r["accession"], project(history), review)
+    return len(history)
+
+
+def reclassify(db):
+    """Commit one issuer at a time, so an interrupted run resumes where it stopped."""
+    issuers = filings = 0
+    for r in db.execute(
+        "SELECT DISTINCT source,issuer FROM filings WHERE rule_version<>%s ORDER BY 1,2",
+        (RULE_VERSION,),
+    ).fetchall():
+        with db.transaction():
+            count = reclassify_issuer(db, r["source"], r["issuer"])
+        issuers += bool(count)
+        filings += count
+    return {
+        "rule_version": RULE_VERSION,
+        "issuers": issuers,
+        "filings_reclassified": filings,
+    }
+
+
 def process_one(db):
     """No network while locked. A process crash rolls the claim and all writes back."""
     with db.transaction():
@@ -194,10 +257,22 @@ def process_one(db):
             return "failed"
 
         # READ COMMITTED: acquire this before reading other workers' accepted filings.
-        db.execute("SELECT pg_advisory_xact_lock(%s::bigint)", (int(filing.issuer),))
+        lock_issuer(db, filing.issuer)
+        # Never combine decisions from two rule versions in one replay.
+        try:
+            with db.transaction():
+                reclassify_issuer(db, source, filing.issuer)
+        except psycopg.Error:
+            raise
+        except Exception as exc:  # noqa: BLE001
+            db.execute(
+                "UPDATE inbox SET state='failed',error=%s WHERE source=%s AND accession=%s",
+                (f"Issuer needs reclassify: {type(exc).__name__}", source, accession),
+            )
+            return "failed"
         db.execute(
-            """INSERT INTO filings(source,accession,issuer,accepted_at,form,evidence)
-               VALUES (%s,%s,%s,%s,%s,%s)""",
+            """INSERT INTO filings(source,accession,issuer,accepted_at,form,evidence,rule_version)
+               VALUES (%s,%s,%s,%s,%s,%s,%s)""",
             (
                 source,
                 accession,
@@ -205,6 +280,7 @@ def process_one(db):
                 filing.accepted,
                 filing.form,
                 Jsonb(doc),
+                RULE_VERSION,
             ),
         )
         history = [

@@ -8,7 +8,14 @@ from pathlib import Path
 from .demo import ROOT, build
 from .discovery import poll
 from .monitor import drain, snapshot, supervise, verify_day
-from .store import connect, enqueue, import_study, migrate, verify_database
+from .store import (
+    connect,
+    enqueue,
+    import_study,
+    migrate,
+    reclassify,
+    verify_database,
+)
 from .window import backfill, coverage
 
 
@@ -57,6 +64,9 @@ def main():
     check.add_argument("index", type=Path)
     cmds.add_parser("drain", help="Process downloaded or locally supplied filings only")
     cmds.add_parser(
+        "reclassify", help="Apply the current rule to filings screened by an older one"
+    )
+    cmds.add_parser(
         "verify", help="Read back immutable inputs and replay all revisions"
     )
     args = parser.parse_args()
@@ -68,6 +78,8 @@ def main():
             result = {"imported": import_study(db)}
         elif args.command == "verify":
             result = verify_database(db)
+        elif args.command == "reclassify":
+            result = reclassify(db)
         elif args.command == "verify-day":
             result = verify_day(db, args.day, args.index.read_bytes())
         elif args.command in {"backfill", "coverage"}:
