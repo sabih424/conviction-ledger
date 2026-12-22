@@ -19,6 +19,12 @@ INDEX = re.compile(
 )
 MASTER = re.compile(r"edgar/data/(\d{1,10})/(\d{10}-\d{2}-\d{6})\.txt")
 FETCH_LOCK = -774193
+# The SEC is refusing this client, which says nothing about the requested filing.
+BLOCKED = {401, 403, 429}
+
+
+class Busy(RuntimeError):
+    """Another process holds a lock that this one needs."""
 
 
 def atom_entries(raw):
@@ -132,20 +138,22 @@ def download(db, client, limit, *, filing_day=None):
                 else None
             )
             attempts = job["attempts"] + 1
-            retry = attempts < 5 and (status in {None, 404, 429} or status >= 500)
+            retry = status in BLOCKED or (
+                attempts < 5 and (status in {None, 404} or status >= 500)
+            )
             db.execute(
                 """UPDATE inbox SET state=%s, attempts=%s, error=%s,
                    available_at=clock_timestamp() + %s * interval '1 second'
-                   WHERE source='edgar' AND accession=%s""",
+                   WHERE source='edgar' AND accession=%s AND raw IS NULL""",
                 (
                     "pending" if retry else "failed",
                     attempts,
                     str(status or type(exc).__name__),
-                    60 * 2 ** (attempts - 1),
+                    60 * 2 ** min(attempts - 1, 6),
                     accession,
                 ),
             )
-            if status in {401, 403, 429} or status is None or status >= 500:
+            if status in BLOCKED or status is None or status >= 500:
                 raise
             continue
         db.execute(
@@ -170,7 +178,7 @@ def sec_client(db):
     if not db.execute(
         "SELECT pg_try_advisory_lock(%s::bigint) AS ok", (FETCH_LOCK,)
     ).fetchone()["ok"]:
-        raise RuntimeError("A SEC download pass is already active")
+        raise Busy("A SEC download pass is already active")
     try:
         with httpx.Client(
             headers={"User-Agent": agent},

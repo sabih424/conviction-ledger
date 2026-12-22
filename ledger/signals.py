@@ -12,7 +12,8 @@ from itertools import groupby
 def number(text: str) -> Decimal | None:
     try:
         value = Decimal(text)
-        return value if value.is_finite() else None
+        # An absurd magnitude is unusable, and would overflow when multiplied or summed.
+        return value if value.is_finite() and abs(value.adjusted()) < 30 else None
     except InvalidOperation:
         return None
 

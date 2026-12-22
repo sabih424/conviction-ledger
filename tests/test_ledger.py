@@ -97,7 +97,7 @@ class FilingTests(unittest.TestCase):
             {"notes": ("Purchased in a directed share program.",)},
         ]:
             self.assertNotEqual(classify(SCHW, replace(FIRST, **edits)), ELIGIBLE)
-        for text in ["NaN", "", "Infinity", "unknown"]:
+        for text in ["NaN", "", "Infinity", "unknown", "1E999999", "1E-999999"]:
             self.assertIsNone(number(text))
 
     def test_rejects_dtd_and_missing_metadata(self):

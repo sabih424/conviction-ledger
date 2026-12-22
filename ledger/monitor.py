@@ -5,8 +5,9 @@ from datetime import date, datetime, timedelta
 from xml.etree.ElementTree import ParseError
 
 import httpx
+import psycopg
 
-from .discovery import daily_entries, poll, user_agent
+from .discovery import BLOCKED, Busy, daily_entries, poll, user_agent
 from .edgar import EASTERN
 from .signals import ELIGIBLE
 from .store import drain
@@ -75,7 +76,7 @@ def watch(db, limit):
     if not db.execute(
         "SELECT pg_try_advisory_lock(%s::bigint) AS ok", (WATCH_LOCK,)
     ).fetchone()["ok"]:
-        raise RuntimeError("The monitor is already running")
+        raise Busy("The monitor is already running")
     try:
         failures = 0
         while True:
@@ -83,6 +84,9 @@ def watch(db, limit):
             try:
                 status = cycle(db, datetime.now(EASTERN), limit)
                 failures = 0
+            except Busy:
+                # A manual poll or backfill has the download lock. Try the next pass.
+                status = "Waiting for another download"
             except (httpx.HTTPError, ValueError, ParseError) as exc:
                 code = (
                     exc.response.status_code
@@ -91,7 +95,7 @@ def watch(db, limit):
                 )
                 status = f"HTTP {code}" if code else "Feed unavailable"
                 failures += 1
-                if code in {401, 403, 429} or failures >= 3:
+                if code in BLOCKED or failures >= 3:
                     set_state(db, "Paused: " + status)
                     return 1
             now = datetime.now(EASTERN)
@@ -104,6 +108,26 @@ def watch(db, limit):
         return 0
     finally:
         db.execute("SELECT pg_advisory_unlock(%s::bigint)", (WATCH_LOCK,))
+
+
+def supervise(connect, limit):
+    """Keep watching across database restarts. A failed first connection is an error."""
+    connected = dropped = False
+    try:
+        while True:
+            try:
+                with connect() as db:
+                    connected = True
+                    return watch(db, limit)
+            except (psycopg.OperationalError, Busy) as exc:
+                # After a drop, the old session can briefly hold the monitor lock.
+                if not connected or (isinstance(exc, Busy) and not dropped):
+                    raise
+                dropped = True
+                print("Database unavailable; reconnecting in 30 seconds", flush=True)
+            time.sleep(30)
+    except KeyboardInterrupt:
+        return 0
 
 
 def verify_day(db, day, raw):

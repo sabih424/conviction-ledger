@@ -152,11 +152,14 @@ discovers the latest Atom page; a dated poll adds missed 4/4-A submissions
 from that day's master index. Both download from the shared backlog, oldest
 first, up to the limit. Repeat bounded passes to drain large days. A database
 lock serializes downloaders and spaces request starts by at least 250 ms; coordinate
-other SEC clients separately. A 403 or 429 stops the pass. Check the response
-before resuming; transient download failures back off across passes, up to five
-attempts. Parse failures are held out with their raw bytes for manual review.
-`drain` only processes raw files already present. After a parser fix, use
-`python -m ledger.worker reparse ACCESSION` for a failed document with saved bytes.
+other SEC clients separately. A 401, 403 or 429 stops the pass but keeps the filing
+queued. Check the response before resuming; other transient download failures back
+off across passes, up to five attempts. Any parse failure is held out with its raw
+bytes for manual review, so one bad document cannot block the queue.
+`drain` only processes raw files already present. Use
+`python -m ledger.worker reparse ACCESSION` to retry a failed filing: it reprocesses
+saved bytes, or queues the download again if there are none. `ingest` also accepts
+a local copy of a filing whose download failed.
 
 `watch` runs in the foreground until stopped. It starts a new poll about ten
 minutes after each pass on weekdays, between 6:00 AM and 10:15 PM ET, and
@@ -164,7 +167,8 @@ checks for an unimported previous-weekday master index. It does not model SEC
 holidays. Missing indexes are reported as unavailable; recheck older gaps
 manually with `poll --day`. Only one scheduler runs per database. HTTP
 401/403/429 or three consecutive feed errors pause the schedule and exit
-nonzero. A running API is not proof the worker is running; check the timestamps.
+nonzero. If a manual `poll` or `backfill` is downloading, it waits for the next pass;
+if the database restarts, it reconnects. A running API is not proof the worker is running; check the timestamps.
 This is a local process, not a hosted service or an uptime guarantee.
 
 ### Check coverage and share a snapshot

@@ -7,7 +7,7 @@ from pathlib import Path
 
 from .demo import ROOT, build
 from .discovery import poll
-from .monitor import drain, snapshot, verify_day, watch
+from .monitor import drain, snapshot, supervise, verify_day
 from .store import connect, enqueue, import_study, migrate, verify_database
 from .window import backfill, coverage
 
@@ -47,7 +47,7 @@ def main():
     export.add_argument("--output", type=Path, required=True)
     export.add_argument("--day", type=date.fromisoformat)
     retry = cmds.add_parser(
-        "reparse", help="Retry a failed EDGAR parse from its saved bytes"
+        "reparse", help="Retry a failed EDGAR filing, downloading it again if needed"
     )
     retry.add_argument("accession")
     check = cmds.add_parser(
@@ -60,6 +60,8 @@ def main():
         "verify", help="Read back immutable inputs and replay all revisions"
     )
     args = parser.parse_args()
+    if args.command == "watch":
+        return supervise(connect, args.limit)
     with connect() as db:
         if args.command == "init":
             migrate(db)
@@ -68,8 +70,6 @@ def main():
             result = verify_database(db)
         elif args.command == "verify-day":
             result = verify_day(db, args.day, args.index.read_bytes())
-        elif args.command == "watch":
-            return watch(db, args.limit)
         elif args.command in {"backfill", "coverage"}:
             check = backfill if args.command == "backfill" else coverage
             result = check(db, args.through)
@@ -111,8 +111,8 @@ def main():
                     raise
             elif args.command == "reparse":
                 result["requeued"] = db.execute(
-                    """UPDATE inbox SET state='pending',available_at=now()
-                       WHERE source='edgar' AND accession=%s AND state='failed' AND raw IS NOT NULL""",
+                    """UPDATE inbox SET state='pending',attempts=0,available_at=now()
+                       WHERE source='edgar' AND accession=%s AND state='failed'""",
                     (args.accession,),
                 ).rowcount
             result.update(drain(db))

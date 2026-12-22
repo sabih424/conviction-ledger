@@ -8,7 +8,6 @@ from datetime import date, datetime
 from decimal import Decimal
 from hashlib import sha256
 from pathlib import Path
-from xml.etree.ElementTree import ParseError
 
 import psycopg
 from psycopg.rows import dict_row
@@ -98,6 +97,13 @@ def enqueue(db, source, accession, raw):
             (source, accession, raw, checksum),
         ).rowcount
         if not added:
+            # A discovered filing whose download is outstanding or failed has no bytes yet.
+            added = db.execute(
+                """UPDATE inbox SET raw=%s,digest=%s,state='pending',error=NULL,available_at=now()
+                   WHERE source=%s AND accession=%s AND raw IS NULL""",
+                (raw, checksum, source, accession),
+            ).rowcount
+        if not added:
             item = db.execute(
                 "SELECT digest FROM inbox WHERE source=%s AND accession=%s",
                 (source, accession),
@@ -178,7 +184,9 @@ def process_one(db):
             filing = parse(job["raw"].decode("utf-8-sig"))
             require(filing.accession == accession, "Accession mismatch")
             doc = evidence(filing)
-        except (ValueError, ParseError, KeyError) as exc:
+        except Exception as exc:  # noqa: BLE001
+            # Nothing above writes. Hold out any document we cannot read, whatever the
+            # reason: rolling back would leave it first in line and block the queue.
             db.execute(
                 """UPDATE inbox SET state='failed',error=%s WHERE source=%s AND accession=%s""",
                 (f"Invalid source: {type(exc).__name__}", source, accession),

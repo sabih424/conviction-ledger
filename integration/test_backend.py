@@ -2,7 +2,9 @@
 
 import os
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import redirect_stdout
 from datetime import date, datetime
+from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Barrier
@@ -16,15 +18,24 @@ from fastapi.testclient import TestClient
 from psycopg import sql
 from psycopg.conninfo import make_conninfo
 
+from ledger import worker
 from ledger.api import app
 from ledger.demo import ROOT
-from ledger.discovery import atom_entries, daily_entries, discover, poll
+from ledger.discovery import FETCH_LOCK, atom_entries, daily_entries, discover, poll
 from ledger.edgar import EASTERN
-from ledger.monitor import cycle, next_poll, previous_weekday, verify_day, watch
+from ledger.monitor import (
+    cycle,
+    next_poll,
+    previous_weekday,
+    set_state,
+    verify_day,
+    watch,
+)
 from ledger.release import package
 from ledger.store import (
     connect,
     enqueue,
+    evidence,
     import_study,
     migrate,
     process_one,
@@ -365,3 +376,120 @@ class BackendTests(TestCase):
             "SELECT status,next_check FROM monitor_state"
         ).fetchone()
         self.assertEqual(state, {"status": "Paused: HTTP 429", "next_check": None})
+
+    def run_worker(self, *args):
+        with patch("sys.argv", ["worker", *args]), redirect_stdout(StringIO()):
+            return worker.main()
+
+    def inbox(self):
+        return self.db.execute(
+            "SELECT state,attempts,raw IS NOT NULL AS saved FROM inbox"
+        ).fetchone()
+
+    def simulated_sec(self, status):
+        """Serve the feed normally and answer document requests with a mutable status."""
+
+        def respond(request):
+            if request.url.path.endswith("browse-edgar"):
+                return httpx.Response(200, content=ATOM)
+            return httpx.Response(status["code"], content=SAMPLES[0].read_bytes())
+
+        client_type = httpx.Client
+        self.enterContext(
+            patch(
+                "ledger.discovery.httpx.Client",
+                lambda **kw: client_type(transport=httpx.MockTransport(respond), **kw),
+            )
+        )
+        self.enterContext(patch("ledger.discovery.time.sleep"))
+
+    def test_sec_block_never_discards_a_filing(self):
+        status = {"code": 403}
+        self.simulated_sec(status)
+        for attempt in range(1, 8):
+            with self.assertRaises(httpx.HTTPStatusError):
+                poll(self.db, None, 1)
+            self.assertEqual(
+                self.inbox(), {"state": "pending", "attempts": attempt, "saved": False}
+            )
+            self.db.execute("UPDATE inbox SET available_at=now()")
+        status["code"] = 200
+        self.assertEqual(poll(self.db, None, 1)["downloaded"], 1)
+        self.assertEqual(drain(self.db), {"processed": 1, "failed": 0})
+
+    def test_failed_download_can_be_retried_or_supplied_locally(self):
+        status = {"code": 410}
+        self.simulated_sec(status)
+        failed = {"state": "failed", "attempts": 1, "saved": False}
+        poll(self.db, None, 1)
+        self.assertEqual(self.inbox(), failed)
+        self.assertEqual(self.run_worker("reparse", FIRST), 0)
+        self.assertEqual(self.inbox(), {**failed, "state": "pending", "attempts": 0})
+        poll(self.db, None, 1)
+        self.assertEqual(self.inbox(), failed)
+        self.assertEqual(self.run_worker("ingest", str(SAMPLES[0])), 0)
+        self.assertEqual(self.inbox()["state"], "processed")
+        # Bytes that are already saved still cannot be replaced.
+        with self.assertRaisesRegex(ValueError, "Conflicting bytes"):
+            enqueue(self.db, "edgar", FIRST, b"changed")
+
+    def test_unexpected_parse_error_does_not_block_the_queue(self):
+        for sample in SAMPLES[:2]:
+            enqueue(self.db, "edgar", sample.stem, sample.read_bytes())
+        real = evidence
+
+        def broken(filing):
+            if filing.accession == FIRST:
+                raise TypeError("unforeseen")
+            return real(filing)
+
+        with patch("ledger.store.evidence", broken):
+            self.assertEqual(drain(self.db), {"processed": 1, "failed": 1})
+        self.assertEqual(self.run_worker("reparse", FIRST), 0)
+        self.assertEqual(self.inbox_states(), ["processed", "processed"])
+
+    def inbox_states(self):
+        return [r["state"] for r in self.db.execute("SELECT state FROM inbox")]
+
+    def test_watch_survives_a_concurrent_download(self):
+        self.seed()
+        noon = datetime(2026, 12, 21, 12, tzinfo=EASTERN)
+        with connect() as other:
+            other.execute("SELECT pg_advisory_lock(%s::bigint)", (FETCH_LOCK,))
+            with (
+                patch("ledger.monitor.datetime", wraps=datetime) as clock,
+                patch(
+                    "ledger.monitor.time.sleep",
+                    side_effect=[None] * 4 + [KeyboardInterrupt],
+                ),
+                patch("ledger.monitor.set_state", wraps=set_state) as states,
+                redirect_stdout(StringIO()),
+            ):
+                clock.now.return_value = noon
+                self.assertEqual(watch(self.db, 5), 0)
+        self.assertIn(
+            "Waiting for another download", [c.args[1] for c in states.mock_calls]
+        )
+        self.assertIsNone(process_one(self.db))
+
+    def test_watch_reconnects_after_losing_the_database(self):
+        passes = []
+
+        def cycle_once(db, now, limit):
+            passes.append(db.info.backend_pid)
+            if len(passes) == 1:
+                self.admin.execute("SELECT pg_terminate_backend(%s)", (passes[0],))
+                db.execute("SELECT 1")
+            raise KeyboardInterrupt
+
+        with (
+            patch("ledger.monitor.cycle", cycle_once),
+            patch("ledger.monitor.time.sleep"),
+        ):
+            self.assertEqual(self.run_worker("watch"), 0)
+        self.assertEqual(len(set(passes)), 2)
+        with (
+            patch.dict(os.environ, {"DATABASE_URL": "postgresql://127.0.0.1:1/none"}),
+            self.assertRaises(psycopg.OperationalError),
+        ):
+            self.run_worker("watch")
