@@ -6,7 +6,17 @@ from unittest import TestCase
 from fastapi.testclient import TestClient
 
 from ledger.demo import ROOT
-from ledger.label import SAMPLE, build_queue, create_app, interval, load, score, suspect
+from ledger.label import (
+    RULE_VERSION,
+    SAMPLE,
+    build_queue,
+    compare,
+    create_app,
+    interval,
+    load,
+    score,
+    suspect,
+)
 
 
 def report():
@@ -119,3 +129,30 @@ class LabelTests(TestCase):
         low, high = interval(80, 100)
         self.assertAlmostEqual(low, 0.711, places=3)
         self.assertAlmostEqual(high, 0.867, places=3)
+
+    def test_compare_stays_blind_until_the_person_finishes(self):
+        def item(label):
+            keys = ("reason", "note", "source", "ticker", "filing_date")
+            return {"label": label, **dict.fromkeys(keys, "")}
+
+        suggested = {"a": item("real"), "b": item("not real")}
+        with self.assertRaisesRegex(ValueError, "1 left"):
+            compare({"a": item("real")}, suggested, ["a", "b"])
+        mine = {"a": item("real"), "b": item("unsure")}
+        result = compare(mine, suggested, ["a", "b"])
+        self.assertEqual((result["compared"], result["same_label"]), (2, 1))
+        self.assertEqual(result["different"][0]["ai"]["label"], "not real")
+
+    def test_ai_suggestions_cover_the_queue_and_are_marked(self):
+        path = ROOT / f"labels/ai-{RULE_VERSION}.json"
+        self.assertIn(
+            "not labels checked", json.loads(path.read_text("utf-8"))["labeler"]
+        )
+        labels = load(path)
+        data = report()
+        sample = {e["id"] for e in build_queue(data, invented(data))[:SAMPLE]}
+        random = {i for i, v in labels.items() if v["group"] == "random"}
+        self.assertEqual(random, sample)
+        for v in labels.values():
+            self.assertEqual(v["label"] == "not real", bool(v["reason"]))
+            self.assertTrue(v["note"])

@@ -29,6 +29,7 @@ from .verify import require, validate
 
 SEED = 407
 SAMPLE = 100
+BLIND = 25
 REASONS = Literal[
     "",
     "company offering or IPO",
@@ -176,6 +177,32 @@ def score(labels):
     return result
 
 
+def compare(mine, suggested, ids):
+    """Agreement on clusters a person labeled first. Refuses early, to keep it blind."""
+    left = sum(i not in mine for i in ids)
+    require(
+        not left, f"Label the first {len(ids)} clusters before comparing: {left} left"
+    )
+    pairs = [(mine[i], suggested[i]) for i in ids]
+    return {
+        "compared": len(ids),
+        "same_label": sum(a["label"] == b["label"] for a, b in pairs),
+        "person_then_ai": dict(
+            Counter(f"{a['label']} / {b['label']}" for a, b in pairs).most_common()
+        ),
+        "different": [
+            {
+                "ticker": a["ticker"],
+                "filing_date": a["filing_date"],
+                "person": {k: a[k] for k in ("label", "reason", "note")},
+                "ai": {k: b[k] for k in ("label", "reason", "note", "source")},
+            }
+            for a, b in pairs
+            if a["label"] != b["label"]
+        ],
+    }
+
+
 class Label(BaseModel):
     id: str
     label: Literal["real", "not real", "unsure"]
@@ -243,6 +270,12 @@ def main():
     )
     parser.add_argument("--port", type=int, default=8792)
     parser.add_argument("--score", action="store_true", help="Print results and exit")
+    parser.add_argument("--first", type=int, help="Show only the first N clusters")
+    parser.add_argument(
+        "--compare",
+        action="store_true",
+        help=f"Compare the first {BLIND} labels with the AI suggestions and exit",
+    )
     args = parser.parse_args()
     if args.score:
         print(json.dumps(score(load(args.labels)), indent=2))
@@ -255,6 +288,12 @@ def main():
     print("Reading the SEC archives…", flush=True)
     paths = [args.archives / s["archive"] for s in report["sources"]]
     queue = build_queue(report, details(paths, wanted))
+    if args.compare:
+        suggested = load(ROOT / f"labels/ai-{RULE_VERSION}.json")
+        ids = [e["id"] for e in queue[:BLIND]]
+        print(json.dumps(compare(load(args.labels), suggested, ids), indent=2))
+        return
+    queue = queue[: args.first]
     sizes = Counter(e["group"] for e in queue)
     print(f"{sizes['random']} random clusters, then {sizes['suspect']} suspects")
     print(f"Open http://127.0.0.1:{args.port}", flush=True)

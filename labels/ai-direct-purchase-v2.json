@@ -1,0 +1,4473 @@
+{
+  "labeler": "AI first pass. Suggestions, not labels checked by a person.",
+  "labels": {
+    "019db8f0fc799153": {
+      "confidence": "high",
+      "filing_date": "2025-06-17",
+      "group": "random",
+      "issuer_cik": "0000314489",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000314489-25-000213",
+          "7482080"
+        ],
+        [
+          "0000314489-25-000213",
+          "7482081"
+        ],
+        [
+          "0000314489-25-000215",
+          "7541219"
+        ],
+        [
+          "0000314489-25-000217",
+          "7370398"
+        ]
+      ],
+      "source": "",
+      "ticker": "BUSE"
+    },
+    "0423fbe6b3cda42b": {
+      "confidence": "high",
+      "filing_date": "2025-08-12",
+      "group": "random",
+      "issuer_cik": "0002035989",
+      "label": "real",
+      "note": "Six buyers, at least five different prices, some paid in Swiss francs.",
+      "reason": "",
+      "rows": [
+        [
+          "0002035989-25-000005",
+          "8742437"
+        ],
+        [
+          "0002035989-25-000005",
+          "8742438"
+        ],
+        [
+          "0002035989-25-000005",
+          "8742439"
+        ],
+        [
+          "0002035989-25-000005",
+          "8742440"
+        ],
+        [
+          "0002035989-25-000005",
+          "8742441"
+        ],
+        [
+          "0002035989-25-000005",
+          "8742442"
+        ],
+        [
+          "0002035989-25-000005",
+          "8742443"
+        ],
+        [
+          "0002035989-25-000005",
+          "8742444"
+        ],
+        [
+          "0002035989-25-000005",
+          "8742445"
+        ],
+        [
+          "0002035989-25-000005",
+          "8742446"
+        ],
+        [
+          "0002035989-25-000005",
+          "8742447"
+        ],
+        [
+          "0002035989-25-000005",
+          "8742448"
+        ],
+        [
+          "0002035989-25-000006",
+          "8741993"
+        ],
+        [
+          "0002035989-25-000007",
+          "8744301"
+        ],
+        [
+          "0002035989-25-000008",
+          "8743110"
+        ],
+        [
+          "0002035989-25-000009",
+          "8743488"
+        ],
+        [
+          "0002035989-25-000011",
+          "8743395"
+        ],
+        [
+          "0002035989-25-000011",
+          "8743396"
+        ]
+      ],
+      "source": "",
+      "ticker": "AMRZ"
+    },
+    "04a63787e1b5e565": {
+      "confidence": "high",
+      "filing_date": "2025-03-13",
+      "group": "random",
+      "issuer_cik": "0001837014",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000950170-25-035515",
+          "8656966"
+        ],
+        [
+          "0000950170-25-037146",
+          "8252029"
+        ],
+        [
+          "0000950170-25-038724",
+          "8728036"
+        ]
+      ],
+      "source": "",
+      "ticker": "SMRT"
+    },
+    "064440dba6bbbf36": {
+      "confidence": "low",
+      "filing_date": "2025-12-22",
+      "group": "suspect",
+      "issuer_cik": "0001873951",
+      "label": "unsure",
+      "note": "All three report $19.58 on one day, two with identical 10,020 shares, next to tax withholding on vested stock at the same price. It may be an award reported with the wrong code; no note explains it.",
+      "reason": "",
+      "rows": [
+        [
+          "0001193125-25-328713",
+          "8831257"
+        ],
+        [
+          "0001193125-25-328714",
+          "8831523"
+        ],
+        [
+          "0001193125-25-328720",
+          "8831386"
+        ]
+      ],
+      "source": "",
+      "ticker": "XZO"
+    },
+    "06825b94a16fcabf": {
+      "confidence": "high",
+      "filing_date": "2025-08-12",
+      "group": "random",
+      "issuer_cik": "0002035989",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0002035989-25-000007",
+          "8744302"
+        ],
+        [
+          "0002035989-25-000007",
+          "8744303"
+        ],
+        [
+          "0002035989-25-000008",
+          "8743111"
+        ],
+        [
+          "0002035989-25-000012",
+          "8743980"
+        ],
+        [
+          "0002035989-25-000012",
+          "8743981"
+        ],
+        [
+          "0002035989-25-000012",
+          "8743982"
+        ],
+        [
+          "0002035989-25-000012",
+          "8743983"
+        ]
+      ],
+      "source": "",
+      "ticker": "AMRZ"
+    },
+    "09f3a9b2611d312a": {
+      "confidence": "high",
+      "filing_date": "2025-03-05",
+      "group": "random",
+      "issuer_cik": "0000893538",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000893538-25-000010",
+          "7308128"
+        ],
+        [
+          "0000893538-25-000010",
+          "7308129"
+        ],
+        [
+          "0000893538-25-000012",
+          "7196930"
+        ],
+        [
+          "0000893538-25-000015",
+          "7263719"
+        ],
+        [
+          "0000893538-25-000017",
+          "8144363"
+        ]
+      ],
+      "source": "",
+      "ticker": "SM"
+    },
+    "0cb3ad9dd0a06af6": {
+      "confidence": "high",
+      "filing_date": "2025-05-27",
+      "group": "random",
+      "issuer_cik": "0000103379",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001127602-25-015575",
+          "7867795"
+        ],
+        [
+          "0001127602-25-015577",
+          "8417518"
+        ],
+        [
+          "0001127602-25-015579",
+          "7069797"
+        ]
+      ],
+      "source": "",
+      "ticker": "VFC"
+    },
+    "0fa07843bec5fb4e": {
+      "confidence": "high",
+      "filing_date": "2025-02-20",
+      "group": "random",
+      "issuer_cik": "0001868941",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases. A footnote says \"open market\".",
+      "reason": "",
+      "rows": [
+        [
+          "0001868941-25-000023",
+          "8658554"
+        ],
+        [
+          "0001868941-25-000025",
+          "8012450"
+        ],
+        [
+          "0001868941-25-000027",
+          "7292651"
+        ]
+      ],
+      "source": "",
+      "ticker": "FLNC"
+    },
+    "10b9d429e508909e": {
+      "confidence": "high",
+      "filing_date": "2025-05-20",
+      "group": "suspect",
+      "issuer_cik": "0001828673",
+      "label": "not real",
+      "note": "Footnotes say the shares came from converting notes at $7.45.",
+      "reason": "conversion or compensation",
+      "rows": [
+        [
+          "0000950170-25-075252",
+          "7654733"
+        ],
+        [
+          "0000950170-25-075255",
+          "7979191"
+        ],
+        [
+          "0000950170-25-075259",
+          "7878833"
+        ]
+      ],
+      "source": "",
+      "ticker": "HCWB"
+    },
+    "120aa3a1beb67ce1": {
+      "confidence": "high",
+      "filing_date": "2025-02-03",
+      "group": "random",
+      "issuer_cik": "0002045371",
+      "label": "not real",
+      "note": "Unlisted fund: no ticker, and every buyer paid the same price on the same day.",
+      "reason": "unlisted fund at a set price",
+      "rows": [
+        [
+          "0000898432-25-000081",
+          "7675394"
+        ],
+        [
+          "0000898432-25-000083",
+          "7411799"
+        ],
+        [
+          "0000898432-25-000085",
+          "8107345"
+        ]
+      ],
+      "source": "",
+      "ticker": "NONE"
+    },
+    "124380ea8c6c78bd": {
+      "confidence": "high",
+      "filing_date": "2025-04-15",
+      "group": "random",
+      "issuer_cik": "0001133470",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001250853-25-000002",
+          "7677782"
+        ],
+        [
+          "0001250853-25-000003",
+          "8617539"
+        ],
+        [
+          "0001250853-25-000004",
+          "8450098"
+        ]
+      ],
+      "source": "",
+      "ticker": "CVGW"
+    },
+    "128a1fce805676ce": {
+      "confidence": "high",
+      "filing_date": "2025-03-03",
+      "group": "random",
+      "issuer_cik": "0001853962",
+      "label": "not real",
+      "note": "The company announced a private placement to directors and officers at C$0.80, closed that day. The footnotes give the same C$0.80.",
+      "reason": "private or negotiated deal",
+      "rows": [
+        [
+          "0000912282-25-000211",
+          "8705086"
+        ],
+        [
+          "0000912282-25-000213",
+          "8388011"
+        ],
+        [
+          "0000912282-25-000215",
+          "8247035"
+        ],
+        [
+          "0000912282-25-000217",
+          "7060632"
+        ],
+        [
+          "0000912282-25-000219",
+          "7018725"
+        ],
+        [
+          "0000912282-25-000221",
+          "7256614"
+        ]
+      ],
+      "source": "https://www.newswire.ca/news-releases/i-80-gold-completes-further-steps-in-support-of-its-recapitalization-plan-895176237.html",
+      "ticker": "IAUX"
+    },
+    "1711ba727e264be1": {
+      "confidence": "high",
+      "filing_date": "2025-03-31",
+      "group": "random",
+      "issuer_cik": "0001934850",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001127602-25-010298",
+          "7572844"
+        ],
+        [
+          "0001127602-25-010361",
+          "7053175"
+        ],
+        [
+          "0001127602-25-010494",
+          "7532692"
+        ],
+        [
+          "0001127602-25-010558",
+          "7152240"
+        ],
+        [
+          "0001127602-25-010609",
+          "7266073"
+        ]
+      ],
+      "source": "",
+      "ticker": "FG"
+    },
+    "1760f793fddf08de": {
+      "confidence": "high",
+      "filing_date": "2025-06-16",
+      "group": "suspect",
+      "issuer_cik": "0002040491",
+      "label": "not real",
+      "note": "Every buyer paid $17.00, the IPO price, on the closing date.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0001104659-25-059969",
+          "8436297"
+        ],
+        [
+          "0001104659-25-059970",
+          "7191806"
+        ],
+        [
+          "0001104659-25-059971",
+          "7420124"
+        ],
+        [
+          "0001104659-25-059972",
+          "8574973"
+        ]
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/2040491/000204049126000011/asic-20251231.htm",
+      "ticker": "ASIC"
+    },
+    "182abd1a8f62f9e4": {
+      "confidence": "high",
+      "filing_date": "2025-10-16",
+      "group": "random",
+      "issuer_cik": "0001867949",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001193125-25-241575",
+          "8786470"
+        ],
+        [
+          "0001193125-25-241640",
+          "8786552"
+        ],
+        [
+          "0001193125-25-241563",
+          "8785913"
+        ]
+      ],
+      "source": "",
+      "ticker": "REFI"
+    },
+    "185a6d4a59e3298e": {
+      "confidence": "high",
+      "filing_date": "2025-05-16",
+      "group": "random",
+      "issuer_cik": "0000731766",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000731766-25-000140",
+          "8023442"
+        ],
+        [
+          "0000731766-25-000145",
+          "7677500"
+        ],
+        [
+          "0000731766-25-000146",
+          "7624463"
+        ]
+      ],
+      "source": "",
+      "ticker": "UNH"
+    },
+    "195098c18e93509c": {
+      "confidence": "high",
+      "filing_date": "2025-04-23",
+      "group": "random",
+      "issuer_cik": "0000091576",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000091576-25-000051",
+          "7936036"
+        ],
+        [
+          "0000091576-25-000052",
+          "8251244"
+        ],
+        [
+          "0000091576-25-000053",
+          "7899140"
+        ]
+      ],
+      "source": "",
+      "ticker": "KEY"
+    },
+    "1ad46a6381e6e9da": {
+      "confidence": "high",
+      "filing_date": "2025-06-16",
+      "group": "suspect",
+      "issuer_cik": "0001482512",
+      "label": "not real",
+      "note": "Every buyer paid $2.23, the public offering price announced the day before.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0001482512-25-000090",
+          "8641945"
+        ],
+        [
+          "0001482512-25-000091",
+          "7734356"
+        ],
+        [
+          "0001482512-25-000092",
+          "8370023"
+        ],
+        [
+          "0001482512-25-000093",
+          "8417952"
+        ],
+        [
+          "0001482512-25-000094",
+          "8437378"
+        ],
+        [
+          "0001482512-25-000095",
+          "8518575"
+        ],
+        [
+          "0001482512-25-000096",
+          "7547523"
+        ],
+        [
+          "0001482512-25-000097",
+          "7300538"
+        ],
+        [
+          "0001482512-25-000098",
+          "7435702"
+        ],
+        [
+          "0001482512-25-000099",
+          "8411793"
+        ],
+        [
+          "0001482512-25-000100",
+          "8232941"
+        ],
+        [
+          "0001482512-25-000101",
+          "7033387"
+        ],
+        [
+          "0001482512-25-000102",
+          "8166065"
+        ],
+        [
+          "0001482512-25-000103",
+          "7830270"
+        ]
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/1482512/000119312525139277/d933966dex991.htm",
+      "ticker": "HPP"
+    },
+    "1af4a5bfd9493ec9": {
+      "confidence": "high",
+      "filing_date": "2025-03-27",
+      "group": "random",
+      "issuer_cik": "0001571123",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001571123-25-000027",
+          "7054101"
+        ],
+        [
+          "0001571123-25-000037",
+          "7300380"
+        ],
+        [
+          "0001571123-25-000036",
+          "7487636"
+        ]
+      ],
+      "source": "",
+      "ticker": "SAIC"
+    },
+    "1c8264c6fde76acb": {
+      "confidence": "high",
+      "filing_date": "2025-03-17",
+      "group": "random",
+      "issuer_cik": "0001032208",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001062993-25-005403",
+          "8501559"
+        ],
+        [
+          "0001062993-25-005655",
+          "7674356"
+        ],
+        [
+          "0001062993-25-005656",
+          "7277473"
+        ]
+      ],
+      "source": "",
+      "ticker": "SRE"
+    },
+    "1cb4da9102fe7582": {
+      "confidence": "high",
+      "filing_date": "2025-03-06",
+      "group": "random",
+      "issuer_cik": "0001771515",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001771515-25-000021",
+          "7207254"
+        ],
+        [
+          "0001771515-25-000047",
+          "7390336"
+        ],
+        [
+          "0001771515-25-000049",
+          "7931096"
+        ]
+      ],
+      "source": "",
+      "ticker": "GO"
+    },
+    "1d37ee2f66610b83": {
+      "confidence": "high",
+      "filing_date": "2025-02-07",
+      "group": "random",
+      "issuer_cik": "0001325670",
+      "label": "real",
+      "note": "Two of three buyers share one trade price, but each also bought at other prices or on other days.",
+      "reason": "",
+      "rows": [
+        [
+          "0000950170-25-013021",
+          "8049862"
+        ],
+        [
+          "0000950170-25-013021",
+          "8049863"
+        ],
+        [
+          "0000950170-25-015254",
+          "7612216"
+        ],
+        [
+          "0000950170-25-015279",
+          "7380286"
+        ],
+        [
+          "0000950170-25-016401",
+          "7070724"
+        ],
+        [
+          "0000950170-25-016429",
+          "7534116"
+        ]
+      ],
+      "source": "",
+      "ticker": "FRST"
+    },
+    "24143e0ebdb97570": {
+      "confidence": "high",
+      "filing_date": "2025-11-14",
+      "group": "random",
+      "issuer_cik": "0000717806",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001193125-25-264551",
+          "8792736"
+        ],
+        [
+          "0001193125-25-266361",
+          "8793417"
+        ],
+        [
+          "0001193125-25-266361",
+          "8793418"
+        ],
+        [
+          "0001193125-25-283386",
+          "8801251"
+        ]
+      ],
+      "source": "",
+      "ticker": "FUSB"
+    },
+    "25620921a87267bf": {
+      "confidence": "high",
+      "filing_date": "2025-04-01",
+      "group": "random",
+      "issuer_cik": "0000728387",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000950170-25-048696",
+          "7623534"
+        ],
+        [
+          "0000950170-25-048698",
+          "7244420"
+        ],
+        [
+          "0000950170-25-048775",
+          "7140831"
+        ]
+      ],
+      "source": "",
+      "ticker": "CATX"
+    },
+    "27451e2e557821ca": {
+      "confidence": "high",
+      "filing_date": "2025-02-20",
+      "group": "random",
+      "issuer_cik": "0001748790",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001415889-25-003720",
+          "7066250"
+        ],
+        [
+          "0001415889-25-004098",
+          "7020172"
+        ],
+        [
+          "0001415889-25-004860",
+          "8550463"
+        ],
+        [
+          "0001415889-25-004860",
+          "8550464"
+        ]
+      ],
+      "source": "",
+      "ticker": "AMCR"
+    },
+    "2773c8482482e39d": {
+      "confidence": "low",
+      "filing_date": "2025-10-29",
+      "group": "random",
+      "issuer_cik": "0000105132",
+      "label": "real",
+      "note": "Two of the three paid $200.46 on the same day. No note suggests anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000105132-25-000068",
+          "8789231"
+        ],
+        [
+          "0000105132-25-000085",
+          "8790577"
+        ],
+        [
+          "0000105132-25-000086",
+          "8790585"
+        ]
+      ],
+      "source": "",
+      "ticker": "WDFC"
+    },
+    "2a21f993a5a0741d": {
+      "confidence": "high",
+      "filing_date": "2025-01-13",
+      "group": "suspect",
+      "issuer_cik": "0001420720",
+      "label": "not real",
+      "note": "Footnotes say the shares were bought under a Securities Purchase Agreement with the company.",
+      "reason": "private or negotiated deal",
+      "rows": [
+        [
+          "0001104659-25-003058",
+          "7641534"
+        ],
+        [
+          "0001104659-25-003060",
+          "8596749"
+        ],
+        [
+          "0001104659-25-003061",
+          "6999454"
+        ],
+        [
+          "0001104659-25-003062",
+          "8380865"
+        ],
+        [
+          "0001104659-25-003063",
+          "7340120"
+        ],
+        [
+          "0001104659-25-003064",
+          "7253024"
+        ]
+      ],
+      "source": "",
+      "ticker": "IBIO"
+    },
+    "2aaded0c7bba5325": {
+      "confidence": "high",
+      "filing_date": "2025-02-10",
+      "group": "random",
+      "issuer_cik": "0000915840",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000915840-25-000029",
+          "8088625"
+        ],
+        [
+          "0000915840-25-000031",
+          "7992735"
+        ],
+        [
+          "0000915840-25-000032",
+          "8080315"
+        ],
+        [
+          "0000915840-25-000032",
+          "8080316"
+        ]
+      ],
+      "source": "",
+      "ticker": "BZH"
+    },
+    "33475102043e7e88": {
+      "confidence": "high",
+      "filing_date": "2025-05-27",
+      "group": "random",
+      "issuer_cik": "0001842279",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001628280-25-027247",
+          "8308918"
+        ],
+        [
+          "0001628280-25-027981",
+          "8488158"
+        ],
+        [
+          "0001628280-25-027982",
+          "8600859"
+        ]
+      ],
+      "source": "",
+      "ticker": "OPAL"
+    },
+    "3361dcf13b2aeac1": {
+      "confidence": "high",
+      "filing_date": "2025-07-18",
+      "group": "suspect",
+      "issuer_cik": "0001891101",
+      "label": "not real",
+      "note": "Every buyer paid $1.25, the public offering price, on the closing date.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0001140361-25-026472",
+          "8730370"
+        ],
+        [
+          "0001140361-25-026474",
+          "8730169"
+        ],
+        [
+          "0001140361-25-026476",
+          "8730617"
+        ]
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/1891101/000114036125026415/ny20051996x2_424b5.htm",
+      "ticker": "BRCC"
+    },
+    "352e10b762a32040": {
+      "confidence": "high",
+      "filing_date": "2025-07-30",
+      "group": "suspect",
+      "issuer_cik": "0001916099",
+      "label": "not real",
+      "note": "Unlisted fund: no ticker, and every buyer paid the same price on the same day.",
+      "reason": "unlisted fund at a set price",
+      "rows": [
+        [
+          "0000950170-25-100319",
+          "8734425"
+        ],
+        [
+          "0000950170-25-100321",
+          "8734923"
+        ],
+        [
+          "0000950170-25-100322",
+          "8734324"
+        ],
+        [
+          "0000950170-25-100323",
+          "8734433"
+        ]
+      ],
+      "source": "",
+      "ticker": "NONE"
+    },
+    "3906bbaa83452316": {
+      "confidence": "high",
+      "filing_date": "2025-03-17",
+      "group": "random",
+      "issuer_cik": "0001370755",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000950170-25-038900",
+          "8502569"
+        ],
+        [
+          "0000950170-25-038894",
+          "8709600"
+        ],
+        [
+          "0000950170-25-040589",
+          "7179313"
+        ]
+      ],
+      "source": "",
+      "ticker": "TCPC"
+    },
+    "397614eec63b5dac": {
+      "confidence": "medium",
+      "filing_date": "2025-08-29",
+      "group": "random",
+      "issuer_cik": "0001810546",
+      "label": "real",
+      "note": "Two of the three report the same average price from many market trades; the third bought on another day.",
+      "reason": "",
+      "rows": [
+        [
+          "0001193125-25-188682",
+          "8753923"
+        ],
+        [
+          "0001193125-25-188694",
+          "8754416"
+        ],
+        [
+          "0001193125-25-192159",
+          "8756181"
+        ]
+      ],
+      "source": "",
+      "ticker": "EBC"
+    },
+    "3a34d6e2f1f95ba1": {
+      "confidence": "high",
+      "filing_date": "2025-12-22",
+      "group": "random",
+      "issuer_cik": "0001682639",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases. A footnote says \"open market\".",
+      "reason": "",
+      "rows": [
+        [
+          "0001104659-25-122897",
+          "8829593"
+        ],
+        [
+          "0001104659-25-123366",
+          "8829953"
+        ],
+        [
+          "0001104659-25-123505",
+          "8829765"
+        ]
+      ],
+      "source": "",
+      "ticker": "HYPD"
+    },
+    "3aa75520c7d6631a": {
+      "confidence": "high",
+      "filing_date": "2025-01-15",
+      "group": "suspect",
+      "issuer_cik": "0001755953",
+      "label": "not real",
+      "note": "Every buyer also got a warrant at $1.50, as in the company's non-brokered sale to management and the board on Jan 13, 2025.",
+      "reason": "private or negotiated deal",
+      "rows": [
+        [
+          "0001213900-25-003837",
+          "7694404"
+        ],
+        [
+          "0001213900-25-003841",
+          "8627246"
+        ],
+        [
+          "0001213900-25-003843",
+          "7987094"
+        ],
+        [
+          "0001213900-25-003845",
+          "7836362"
+        ],
+        [
+          "0001213900-25-003858",
+          "7997631"
+        ],
+        [
+          "0001213900-25-003921",
+          "8416346"
+        ],
+        [
+          "0001213900-25-003945",
+          "8431018"
+        ]
+      ],
+      "source": "https://www.accessnewswire.com/newsroom/en/banking-and-financial-services/gryphon-digital-mining-announces-non-brokered-285-million-offering-wi-968036",
+      "ticker": "GRYP"
+    },
+    "3b44042071b86378": {
+      "confidence": "low",
+      "filing_date": "2025-12-10",
+      "group": "suspect",
+      "issuer_cik": "0001855474",
+      "label": "unsure",
+      "note": "Two of three buyers split the same prices in an exact 10/90 ratio on two days, which suggests a shared order. The filings don't say.",
+      "reason": "",
+      "rows": [
+        [
+          "0001193125-25-314654",
+          "8821728"
+        ],
+        [
+          "0001193125-25-314665",
+          "8821189"
+        ],
+        [
+          "0001193125-25-314654",
+          "8821729"
+        ],
+        [
+          "0001193125-25-314665",
+          "8821190"
+        ],
+        [
+          "0001193125-25-314654",
+          "8821730"
+        ],
+        [
+          "0001193125-25-314665",
+          "8821191"
+        ],
+        [
+          "0001193125-25-314668",
+          "8821198"
+        ]
+      ],
+      "source": "",
+      "ticker": "AIRJ"
+    },
+    "3bb4e94eb1983c8c": {
+      "confidence": "high",
+      "filing_date": "2025-02-10",
+      "group": "random",
+      "issuer_cik": "0001417398",
+      "label": "real",
+      "note": "4 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001417398-25-000068",
+          "7775490"
+        ],
+        [
+          "0001417398-25-000069",
+          "8298498"
+        ],
+        [
+          "0001417398-25-000070",
+          "8669439"
+        ],
+        [
+          "0001417398-25-000071",
+          "8128424"
+        ]
+      ],
+      "source": "",
+      "ticker": "HI"
+    },
+    "3f39ab02c9cb80e4": {
+      "confidence": "high",
+      "filing_date": "2025-05-23",
+      "group": "random",
+      "issuer_cik": "0001979414",
+      "label": "real",
+      "note": "4 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001213900-25-045539",
+          "7914387"
+        ],
+        [
+          "0001213900-25-045539",
+          "7914388"
+        ],
+        [
+          "0001213900-25-045595",
+          "7066120"
+        ],
+        [
+          "0001213900-25-045603",
+          "7563834"
+        ],
+        [
+          "0001213900-25-045539",
+          "7914389"
+        ],
+        [
+          "0001213900-25-045539",
+          "7914390"
+        ],
+        [
+          "0001213900-25-045539",
+          "7914391"
+        ],
+        [
+          "0001213900-25-046941",
+          "7936667"
+        ],
+        [
+          "0001213900-25-047511",
+          "7066243"
+        ]
+      ],
+      "source": "",
+      "ticker": "NTHI"
+    },
+    "40411cefa6ada87d": {
+      "confidence": "high",
+      "filing_date": "2025-05-12",
+      "group": "random",
+      "issuer_cik": "0001868159",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001868159-25-000065",
+          "7425591"
+        ],
+        [
+          "0000950170-25-066172",
+          "8288746"
+        ],
+        [
+          "0000950170-25-069614",
+          "7839740"
+        ]
+      ],
+      "source": "",
+      "ticker": "LINE"
+    },
+    "4693b7526d56a1c4": {
+      "confidence": "high",
+      "filing_date": "2025-05-08",
+      "group": "random",
+      "issuer_cik": "0000095029",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001127602-25-013640",
+          "8366925"
+        ],
+        [
+          "0001127602-25-013644",
+          "8460299"
+        ],
+        [
+          "0001127602-25-013651",
+          "7282650"
+        ]
+      ],
+      "source": "",
+      "ticker": "RGR"
+    },
+    "474eb44df6335c0a": {
+      "confidence": "high",
+      "filing_date": "2025-12-03",
+      "group": "suspect",
+      "issuer_cik": "0001616203",
+      "label": "not real",
+      "note": "Unlisted fund: no ticker, and every buyer paid the same price on the same day.",
+      "reason": "unlisted fund at a set price",
+      "rows": [
+        [
+          "0000945621-25-001165",
+          "8814314"
+        ],
+        [
+          "0000945621-25-001167",
+          "8814672"
+        ],
+        [
+          "0000945621-25-001169",
+          "8814415"
+        ]
+      ],
+      "source": "",
+      "ticker": "NONE"
+    },
+    "489967a626e4f9fb": {
+      "confidence": "high",
+      "filing_date": "2025-12-29",
+      "group": "random",
+      "issuer_cik": "0001326190",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001698665-25-000005",
+          "8831447"
+        ],
+        [
+          "0001409939-25-000005",
+          "8832384"
+        ],
+        [
+          "0001527204-25-000005",
+          "8833737"
+        ]
+      ],
+      "source": "",
+      "ticker": "ALT"
+    },
+    "4967c5bedb826ba4": {
+      "confidence": "high",
+      "filing_date": "2025-05-06",
+      "group": "random",
+      "issuer_cik": "0001520006",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001520006-25-000141",
+          "7597597"
+        ],
+        [
+          "0001520006-25-000143",
+          "8452713"
+        ],
+        [
+          "0001520006-25-000147",
+          "7166072"
+        ]
+      ],
+      "source": "",
+      "ticker": "MTDR"
+    },
+    "4fb4f54617809553": {
+      "confidence": "high",
+      "filing_date": "2025-11-25",
+      "group": "suspect",
+      "issuer_cik": "0001660334",
+      "label": "not real",
+      "note": "Every buyer paid $4.24, the private placement price, on the expected closing date.",
+      "reason": "private or negotiated deal",
+      "rows": [
+        [
+          "0001494695-25-000004",
+          "8809521"
+        ],
+        [
+          "0001556327-25-000004",
+          "8810312"
+        ],
+        [
+          "0001579649-25-000004",
+          "8810650"
+        ],
+        [
+          "0002043558-25-000003",
+          "8811959"
+        ],
+        [
+          "0002046750-25-000004",
+          "8809649"
+        ]
+      ],
+      "source": "https://finviz.com/news/237215/verrica-pharmaceuticals-announces-private-placement-financing-of-50-million-to-retire-debt-and-extend-cash-runway",
+      "ticker": "VRCA"
+    },
+    "50092af589e077dc": {
+      "confidence": "high",
+      "filing_date": "2025-11-20",
+      "group": "random",
+      "issuer_cik": "0001494891",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001720602-25-000004",
+          "8797347"
+        ],
+        [
+          "0002097345-25-000006",
+          "8805976"
+        ],
+        [
+          "0001300111-25-000005",
+          "8806363"
+        ],
+        [
+          "0001720602-25-000011",
+          "8806190"
+        ]
+      ],
+      "source": "",
+      "ticker": "SRTS"
+    },
+    "50a2e06560702a49": {
+      "confidence": "high",
+      "filing_date": "2025-03-17",
+      "group": "random",
+      "issuer_cik": "0001598665",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001598665-25-000018",
+          "7551485"
+        ],
+        [
+          "0001598665-25-000019",
+          "7381138"
+        ],
+        [
+          "0001598665-25-000020",
+          "7110953"
+        ]
+      ],
+      "source": "",
+      "ticker": "HRTG"
+    },
+    "590aebb2e71c8630": {
+      "confidence": "high",
+      "filing_date": "2025-05-21",
+      "group": "random",
+      "issuer_cik": "0001842279",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001628280-25-026841",
+          "7062385"
+        ],
+        [
+          "0001628280-25-027062",
+          "7048600"
+        ],
+        [
+          "0001628280-25-026841",
+          "7062386"
+        ],
+        [
+          "0001628280-25-027062",
+          "7048601"
+        ],
+        [
+          "0001628280-25-027063",
+          "8182739"
+        ]
+      ],
+      "source": "",
+      "ticker": "OPAL"
+    },
+    "5932539be8c42b0e": {
+      "confidence": "high",
+      "filing_date": "2025-11-25",
+      "group": "suspect",
+      "issuer_cik": "0001009759",
+      "label": "not real",
+      "note": "Footnotes say the shares were bought in the company's private offering.",
+      "reason": "private or negotiated deal",
+      "rows": [
+        [
+          "0001009759-25-000058",
+          "8811518"
+        ],
+        [
+          "0001009759-25-000059",
+          "8810203"
+        ],
+        [
+          "0001009759-25-000060",
+          "8810651"
+        ],
+        [
+          "0001009759-25-000061",
+          "8810809"
+        ],
+        [
+          "0001009759-25-000062",
+          "8811445"
+        ],
+        [
+          "0001009759-25-000063",
+          "8809550"
+        ]
+      ],
+      "source": "",
+      "ticker": "CGEH"
+    },
+    "5b4f19d49398c278": {
+      "confidence": "high",
+      "filing_date": "2025-08-25",
+      "group": "suspect",
+      "issuer_cik": "0000706129",
+      "label": "not real",
+      "note": "Every buyer paid $14.50, the public offering price, on the closing date.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0000706129-25-000150",
+          "8753619"
+        ],
+        [
+          "0000706129-25-000151",
+          "8753279"
+        ],
+        [
+          "0000706129-25-000152",
+          "8753541"
+        ],
+        [
+          "0000706129-25-000153",
+          "8753353"
+        ],
+        [
+          "0000706129-25-000154",
+          "8753083"
+        ]
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/706129/000207709625000039/ea025423001ex99-1_horizon.htm",
+      "ticker": "HBNC"
+    },
+    "5c3c139cf027483f": {
+      "confidence": "high",
+      "filing_date": "2025-01-30",
+      "group": "suspect",
+      "issuer_cik": "0001535778",
+      "label": "not real",
+      "note": "Every buyer paid $15.53, the public offering price, on the delivery date.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0001415889-25-002369",
+          "7711593"
+        ],
+        [
+          "0001415889-25-002370",
+          "8121411"
+        ],
+        [
+          "0001415889-25-002371",
+          "7512731"
+        ],
+        [
+          "0001415889-25-002372",
+          "8111038"
+        ],
+        [
+          "0001415889-25-002373",
+          "7880007"
+        ],
+        [
+          "0001415889-25-002374",
+          "8565639"
+        ],
+        [
+          "0001415889-25-002375",
+          "7978450"
+        ]
+      ],
+      "source": "https://www.prnewswire.com/news-releases/msc-income-fund-prices-public-offering-302362610.html",
+      "ticker": "NONE"
+    },
+    "5c8594d6a11c8dea": {
+      "confidence": "high",
+      "filing_date": "2025-12-29",
+      "group": "random",
+      "issuer_cik": "0001923622",
+      "label": "not real",
+      "note": "Unlisted fund: no ticker, and every buyer paid the same price on the same day.",
+      "reason": "unlisted fund at a set price",
+      "rows": [
+        [
+          "0001921974-25-000004",
+          "8833160"
+        ],
+        [
+          "0001922175-25-000004",
+          "8833062"
+        ],
+        [
+          "0001922583-25-000005",
+          "8833143"
+        ]
+      ],
+      "source": "",
+      "ticker": "None"
+    },
+    "5cd6dda0ee7b1de9": {
+      "confidence": "high",
+      "filing_date": "2025-10-15",
+      "group": "suspect",
+      "issuer_cik": "0001981546",
+      "label": "not real",
+      "note": "Every buyer paid $24.00, the IPO price.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0000898432-25-000823",
+          "8783527"
+        ],
+        [
+          "0000898432-25-000824",
+          "8782389"
+        ],
+        [
+          "0000898432-25-000836",
+          "8784558"
+        ],
+        [
+          "0000898432-25-000838",
+          "8784948"
+        ]
+      ],
+      "source": "https://www.renaissancecapital.com/IPO-Center/News/113944/tennessee-community-bank-commercial-bancgroup-prices-upsized-ipo-at-24",
+      "ticker": "CBK"
+    },
+    "5d55303745b5c814": {
+      "confidence": "high",
+      "filing_date": "2025-05-01",
+      "group": "random",
+      "issuer_cik": "0001520006",
+      "label": "real",
+      "note": "4 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001520006-25-000131",
+          "8075077"
+        ],
+        [
+          "0001520006-25-000129",
+          "8216985"
+        ],
+        [
+          "0001520006-25-000133",
+          "7270976"
+        ],
+        [
+          "0001520006-25-000136",
+          "7591721"
+        ],
+        [
+          "0001520006-25-000137",
+          "7225328"
+        ]
+      ],
+      "source": "",
+      "ticker": "MTDR"
+    },
+    "5d6e019525e867f1": {
+      "confidence": "high",
+      "filing_date": "2025-07-03",
+      "group": "suspect",
+      "issuer_cik": "0001279704",
+      "label": "not real",
+      "note": "Every buyer also got warrants at $5.25, matching the public offering that closed July 2, 2025. The company said executives took part.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0001104659-25-065570",
+          "7859925"
+        ],
+        [
+          "0001104659-25-065572",
+          "7860382"
+        ],
+        [
+          "0001104659-25-065573",
+          "8157639"
+        ]
+      ],
+      "source": "https://finviz.com/news/94678/cellectar-biosciences-announces-closing-of-69-million-underwritten-public-offering-including-full-exercise-of-over-allotment-option",
+      "ticker": "CLRB"
+    },
+    "5e7d530aa24fec04": {
+      "confidence": "high",
+      "filing_date": "2025-02-04",
+      "group": "random",
+      "issuer_cik": "0001725160",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001725160-25-000028",
+          "7447333"
+        ],
+        [
+          "0001725160-25-000029",
+          "7257569"
+        ],
+        [
+          "0001725160-25-000030",
+          "7618078"
+        ]
+      ],
+      "source": "",
+      "ticker": "ZNTL"
+    },
+    "67fb1bb66ff3f4a3": {
+      "confidence": "high",
+      "filing_date": "2025-12-17",
+      "group": "random",
+      "issuer_cik": "0000031107",
+      "label": "not real",
+      "note": "Six of seven filers received shares under the Director's Fee Program, per their own footnotes.",
+      "reason": "conversion or compensation",
+      "rows": [
+        [
+          "0001498290-25-000018",
+          "8821534"
+        ],
+        [
+          "0000031107-25-000039",
+          "8828398"
+        ],
+        [
+          "0000031107-25-000041",
+          "8828519"
+        ],
+        [
+          "0000031107-25-000043",
+          "8827393"
+        ],
+        [
+          "0000031107-25-000045",
+          "8827316"
+        ],
+        [
+          "0000031107-25-000047",
+          "8827528"
+        ],
+        [
+          "0000031107-25-000049",
+          "8827515"
+        ]
+      ],
+      "source": "",
+      "ticker": "EML"
+    },
+    "694b66239452409f": {
+      "confidence": "high",
+      "filing_date": "2025-11-07",
+      "group": "suspect",
+      "issuer_cik": "0001873951",
+      "label": "not real",
+      "note": "Every buyer paid $21.00, the IPO price.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0000897069-25-001653",
+          "8796299"
+        ],
+        [
+          "0000897069-25-001655",
+          "8795914"
+        ],
+        [
+          "0000897069-25-001657",
+          "8796219"
+        ],
+        [
+          "0000897069-25-001661",
+          "8796476"
+        ],
+        [
+          "0000897069-25-001663",
+          "8795997"
+        ],
+        [
+          "0000897069-25-001665",
+          "8796141"
+        ],
+        [
+          "0000897069-25-001667",
+          "8796533"
+        ]
+      ],
+      "source": "https://www.iposcoop.com/2025-pricings/",
+      "ticker": "XZO"
+    },
+    "6c6980c2ce25910e": {
+      "confidence": "high",
+      "filing_date": "2025-05-12",
+      "group": "random",
+      "issuer_cik": "0000765880",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001628280-25-020760",
+          "8427695"
+        ],
+        [
+          "0001628280-25-024514",
+          "8723821"
+        ],
+        [
+          "0001628280-25-024517",
+          "8341787"
+        ]
+      ],
+      "source": "",
+      "ticker": "DOC"
+    },
+    "6e007548ec7cafde": {
+      "confidence": "high",
+      "filing_date": "2025-06-11",
+      "group": "random",
+      "issuer_cik": "0001916099",
+      "label": "not real",
+      "note": "Unlisted fund: no ticker, and every buyer paid the same price on the same day.",
+      "reason": "unlisted fund at a set price",
+      "rows": [
+        [
+          "0000950170-25-084857",
+          "7544224"
+        ],
+        [
+          "0000950170-25-084859",
+          "7633448"
+        ],
+        [
+          "0000950170-25-084860",
+          "7970877"
+        ],
+        [
+          "0000950170-25-084863",
+          "8194950"
+        ]
+      ],
+      "source": "",
+      "ticker": "NONE"
+    },
+    "6e136b155e883761": {
+      "confidence": "high",
+      "filing_date": "2025-06-13",
+      "group": "random",
+      "issuer_cik": "0001632127",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001632127-25-000082",
+          "8036762"
+        ],
+        [
+          "0001632127-25-000084",
+          "7655865"
+        ],
+        [
+          "0001632127-25-000086",
+          "7581158"
+        ],
+        [
+          "0001632127-25-000086",
+          "7581159"
+        ]
+      ],
+      "source": "",
+      "ticker": "CABO"
+    },
+    "705219442ff2cd70": {
+      "confidence": "high",
+      "filing_date": "2025-02-18",
+      "group": "random",
+      "issuer_cik": "0002017206",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000950170-25-022572",
+          "8570493"
+        ],
+        [
+          "0000950170-25-022572",
+          "8570494"
+        ],
+        [
+          "0000950170-25-022576",
+          "7801555"
+        ],
+        [
+          "0000950170-25-022582",
+          "7623481"
+        ]
+      ],
+      "source": "",
+      "ticker": "MRP"
+    },
+    "72ae32360f6573f5": {
+      "confidence": "high",
+      "filing_date": "2025-12-05",
+      "group": "random",
+      "issuer_cik": "0002044327",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001104659-25-118579",
+          "8817124"
+        ],
+        [
+          "0001104659-25-118198",
+          "8814697"
+        ],
+        [
+          "0001104659-25-118367",
+          "8816692"
+        ],
+        [
+          "0001104659-25-118677",
+          "8816494"
+        ]
+      ],
+      "source": "",
+      "ticker": "CFND"
+    },
+    "72bb4e704aa7e01a": {
+      "confidence": "low",
+      "filing_date": "2025-05-23",
+      "group": "suspect",
+      "issuer_cik": "0000731653",
+      "label": "unsure",
+      "note": "Seven insiders paid $13.62 on one day, 11,009 shares in total. One price site shows 3,100 shares traded that day, which suggests a deal off the exchange but does not prove it.",
+      "reason": "",
+      "rows": [
+        [
+          "0001199012-25-000001",
+          "7477018"
+        ],
+        [
+          "0001199012-25-000002",
+          "7282293"
+        ],
+        [
+          "0001199012-25-000003",
+          "7273865"
+        ],
+        [
+          "0001199012-25-000004",
+          "7797988"
+        ],
+        [
+          "0001199012-25-000005",
+          "7737493"
+        ],
+        [
+          "0001199012-25-000006",
+          "7910710"
+        ],
+        [
+          "0001199012-25-000007",
+          "7773176"
+        ]
+      ],
+      "source": "https://stocknear.com/stocks/UBCP/history",
+      "ticker": "UBCP"
+    },
+    "732fe9833b3db1aa": {
+      "confidence": "low",
+      "filing_date": "2025-03-13",
+      "group": "random",
+      "issuer_cik": "0002007855",
+      "label": "unsure",
+      "note": "Two of three buyers report the same share counts at the same average prices on both days. That could be one shared order, and the filings don't say.",
+      "reason": "",
+      "rows": [
+        [
+          "0000950103-25-003235",
+          "8542239"
+        ],
+        [
+          "0000950103-25-003236",
+          "7548915"
+        ],
+        [
+          "0000950103-25-003282",
+          "7155955"
+        ],
+        [
+          "0000950103-25-003283",
+          "7804831"
+        ],
+        [
+          "0000950103-25-003433",
+          "7409735"
+        ]
+      ],
+      "source": "",
+      "ticker": "VG"
+    },
+    "74dd488522d13299": {
+      "confidence": "high",
+      "filing_date": "2025-11-06",
+      "group": "random",
+      "issuer_cik": "0001553643",
+      "label": "not real",
+      "note": "Every buyer paid $2.20, the underwritten offering price. The company said insiders took part.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0001213900-25-106835",
+          "8794020"
+        ],
+        [
+          "0001213900-25-106836",
+          "8793427"
+        ],
+        [
+          "0001213900-25-106837",
+          "8792447"
+        ],
+        [
+          "0001213900-25-106838",
+          "8793275"
+        ]
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/1553643/000121390025106398/ea026385501ex99-1_relmada.htm",
+      "ticker": "RLMD"
+    },
+    "76b5bc795d2644c1": {
+      "confidence": "high",
+      "filing_date": "2025-11-25",
+      "group": "suspect",
+      "issuer_cik": "0002065601",
+      "label": "not real",
+      "note": "Every buyer paid $21.00, the IPO price.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0001104659-25-116099",
+          "8811099"
+        ],
+        [
+          "0001104659-25-116100",
+          "8810917"
+        ],
+        [
+          "0001104659-25-116101",
+          "8810276"
+        ],
+        [
+          "0001104659-25-116102",
+          "8811127"
+        ],
+        [
+          "0001104659-25-116103",
+          "8810261"
+        ],
+        [
+          "0001104659-25-116104",
+          "8809760"
+        ],
+        [
+          "0001104659-25-116105",
+          "8810836"
+        ],
+        [
+          "0001104659-25-116106",
+          "8811446"
+        ],
+        [
+          "0001104659-25-116107",
+          "8810063"
+        ],
+        [
+          "0001104659-25-116108",
+          "8811832"
+        ],
+        [
+          "0001104659-25-116109",
+          "8809964"
+        ],
+        [
+          "0001104659-25-116110",
+          "8810994"
+        ],
+        [
+          "0001104659-25-116111",
+          "8810250"
+        ],
+        [
+          "0001104659-25-116113",
+          "8811125"
+        ],
+        [
+          "0001104659-25-116114",
+          "8811699"
+        ],
+        [
+          "0001104659-25-116116",
+          "8811690"
+        ],
+        [
+          "0001104659-25-116118",
+          "8811046"
+        ]
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/2065601/000110465925114684/tm2512009-13_424b4.htm",
+      "ticker": "CBC"
+    },
+    "77387cc4f2adc6ea": {
+      "confidence": "high",
+      "filing_date": "2025-07-21",
+      "group": "suspect",
+      "issuer_cik": "0002031283",
+      "label": "not real",
+      "note": "Unlisted fund: no ticker, and every buyer paid the same price on the same day.",
+      "reason": "unlisted fund at a set price",
+      "rows": [
+        [
+          "0000945621-25-000597",
+          "8730756"
+        ],
+        [
+          "0000945621-25-000599",
+          "8731172"
+        ],
+        [
+          "0000945621-25-000601",
+          "8730761"
+        ]
+      ],
+      "source": "",
+      "ticker": "NONE"
+    },
+    "774942f6f6d73256": {
+      "confidence": "high",
+      "filing_date": "2025-12-11",
+      "group": "suspect",
+      "issuer_cik": "0002079999",
+      "label": "not real",
+      "note": "Every buyer paid $21.00, the IPO price, and the footnotes describe the underwriters' lock-up.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0001213900-25-120813",
+          "8822595"
+        ],
+        [
+          "0001213900-25-120814",
+          "8822091"
+        ],
+        [
+          "0001213900-25-120815",
+          "8822597"
+        ],
+        [
+          "0001213900-25-120816",
+          "8822381"
+        ]
+      ],
+      "source": "https://www.renaissancecapital.com/IPO-Center/News/115477/construction-services-provider-cardinal-infrastructure-prices-ipo-at-21",
+      "ticker": "CDNL"
+    },
+    "79df6ad317cfc3ad": {
+      "confidence": "high",
+      "filing_date": "2025-04-23",
+      "group": "suspect",
+      "issuer_cik": "0000946644",
+      "label": "not real",
+      "note": "Three filers bought under a purchase agreement, per their footnotes. Only two filers have purchases outside it.",
+      "reason": "private or negotiated deal",
+      "rows": [
+        [
+          "0001641172-25-002827",
+          "7504454"
+        ],
+        [
+          "0001641172-25-002977",
+          "7919687"
+        ],
+        [
+          "0001641172-25-005860",
+          "8145347"
+        ],
+        [
+          "0001641172-25-005861",
+          "7320842"
+        ],
+        [
+          "0001641172-25-005862",
+          "7746609"
+        ]
+      ],
+      "source": "",
+      "ticker": "AIM"
+    },
+    "7b39a82545e47ee0": {
+      "confidence": "high",
+      "filing_date": "2025-09-11",
+      "group": "random",
+      "issuer_cik": "0000023795",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001415889-25-024301",
+          "8766084"
+        ],
+        [
+          "0001415889-25-024302",
+          "8765152"
+        ],
+        [
+          "0001415889-25-024303",
+          "8765917"
+        ]
+      ],
+      "source": "",
+      "ticker": "CTO"
+    },
+    "7bc955bbc14e229a": {
+      "confidence": "low",
+      "filing_date": "2025-12-08",
+      "group": "suspect",
+      "issuer_cik": "0001449794",
+      "label": "unsure",
+      "note": "Seven insiders paid $17.73 on one day in a thinly traded stock. No note explains the shared price.",
+      "reason": "",
+      "rows": [
+        [
+          "0001464630-25-000003",
+          "8816816"
+        ],
+        [
+          "0001464631-25-000012",
+          "8817240"
+        ],
+        [
+          "0001464633-25-000007",
+          "8817479"
+        ],
+        [
+          "0001729952-25-000002",
+          "8818233"
+        ],
+        [
+          "0001761460-25-000003",
+          "8817340"
+        ],
+        [
+          "0001962038-25-000002",
+          "8818204"
+        ],
+        [
+          "0002045927-25-000002",
+          "8818145"
+        ],
+        [
+          "0001464631-25-000013",
+          "8819443"
+        ]
+      ],
+      "source": "",
+      "ticker": "emby"
+    },
+    "7c09f2a55db91e5e": {
+      "confidence": "high",
+      "filing_date": "2025-01-22",
+      "group": "suspect",
+      "issuer_cik": "0002035149",
+      "label": "not real",
+      "note": "Every buyer paid $24.00, the IPO price, around the closing date.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0000905148-25-000174",
+          "7310067"
+        ],
+        [
+          "0000905148-25-000178",
+          "7274001"
+        ],
+        [
+          "0000905148-25-000180",
+          "7852041"
+        ],
+        [
+          "0000905148-25-000181",
+          "7260623"
+        ],
+        [
+          "0000905148-25-000182",
+          "7448907"
+        ]
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/2035149/000119312525007794/d808403d424b4.htm",
+      "ticker": "FLOC"
+    },
+    "802f60b68b64b967": {
+      "confidence": "high",
+      "filing_date": "2025-04-09",
+      "group": "suspect",
+      "issuer_cik": "0001462418",
+      "label": "not real",
+      "note": "Footnotes say \"private purchase\" under a Purchase and Sale Agreement.",
+      "reason": "private or negotiated deal",
+      "rows": [
+        [
+          "0001664272-25-000254",
+          "7468333"
+        ],
+        [
+          "0001664272-25-000255",
+          "8397244"
+        ],
+        [
+          "0001664272-25-000268",
+          "8070702"
+        ]
+      ],
+      "source": "",
+      "ticker": "ASPS"
+    },
+    "81df1d87a3f3b1aa": {
+      "confidence": "high",
+      "filing_date": "2025-02-24",
+      "group": "random",
+      "issuer_cik": "0001895262",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001628280-25-006912",
+          "8013816"
+        ],
+        [
+          "0001628280-25-006913",
+          "7230409"
+        ],
+        [
+          "0001628280-25-007388",
+          "7041023"
+        ]
+      ],
+      "source": "",
+      "ticker": "NE"
+    },
+    "88365adf3c869c38": {
+      "confidence": "high",
+      "filing_date": "2025-11-03",
+      "group": "random",
+      "issuer_cik": "0001562463",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001198733-25-000004",
+          "8790814"
+        ],
+        [
+          "0001166274-25-000003",
+          "8790693"
+        ],
+        [
+          "0001665618-25-000005",
+          "8794044"
+        ]
+      ],
+      "source": "",
+      "ticker": "INBK"
+    },
+    "888f038fef3c9973": {
+      "confidence": "high",
+      "filing_date": "2025-02-10",
+      "group": "random",
+      "issuer_cik": "0000880641",
+      "label": "not real",
+      "note": "Every buyer paid $32.00, the price of the public offering announced Feb 6, 2025.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0000950170-25-016975",
+          "8574173"
+        ],
+        [
+          "0000950170-25-016979",
+          "8632498"
+        ],
+        [
+          "0000950170-25-016982",
+          "8198331"
+        ],
+        [
+          "0000950170-25-016986",
+          "8132796"
+        ],
+        [
+          "0000950170-25-016989",
+          "7760843"
+        ],
+        [
+          "0000950170-25-016990",
+          "7600347"
+        ],
+        [
+          "0000950170-25-016995",
+          "7784380"
+        ],
+        [
+          "0000950170-25-016998",
+          "8068123"
+        ],
+        [
+          "0000950170-25-017000",
+          "8712227"
+        ],
+        [
+          "0000950170-25-017011",
+          "8073149"
+        ],
+        [
+          "0000950170-25-017061",
+          "8658373"
+        ],
+        [
+          "0000950170-25-017073",
+          "8020353"
+        ],
+        [
+          "0000950170-25-017074",
+          "8463646"
+        ],
+        [
+          "0000950170-25-017076",
+          "8432189"
+        ],
+        [
+          "0000950170-25-017080",
+          "8657540"
+        ],
+        [
+          "0000950170-25-017083",
+          "7978966"
+        ],
+        [
+          "0000950170-25-017086",
+          "7674682"
+        ],
+        [
+          "0000950170-25-017088",
+          "7456021"
+        ],
+        [
+          "0000950170-25-017095",
+          "8522042"
+        ],
+        [
+          "0000950170-25-017096",
+          "7849906"
+        ],
+        [
+          "0000950170-25-017098",
+          "8148315"
+        ]
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/880641/000119312525022730/d861882dex991.htm",
+      "ticker": "EFSI"
+    },
+    "8b58743fba15b731": {
+      "confidence": "high",
+      "filing_date": "2025-12-05",
+      "group": "random",
+      "issuer_cik": "0002073153",
+      "label": "not real",
+      "note": "Every buyer paid $10.00, the stock offering price, on the day it closed.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0001104659-25-118856",
+          "8818267"
+        ],
+        [
+          "0001104659-25-118867",
+          "8818279"
+        ],
+        [
+          "0001104659-25-118874",
+          "8818076"
+        ],
+        [
+          "0001104659-25-118887",
+          "8818454"
+        ]
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/2073153/000110465926035156/hyne-20251231x10k.htm",
+      "ticker": "HYNE"
+    },
+    "8b9d513d27094309": {
+      "confidence": "high",
+      "filing_date": "2025-07-28",
+      "group": "suspect",
+      "issuer_cik": "0001616203",
+      "label": "not real",
+      "note": "Unlisted fund: no ticker, and every buyer paid the same price on the same day.",
+      "reason": "unlisted fund at a set price",
+      "rows": [
+        [
+          "0000945621-25-000635",
+          "8733626"
+        ],
+        [
+          "0000945621-25-000637",
+          "8733967"
+        ],
+        [
+          "0000945621-25-000639",
+          "8734233"
+        ]
+      ],
+      "source": "",
+      "ticker": "NONE"
+    },
+    "8baa2142f4146850": {
+      "confidence": "high",
+      "filing_date": "2025-12-04",
+      "group": "random",
+      "issuer_cik": "0001466026",
+      "label": "real",
+      "note": "Two of four buyers share a price; the other two traded at different prices, and no footnote points to a deal.",
+      "reason": "",
+      "rows": [
+        [
+          "0001466026-25-000077",
+          "8816668"
+        ],
+        [
+          "0001466026-25-000077",
+          "8816669"
+        ],
+        [
+          "0001466026-25-000078",
+          "8817043"
+        ],
+        [
+          "0001466026-25-000080",
+          "8817108"
+        ],
+        [
+          "0001466026-25-000081",
+          "8816841"
+        ]
+      ],
+      "source": "",
+      "ticker": "MSBI"
+    },
+    "8c1d65dbbb89ef71": {
+      "confidence": "low",
+      "filing_date": "2025-06-06",
+      "group": "random",
+      "issuer_cik": "0001814287",
+      "label": "unsure",
+      "note": "Two of three buyers report exactly 86,207 shares at $5.77. That could be one shared decision, and the filings don't say.",
+      "reason": "",
+      "rows": [
+        [
+          "0001814287-25-000038",
+          "8709006"
+        ],
+        [
+          "0001814287-25-000039",
+          "7470354"
+        ],
+        [
+          "0001814287-25-000040",
+          "7880810"
+        ]
+      ],
+      "source": "",
+      "ticker": "ABL"
+    },
+    "8ecd458ce7f0676a": {
+      "confidence": "high",
+      "filing_date": "2025-05-19",
+      "group": "random",
+      "issuer_cik": "0001395937",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000950170-25-074301",
+          "7053719"
+        ],
+        [
+          "0000950170-25-074289",
+          "8466566"
+        ],
+        [
+          "0000950170-25-074297",
+          "7096912"
+        ]
+      ],
+      "source": "",
+      "ticker": "SNDX"
+    },
+    "8f16e8e748c3dcf1": {
+      "confidence": "low",
+      "filing_date": "2025-11-10",
+      "group": "random",
+      "issuer_cik": "0001098151",
+      "label": "unsure",
+      "note": "All three paid exactly $44.50 on the same day. It could be the market price or an arranged block; no note explains it.",
+      "reason": "",
+      "rows": [
+        [
+          "0001437749-25-034083",
+          "8796829"
+        ],
+        [
+          "0001437749-25-034085",
+          "8796811"
+        ],
+        [
+          "0001437749-25-034090",
+          "8796940"
+        ]
+      ],
+      "source": "",
+      "ticker": "FDBC"
+    },
+    "8f23072a01a85d27": {
+      "confidence": "high",
+      "filing_date": "2025-06-10",
+      "group": "random",
+      "issuer_cik": "0001503274",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001562180-25-004655",
+          "8702617"
+        ],
+        [
+          "0001562180-25-004657",
+          "7484748"
+        ],
+        [
+          "0001562180-25-004657",
+          "7484749"
+        ],
+        [
+          "0001562180-25-004679",
+          "7498375"
+        ]
+      ],
+      "source": "",
+      "ticker": "QTRX"
+    },
+    "8f2794544f300b97": {
+      "confidence": "high",
+      "filing_date": "2025-08-15",
+      "group": "suspect",
+      "issuer_cik": "0001438472",
+      "label": "not real",
+      "note": "Every buyer paid $23.00, the IPO price, on the pricing date.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0001628280-25-040554",
+          "8746062"
+        ],
+        [
+          "0001628280-25-040556",
+          "8745603"
+        ],
+        [
+          "0001628280-25-040557",
+          "8745271"
+        ],
+        [
+          "0001628280-25-040558",
+          "8746497"
+        ],
+        [
+          "0001628280-25-040559",
+          "8745425"
+        ],
+        [
+          "0001628280-25-040563",
+          "8746130"
+        ],
+        [
+          "0001628280-25-040564",
+          "8744757"
+        ],
+        [
+          "0001628280-25-040565",
+          "8746111"
+        ],
+        [
+          "0001628280-25-040566",
+          "8745776"
+        ]
+      ],
+      "source": "https://finviz.com/news/139998/miami-international-holdings-announces-pricing-of-initial-public-offering",
+      "ticker": "MIAX"
+    },
+    "8fa180863de63062": {
+      "confidence": "high",
+      "filing_date": "2025-08-08",
+      "group": "suspect",
+      "issuer_cik": "0001860160",
+      "label": "not real",
+      "note": "Every buyer paid $45.00, the IPO price, before trading began.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0000950170-25-106031",
+          "8741041"
+        ],
+        [
+          "0000950170-25-106032",
+          "8741003"
+        ],
+        [
+          "0000950170-25-106033",
+          "8740894"
+        ],
+        [
+          "0000950170-25-106034",
+          "8741578"
+        ]
+      ],
+      "source": "https://www.renaissancecapital.com/IPO-Center/News/112636/firefly-aerospace-prices-upsized-ipo-above-the-upwardly-revised-range-at-45",
+      "ticker": "FLY"
+    },
+    "945c627e9e325879": {
+      "confidence": "high",
+      "filing_date": "2025-12-17",
+      "group": "random",
+      "issuer_cik": "0000711404",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001357705-25-000003",
+          "8825758"
+        ],
+        [
+          "0001745369-25-000005",
+          "8826254"
+        ],
+        [
+          "0001352090-25-000012",
+          "8828237"
+        ]
+      ],
+      "source": "",
+      "ticker": "COO"
+    },
+    "9530cd19c1f2696a": {
+      "confidence": "high",
+      "filing_date": "2025-01-27",
+      "group": "suspect",
+      "issuer_cik": "0001999784",
+      "label": "not real",
+      "note": "Class E fund shares bought at a set $20.00.",
+      "reason": "unlisted fund at a set price",
+      "rows": [
+        [
+          "0001104659-25-006384",
+          "7805374"
+        ],
+        [
+          "0001104659-25-006385",
+          "7754455"
+        ],
+        [
+          "0001104659-25-006386",
+          "7786667"
+        ],
+        [
+          "0001104659-25-006387",
+          "7979625"
+        ]
+      ],
+      "source": "",
+      "ticker": "NONE"
+    },
+    "9590b18b2215dec5": {
+      "confidence": "high",
+      "filing_date": "2025-03-26",
+      "group": "random",
+      "issuer_cik": "0001472012",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001415889-25-008918",
+          "8058111"
+        ],
+        [
+          "0001415889-25-008920",
+          "7603834"
+        ],
+        [
+          "0001415889-25-009019",
+          "8672816"
+        ],
+        [
+          "0001415889-25-009017",
+          "8318204"
+        ]
+      ],
+      "source": "",
+      "ticker": "IMNM"
+    },
+    "980e6afbb8a990cb": {
+      "confidence": "high",
+      "filing_date": "2025-06-06",
+      "group": "random",
+      "issuer_cik": "0001356115",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001437749-25-018569",
+          "8701035"
+        ],
+        [
+          "0001437749-25-018705",
+          "8369644"
+        ],
+        [
+          "0001437749-25-018705",
+          "8369645"
+        ],
+        [
+          "0001437749-25-019738",
+          "8423502"
+        ]
+      ],
+      "source": "",
+      "ticker": "NXDT"
+    },
+    "989aca801381a2b6": {
+      "confidence": "high",
+      "filing_date": "2025-09-19",
+      "group": "suspect",
+      "issuer_cik": "0001916099",
+      "label": "not real",
+      "note": "Unlisted fund: no ticker, and every buyer paid the same price on the same day.",
+      "reason": "unlisted fund at a set price",
+      "rows": [
+        [
+          "0001193125-25-209147",
+          "8769855"
+        ],
+        [
+          "0001193125-25-209148",
+          "8770011"
+        ],
+        [
+          "0001193125-25-209154",
+          "8770189"
+        ]
+      ],
+      "source": "",
+      "ticker": "NONE"
+    },
+    "9f64b9efc3fd7ceb": {
+      "confidence": "high",
+      "filing_date": "2025-05-20",
+      "group": "random",
+      "issuer_cik": "0001553643",
+      "label": "real",
+      "note": "Four buyers, each with a footnote saying the shares came from many open market trades over a price range.",
+      "reason": "",
+      "rows": [
+        [
+          "0001213900-25-046085",
+          "8336801"
+        ],
+        [
+          "0001213900-25-046086",
+          "7278045"
+        ],
+        [
+          "0001213900-25-046087",
+          "7352564"
+        ],
+        [
+          "0001213900-25-046088",
+          "7414910"
+        ]
+      ],
+      "source": "",
+      "ticker": "RLMD"
+    },
+    "a1084b9ba7e81365": {
+      "confidence": "high",
+      "filing_date": "2025-10-22",
+      "group": "random",
+      "issuer_cik": "0001275187",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001140361-25-037836",
+          "8782352"
+        ],
+        [
+          "0001140361-25-038018",
+          "8783037"
+        ],
+        [
+          "0001140361-25-038873",
+          "8787263"
+        ]
+      ],
+      "source": "",
+      "ticker": "ANGO"
+    },
+    "a1cb1dd83a277f63": {
+      "confidence": "high",
+      "filing_date": "2025-05-08",
+      "group": "random",
+      "issuer_cik": "0000020212",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000020212-25-000082",
+          "8487710"
+        ],
+        [
+          "0000020212-25-000084",
+          "7378873"
+        ],
+        [
+          "0000020212-25-000086",
+          "8159920"
+        ]
+      ],
+      "source": "",
+      "ticker": "CHDN"
+    },
+    "a1dde97261e6fc47": {
+      "confidence": "high",
+      "filing_date": "2025-12-01",
+      "group": "suspect",
+      "issuer_cik": "0001841330",
+      "label": "not real",
+      "note": "Every buyer paid $0.75, the public offering price, on the pricing date.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0001213900-25-116299",
+          "8812097"
+        ],
+        [
+          "0001213900-25-116301",
+          "8812217"
+        ],
+        [
+          "0001213900-25-116309",
+          "8812034"
+        ]
+      ],
+      "source": "https://finviz.com/news/240719/pasithea-therapeutics-announces-pricing-of-60-million-public-offering-of-common-stock",
+      "ticker": "KTTA"
+    },
+    "a2bf9124f02853a8": {
+      "confidence": "high",
+      "filing_date": "2025-08-04",
+      "group": "random",
+      "issuer_cik": "0000230557",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001225208-25-006767",
+          "8732698"
+        ],
+        [
+          "0001225208-25-006771",
+          "8732848"
+        ],
+        [
+          "0001225208-25-006959",
+          "8736140"
+        ]
+      ],
+      "source": "",
+      "ticker": "SIGI"
+    },
+    "a387e2ef05edfd02": {
+      "confidence": "high",
+      "filing_date": "2025-01-27",
+      "group": "suspect",
+      "issuer_cik": "0002031283",
+      "label": "not real",
+      "note": "Unlisted fund: no ticker, and every buyer paid the same price on the same day.",
+      "reason": "unlisted fund at a set price",
+      "rows": [
+        [
+          "0001104659-25-006400",
+          "7944627"
+        ],
+        [
+          "0001104659-25-006401",
+          "7203137"
+        ],
+        [
+          "0001104659-25-006402",
+          "8254837"
+        ]
+      ],
+      "source": "",
+      "ticker": "NONE"
+    },
+    "a61e0ad08f6fbe13": {
+      "confidence": "high",
+      "filing_date": "2025-03-17",
+      "group": "random",
+      "issuer_cik": "0001873923",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001873923-25-000050",
+          "7588086"
+        ],
+        [
+          "0001873923-25-000050",
+          "7588087"
+        ],
+        [
+          "0001873923-25-000052",
+          "7809919"
+        ],
+        [
+          "0001873923-25-000054",
+          "7092658"
+        ]
+      ],
+      "source": "",
+      "ticker": "ONL"
+    },
+    "a6421683cfd0837d": {
+      "confidence": "high",
+      "filing_date": "2025-08-28",
+      "group": "random",
+      "issuer_cik": "0001024305",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001024305-25-000033",
+          "8754519"
+        ],
+        [
+          "0001024305-25-000035",
+          "8753826"
+        ],
+        [
+          "0001024305-25-000037",
+          "8756454"
+        ]
+      ],
+      "source": "",
+      "ticker": "COTY"
+    },
+    "a76f06af252c051b": {
+      "confidence": "high",
+      "filing_date": "2025-07-29",
+      "group": "random",
+      "issuer_cik": "0000018349",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000018349-25-000095",
+          "8733469"
+        ],
+        [
+          "0000018349-25-000097",
+          "8733087"
+        ],
+        [
+          "0000018349-25-000099",
+          "8733112"
+        ]
+      ],
+      "source": "",
+      "ticker": "SNV"
+    },
+    "aa8a07b28045bb7e": {
+      "confidence": "high",
+      "filing_date": "2025-09-11",
+      "group": "suspect",
+      "issuer_cik": "0001892492",
+      "label": "not real",
+      "note": "Every buyer paid $1.46, the price of the private placement announced that week.",
+      "reason": "private or negotiated deal",
+      "rows": [
+        [
+          "0001062993-25-015490",
+          "8763713"
+        ],
+        [
+          "0001062993-25-015492",
+          "8763935"
+        ],
+        [
+          "0001062993-25-015549",
+          "8764074"
+        ]
+      ],
+      "source": "https://seekingalpha.com/pr/20223708-eightco-holdings-inc-octo-announces-250-million-private-placement-with-an-additional-20",
+      "ticker": "OCTO"
+    },
+    "ab018e4c42a9e2c2": {
+      "confidence": "high",
+      "filing_date": "2025-10-14",
+      "group": "suspect",
+      "issuer_cik": "0000046619",
+      "label": "not real",
+      "note": "HEICO requires directors to buy $165,000 of stock with their retainer. At $243.93 that is 676 shares, which matches two buyers; the third has 672.",
+      "reason": "conversion or compensation",
+      "rows": [
+        [
+          "0001031082-25-000007",
+          "8783741"
+        ],
+        [
+          "0001200631-25-000003",
+          "8783898"
+        ],
+        [
+          "0001620811-25-000004",
+          "8783949"
+        ]
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/46619/000114036126003023/ny20057747x1_def14a.htm",
+      "ticker": "HEI, HEI.A"
+    },
+    "ad119fed6906e9e1": {
+      "confidence": "high",
+      "filing_date": "2025-03-05",
+      "group": "random",
+      "issuer_cik": "0001803901",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000950170-25-029450",
+          "8556902"
+        ],
+        [
+          "0000950170-25-030324",
+          "8156252"
+        ],
+        [
+          "0000950170-25-030324",
+          "8156253"
+        ],
+        [
+          "0000950170-25-031283",
+          "7590129"
+        ],
+        [
+          "0000950170-25-033501",
+          "8165363"
+        ]
+      ],
+      "source": "",
+      "ticker": "TALK"
+    },
+    "ad3d7d282fe3da55": {
+      "confidence": "medium",
+      "filing_date": "2025-07-28",
+      "group": "random",
+      "issuer_cik": "0000885275",
+      "label": "not real",
+      "note": "The company says its stock is not on an exchange and has no known active market. All three paid $77.60 on three different days, which looks like a set price.",
+      "reason": "private or negotiated deal",
+      "rows": [
+        [
+          "0001935874-25-000008",
+          "8730558"
+        ],
+        [
+          "0001935874-25-000011",
+          "8733573"
+        ],
+        [
+          "0001935874-25-000013",
+          "8733185"
+        ]
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/885275/000119312526082893/ck0000885275-20251231.htm",
+      "ticker": "none"
+    },
+    "add00a7a1b86af38": {
+      "confidence": "high",
+      "filing_date": "2025-07-02",
+      "group": "suspect",
+      "issuer_cik": "0001408534",
+      "label": "not real",
+      "note": "The company sold shares at $8.10 in a private placement on June 30, 2025, the same price and date.",
+      "reason": "private or negotiated deal",
+      "rows": [
+        [
+          "0001437749-25-021810",
+          "8708408"
+        ],
+        [
+          "0001437749-25-021961",
+          "7878619"
+        ],
+        [
+          "0001437749-25-021963",
+          "7671983"
+        ]
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/1408534/000140853425000054/fgbi-20250630.htm",
+      "ticker": "FGBI"
+    },
+    "b0a14763a83fb54d": {
+      "confidence": "high",
+      "filing_date": "2025-05-15",
+      "group": "random",
+      "issuer_cik": "0001822359",
+      "label": "real",
+      "note": "5 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001822359-25-000047",
+          "7720616"
+        ],
+        [
+          "0001822359-25-000048",
+          "8096975"
+        ],
+        [
+          "0001822359-25-000049",
+          "7535395"
+        ],
+        [
+          "0001822359-25-000050",
+          "7185352"
+        ],
+        [
+          "0001822359-25-000054",
+          "8275390"
+        ]
+      ],
+      "source": "",
+      "ticker": "DCGO"
+    },
+    "b10e6cbbfecbdd3d": {
+      "confidence": "high",
+      "filing_date": "2025-12-16",
+      "group": "random",
+      "issuer_cik": "0001372807",
+      "label": "not real",
+      "note": "Every buyer paid $13.63, the final price of a tender offer in which an insider group bought alongside the company.",
+      "reason": "private or negotiated deal",
+      "rows": [
+        [
+          "0000945621-25-001213",
+          "8825854"
+        ],
+        [
+          "0000945621-25-001215",
+          "8826484"
+        ],
+        [
+          "0001193125-25-321007",
+          "8825779"
+        ],
+        [
+          "0001193125-25-321016",
+          "8826046"
+        ],
+        [
+          "0001193125-25-321391",
+          "8825964"
+        ]
+      ],
+      "source": "https://www.quiverquant.com/news/BCP+Investment+Corporation+Announces+Final+Results+of+$9+Million+Tender+Offer",
+      "ticker": "BCIC"
+    },
+    "b2010331302af135": {
+      "confidence": "high",
+      "filing_date": "2025-08-12",
+      "group": "random",
+      "issuer_cik": "0001257640",
+      "label": "real",
+      "note": "4 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001675650-25-000005",
+          "8742094"
+        ],
+        [
+          "0001715111-25-000004",
+          "8744528"
+        ],
+        [
+          "0001771420-25-000004",
+          "8742252"
+        ],
+        [
+          "0001890996-25-000004",
+          "8743449"
+        ]
+      ],
+      "source": "",
+      "ticker": "KRO"
+    },
+    "b55f0c3c99bdb786": {
+      "confidence": "high",
+      "filing_date": "2025-08-11",
+      "group": "random",
+      "issuer_cik": "0001443575",
+      "label": "not real",
+      "note": "Every buyer paid $23.00, the IPO price, on the first trading day.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0001213900-25-074363",
+          "8742332"
+        ],
+        [
+          "0001213900-25-074376",
+          "8742579"
+        ],
+        [
+          "0001213900-25-074392",
+          "8742054"
+        ],
+        [
+          "0001213900-25-074397",
+          "8742074"
+        ],
+        [
+          "0001213900-25-074409",
+          "8742031"
+        ],
+        [
+          "0001213900-25-074415",
+          "8742371"
+        ],
+        [
+          "0001213900-25-074424",
+          "8742408"
+        ],
+        [
+          "0001213900-25-074432",
+          "8742086"
+        ],
+        [
+          "0001213900-25-074434",
+          "8742154"
+        ],
+        [
+          "0001213900-25-074443",
+          "8742339"
+        ],
+        [
+          "0001213900-25-074446",
+          "8742251"
+        ],
+        [
+          "0001213900-25-074448",
+          "8742574"
+        ],
+        [
+          "0001213900-25-074451",
+          "8742464"
+        ],
+        [
+          "0001213900-25-074460",
+          "8741761"
+        ]
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/1443575/000182912625005994/avidbankholdings_424b4.htm",
+      "ticker": "AVBH"
+    },
+    "b8d433b6aee75540": {
+      "confidence": "high",
+      "filing_date": "2025-05-27",
+      "group": "random",
+      "issuer_cik": "0001842279",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001628280-25-027979",
+          "8111741"
+        ],
+        [
+          "0001628280-25-027981",
+          "8488159"
+        ],
+        [
+          "0001628280-25-027982",
+          "8600860"
+        ]
+      ],
+      "source": "",
+      "ticker": "OPAL"
+    },
+    "b90028ede8959583": {
+      "confidence": "high",
+      "filing_date": "2025-11-26",
+      "group": "random",
+      "issuer_cik": "0000047111",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000047111-25-000184",
+          "8810999"
+        ],
+        [
+          "0000047111-25-000186",
+          "8809970"
+        ],
+        [
+          "0000047111-25-000189",
+          "8811186"
+        ]
+      ],
+      "source": "",
+      "ticker": "HSY"
+    },
+    "bc6c6c897d3aa158": {
+      "confidence": "medium",
+      "filing_date": "2025-08-26",
+      "group": "random",
+      "issuer_cik": "0001822523",
+      "label": "real",
+      "note": "Two of the three may be from one household, but they traded at different prices.",
+      "reason": "",
+      "rows": [
+        [
+          "0001200461-25-000043",
+          "8753787"
+        ],
+        [
+          "0001842694-25-000008",
+          "8754322"
+        ],
+        [
+          "0001200461-25-000043",
+          "8753788"
+        ],
+        [
+          "0001842694-25-000008",
+          "8754323"
+        ],
+        [
+          "0001998952-25-000011",
+          "8754662"
+        ]
+      ],
+      "source": "",
+      "ticker": "AFCG"
+    },
+    "c004b85f512c5a67": {
+      "confidence": "high",
+      "filing_date": "2025-01-08",
+      "group": "suspect",
+      "issuer_cik": "0001851277",
+      "label": "not real",
+      "note": "Unlisted fund: no ticker, and every buyer paid the same price on the same day.",
+      "reason": "unlisted fund at a set price",
+      "rows": [
+        [
+          "0001734741-25-000002",
+          "7888187"
+        ],
+        [
+          "0001780592-25-000002",
+          "8656860"
+        ],
+        [
+          "0001792041-25-000002",
+          "7886508"
+        ],
+        [
+          "0001810761-25-000003",
+          "8049550"
+        ],
+        [
+          "0001913637-25-000002",
+          "8382753"
+        ],
+        [
+          "0001913643-25-000002",
+          "7425112"
+        ]
+      ],
+      "source": "",
+      "ticker": "NONE"
+    },
+    "c2bcc49528fe162e": {
+      "confidence": "high",
+      "filing_date": "2025-03-20",
+      "group": "random",
+      "issuer_cik": "0001819810",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001819810-25-000070",
+          "7435338"
+        ],
+        [
+          "0001819810-25-000080",
+          "7277926"
+        ],
+        [
+          "0001819810-25-000082",
+          "8601544"
+        ]
+      ],
+      "source": "",
+      "ticker": "RDW"
+    },
+    "c61612a7637a4b0f": {
+      "confidence": "high",
+      "filing_date": "2025-07-28",
+      "group": "suspect",
+      "issuer_cik": "0001951070",
+      "label": "not real",
+      "note": "Every buyer paid $17.00, the IPO price, and three footnotes describe the underwriters' lock-up.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0001104659-25-070862",
+          "8733061"
+        ],
+        [
+          "0001628280-25-036232",
+          "8733942"
+        ],
+        [
+          "0001628280-25-036233",
+          "8733918"
+        ],
+        [
+          "0001628280-25-036234",
+          "8733909"
+        ]
+      ],
+      "source": "https://www.iposcoop.com/2025-pricings/",
+      "ticker": "MH"
+    },
+    "c6dfa8dd3163aa46": {
+      "confidence": "high",
+      "filing_date": "2025-10-09",
+      "group": "random",
+      "issuer_cik": "0000814676",
+      "label": "not real",
+      "note": "Every buyer paid $3.00, the public offering price, on the closing date.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0001775557-25-000003",
+          "8782361"
+        ],
+        [
+          "0001775557-25-000005",
+          "8782854"
+        ],
+        [
+          "0001775557-25-000006",
+          "8782774"
+        ],
+        [
+          "0001775557-25-000007",
+          "8782259"
+        ],
+        [
+          "0001775557-25-000008",
+          "8782469"
+        ]
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/814676/000143774925030673/cpsh20251007_424b5.htm",
+      "ticker": "CPSH"
+    },
+    "c72770d020e2fc09": {
+      "confidence": "high",
+      "filing_date": "2025-12-23",
+      "group": "suspect",
+      "issuer_cik": "0001275477",
+      "label": "not real",
+      "note": "The four purchases total 534,495 shares at $1.55. One holder reported selling exactly 534,495 shares at $1.55 that day.",
+      "reason": "private or negotiated deal",
+      "rows": [
+        [
+          "0001437749-25-038667",
+          "8831443"
+        ],
+        [
+          "0001437749-25-038671",
+          "8831692"
+        ],
+        [
+          "0001437749-25-038673",
+          "8831264"
+        ],
+        [
+          "0001437749-25-038684",
+          "8831556"
+        ]
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/0001275477/000143774925038940/primary_doc.xml",
+      "ticker": "BMNM"
+    },
+    "c91d9bddbc36d8d5": {
+      "confidence": "high",
+      "filing_date": "2025-05-13",
+      "group": "random",
+      "issuer_cik": "0000103730",
+      "label": "real",
+      "note": "4 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001062993-25-009282",
+          "7428535"
+        ],
+        [
+          "0001062993-25-009283",
+          "7555857"
+        ],
+        [
+          "0001062993-25-009287",
+          "8698889"
+        ],
+        [
+          "0001062993-25-009288",
+          "7831222"
+        ]
+      ],
+      "source": "",
+      "ticker": "VSH"
+    },
+    "c9ce6e22acb5fe60": {
+      "confidence": "high",
+      "filing_date": "2025-04-23",
+      "group": "suspect",
+      "issuer_cik": "0001916099",
+      "label": "not real",
+      "note": "Unlisted fund: no ticker, and every buyer paid the same price on the same day.",
+      "reason": "unlisted fund at a set price",
+      "rows": [
+        [
+          "0000950170-25-057475",
+          "7388848"
+        ],
+        [
+          "0000950170-25-057476",
+          "7749507"
+        ],
+        [
+          "0000950170-25-057482",
+          "7408475"
+        ],
+        [
+          "0000950170-25-057485",
+          "7731209"
+        ]
+      ],
+      "source": "",
+      "ticker": "NONE"
+    },
+    "cb337c594cd0021f": {
+      "confidence": "high",
+      "filing_date": "2025-12-01",
+      "group": "random",
+      "issuer_cik": "0001809104",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001628280-25-054045",
+          "8811022"
+        ],
+        [
+          "0001628280-25-054299",
+          "8812161"
+        ],
+        [
+          "0001628280-25-054301",
+          "8812160"
+        ]
+      ],
+      "source": "",
+      "ticker": "ALIT"
+    },
+    "cb7a39a549b9c1f6": {
+      "confidence": "high",
+      "filing_date": "2025-02-24",
+      "group": "random",
+      "issuer_cik": "0001526243",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001104659-25-016313",
+          "8478222"
+        ],
+        [
+          "0001104659-25-016316",
+          "7448755"
+        ],
+        [
+          "0001104659-25-016645",
+          "8239048"
+        ]
+      ],
+      "source": "",
+      "ticker": "PPTA"
+    },
+    "cbe93cb3fa20f76a": {
+      "confidence": "high",
+      "filing_date": "2025-12-10",
+      "group": "random",
+      "issuer_cik": "0001943289",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001628280-25-055824",
+          "8818479"
+        ],
+        [
+          "0001628280-25-056129",
+          "8819953"
+        ],
+        [
+          "0001628280-25-056375",
+          "8821172"
+        ]
+      ],
+      "source": "",
+      "ticker": "SVCO"
+    },
+    "ccc0c1199587a6b6": {
+      "confidence": "high",
+      "filing_date": "2025-07-07",
+      "group": "suspect",
+      "issuer_cik": "0001297107",
+      "label": "not real",
+      "note": "Every buyer paid $21.50, the IPO price, on the first trading day.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0000950170-25-094261",
+          "7973669"
+        ],
+        [
+          "0000950170-25-094273",
+          "8182177"
+        ],
+        [
+          "0000950170-25-094276",
+          "8402437"
+        ],
+        [
+          "0000950170-25-094278",
+          "7973825"
+        ],
+        [
+          "0000950170-25-094281",
+          "7973773"
+        ],
+        [
+          "0000950170-25-094283",
+          "7973774"
+        ],
+        [
+          "0000950170-25-094291",
+          "7973616"
+        ],
+        [
+          "0000950170-25-094295",
+          "7973771"
+        ],
+        [
+          "0000950170-25-094296",
+          "8282844"
+        ],
+        [
+          "0000950170-25-094297",
+          "8149512"
+        ],
+        [
+          "0000950170-25-094298",
+          "8489940"
+        ],
+        [
+          "0000950170-25-094299",
+          "7973857"
+        ]
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/1297107/000095017025099173/coso-ex99_1.htm",
+      "ticker": "COSO"
+    },
+    "ce2da595eef0a226": {
+      "confidence": "high",
+      "filing_date": "2025-02-26",
+      "group": "suspect",
+      "issuer_cik": "0001916099",
+      "label": "not real",
+      "note": "Unlisted fund: no ticker, and every buyer paid the same price on the same day.",
+      "reason": "unlisted fund at a set price",
+      "rows": [
+        [
+          "0000950170-25-027811",
+          "7015249"
+        ],
+        [
+          "0000950170-25-027813",
+          "7374485"
+        ],
+        [
+          "0000950170-25-027815",
+          "7684650"
+        ],
+        [
+          "0000950170-25-027816",
+          "8148349"
+        ]
+      ],
+      "source": "",
+      "ticker": "NONE"
+    },
+    "d11b7e6b50a5f73b": {
+      "confidence": "high",
+      "filing_date": "2025-02-19",
+      "group": "random",
+      "issuer_cik": "0002005563",
+      "label": "not real",
+      "note": "Fund shares bought at a set $10.00.",
+      "reason": "unlisted fund at a set price",
+      "rows": [
+        [
+          "0000930413-25-000621",
+          "7136934"
+        ],
+        [
+          "0000930413-25-000623",
+          "7360600"
+        ],
+        [
+          "0000930413-25-000625",
+          "7384891"
+        ]
+      ],
+      "source": "",
+      "ticker": "LLIAX"
+    },
+    "d8168f6c6f946dec": {
+      "confidence": "high",
+      "filing_date": "2025-05-07",
+      "group": "random",
+      "issuer_cik": "0001821825",
+      "label": "real",
+      "note": "4 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001821825-25-000025",
+          "7355464"
+        ],
+        [
+          "0001821825-25-000027",
+          "7154860"
+        ],
+        [
+          "0001821825-25-000029",
+          "8430369"
+        ],
+        [
+          "0001821825-25-000031",
+          "8013416"
+        ]
+      ],
+      "source": "",
+      "ticker": "OGN"
+    },
+    "d8a904d7e32b7d6d": {
+      "confidence": "high",
+      "filing_date": "2025-03-04",
+      "group": "random",
+      "issuer_cik": "0002017206",
+      "label": "real",
+      "note": "4 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000950170-25-025119",
+          "7145726"
+        ],
+        [
+          "0000950170-25-031241",
+          "8617723"
+        ],
+        [
+          "0000950170-25-032256",
+          "7764092"
+        ],
+        [
+          "0000950170-25-032256",
+          "7764093"
+        ],
+        [
+          "0000950170-25-032274",
+          "8713020"
+        ]
+      ],
+      "source": "",
+      "ticker": "MRP"
+    },
+    "d942955a10a21f22": {
+      "confidence": "high",
+      "filing_date": "2025-09-03",
+      "group": "random",
+      "issuer_cik": "0001841125",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001751040-25-000010",
+          "8758206"
+        ],
+        [
+          "0002028099-25-000008",
+          "8759776"
+        ],
+        [
+          "0002028090-25-000009",
+          "8758726"
+        ]
+      ],
+      "source": "",
+      "ticker": "BLSK"
+    },
+    "d954bfddb2885e76": {
+      "confidence": "high",
+      "filing_date": "2025-05-12",
+      "group": "random",
+      "issuer_cik": "0001840572",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001628280-25-024471",
+          "7412310"
+        ],
+        [
+          "0001628280-25-024472",
+          "7087847"
+        ],
+        [
+          "0001628280-25-024473",
+          "8050004"
+        ]
+      ],
+      "source": "",
+      "ticker": "LUCK"
+    },
+    "ddbbc9d8d307abce": {
+      "confidence": "high",
+      "filing_date": "2025-06-23",
+      "group": "random",
+      "issuer_cik": "0001861657",
+      "label": "not real",
+      "note": "The $2.5 million placement closing June 20, 2025 covered 1,689,189 shares and pre-funded warrants, which is $1.48 each. Two filers paid $1.48 that day; only small purchases were at other prices.",
+      "reason": "private or negotiated deal",
+      "rows": [
+        [
+          "0001641172-25-016168",
+          "7614997"
+        ],
+        [
+          "0001641172-25-016168",
+          "7614998"
+        ],
+        [
+          "0001641172-25-016170",
+          "7243845"
+        ],
+        [
+          "0001641172-25-016188",
+          "7756573"
+        ]
+      ],
+      "source": "https://www.tipranks.com/news/company-announcements/tharimmune-announces-2-5m-private-placement-agreement",
+      "ticker": "THAR"
+    },
+    "e127a7547e4a3d1b": {
+      "confidence": "high",
+      "filing_date": "2025-05-09",
+      "group": "suspect",
+      "issuer_cik": "0001828673",
+      "label": "not real",
+      "note": "Footnotes say the shares came from converting notes at $26.00.",
+      "reason": "conversion or compensation",
+      "rows": [
+        [
+          "0000950170-25-068271",
+          "7431885"
+        ],
+        [
+          "0000950170-25-068275",
+          "7488719"
+        ],
+        [
+          "0000950170-25-068281",
+          "8191499"
+        ],
+        [
+          "0000950170-25-068287",
+          "8079532"
+        ],
+        [
+          "0000950170-25-068292",
+          "8065648"
+        ],
+        [
+          "0000950170-25-068294",
+          "7872901"
+        ]
+      ],
+      "source": "",
+      "ticker": "HCWB"
+    },
+    "e36fc914d4bc08c9": {
+      "confidence": "high",
+      "filing_date": "2025-09-05",
+      "group": "random",
+      "issuer_cik": "0000711404",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001562180-25-006059",
+          "8758048"
+        ],
+        [
+          "0001562180-25-006118",
+          "8761323"
+        ],
+        [
+          "0001562180-25-006125",
+          "8761774"
+        ]
+      ],
+      "source": "",
+      "ticker": "COO"
+    },
+    "e7e68f3b2be45f46": {
+      "confidence": "high",
+      "filing_date": "2025-08-12",
+      "group": "random",
+      "issuer_cik": "0000059478",
+      "label": "real",
+      "note": "5 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000059478-25-000206",
+          "8740791"
+        ],
+        [
+          "0000059478-25-000210",
+          "8743317"
+        ],
+        [
+          "0000059478-25-000210",
+          "8743318"
+        ],
+        [
+          "0000059478-25-000212",
+          "8743173"
+        ],
+        [
+          "0000059478-25-000214",
+          "8743712"
+        ],
+        [
+          "0000059478-25-000216",
+          "8744357"
+        ]
+      ],
+      "source": "",
+      "ticker": "LLY"
+    },
+    "ead8730894fe119c": {
+      "confidence": "high",
+      "filing_date": "2025-10-22",
+      "group": "suspect",
+      "issuer_cik": "0001916099",
+      "label": "not real",
+      "note": "Unlisted fund: no ticker, and every buyer paid the same price on the same day.",
+      "reason": "unlisted fund at a set price",
+      "rows": [
+        [
+          "0001193125-25-246848",
+          "8787769"
+        ],
+        [
+          "0001193125-25-246853",
+          "8787780"
+        ],
+        [
+          "0001193125-25-246869",
+          "8788116"
+        ],
+        [
+          "0001193125-25-246874",
+          "8788080"
+        ]
+      ],
+      "source": "",
+      "ticker": "NONE"
+    },
+    "ec607b7149192791": {
+      "confidence": "high",
+      "filing_date": "2025-10-09",
+      "group": "random",
+      "issuer_cik": "0000917251",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001348490-25-000004",
+          "8776191"
+        ],
+        [
+          "0001747962-25-000003",
+          "8778721"
+        ],
+        [
+          "0001528153-25-000004",
+          "8783233"
+        ]
+      ],
+      "source": "",
+      "ticker": "ADC"
+    },
+    "f0e6a557490acb46": {
+      "confidence": "high",
+      "filing_date": "2025-05-20",
+      "group": "random",
+      "issuer_cik": "0001793229",
+      "label": "real",
+      "note": "4 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001793229-25-000114",
+          "7453829"
+        ],
+        [
+          "0001793229-25-000118",
+          "7008088"
+        ],
+        [
+          "0001793229-25-000121",
+          "7633837"
+        ],
+        [
+          "0001793229-25-000122",
+          "7626353"
+        ]
+      ],
+      "source": "",
+      "ticker": "CTEV"
+    },
+    "f17bc25b6d39a55d": {
+      "confidence": "high",
+      "filing_date": "2025-07-01",
+      "group": "random",
+      "issuer_cik": "0001517767",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001628280-25-033019",
+          "7892470"
+        ],
+        [
+          "0001628280-25-033494",
+          "7914656"
+        ],
+        [
+          "0001628280-25-033802",
+          "7456845"
+        ]
+      ],
+      "source": "",
+      "ticker": "CCIF"
+    },
+    "f1c505376efd6608": {
+      "confidence": "high",
+      "filing_date": "2025-11-18",
+      "group": "random",
+      "issuer_cik": "0001916099",
+      "label": "not real",
+      "note": "Unlisted fund: no ticker, and every buyer paid the same price on the same day.",
+      "reason": "unlisted fund at a set price",
+      "rows": [
+        [
+          "0001193125-25-286230",
+          "8807423"
+        ],
+        [
+          "0001193125-25-286231",
+          "8805349"
+        ],
+        [
+          "0001193125-25-286232",
+          "8805274"
+        ],
+        [
+          "0001193125-25-286234",
+          "8803493"
+        ]
+      ],
+      "source": "",
+      "ticker": "NONE"
+    },
+    "f258f4c02f727d16": {
+      "confidence": "high",
+      "filing_date": "2025-08-13",
+      "group": "random",
+      "issuer_cik": "0001928446",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000923380-25-000010",
+          "8744512"
+        ],
+        [
+          "0001628280-25-039863",
+          "8744255"
+        ],
+        [
+          "0001628280-25-039870",
+          "8744589"
+        ]
+      ],
+      "source": "",
+      "ticker": "GRNT"
+    },
+    "f2db0a339a974e46": {
+      "confidence": "high",
+      "filing_date": "2025-01-08",
+      "group": "suspect",
+      "issuer_cik": "0001736243",
+      "label": "not real",
+      "note": "Footnotes say the shares were acquired in a registered direct offering.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0001104659-25-002046",
+          "7817808"
+        ],
+        [
+          "0001104659-25-002050",
+          "7985543"
+        ],
+        [
+          "0001104659-25-002051",
+          "7536350"
+        ],
+        [
+          "0001104659-25-002052",
+          "7315425"
+        ],
+        [
+          "0001104659-25-002053",
+          "8650574"
+        ],
+        [
+          "0001104659-25-002054",
+          "8244789"
+        ]
+      ],
+      "source": "",
+      "ticker": "ACXP"
+    },
+    "f63bb719351b9f15": {
+      "confidence": "high",
+      "filing_date": "2025-12-09",
+      "group": "random",
+      "issuer_cik": "0001840572",
+      "label": "not real",
+      "note": "Two of four buyers have fractional shares (37.99 and 243.04) dated Dec 8, 2025, the dividend payment date. That leaves two possible market buyers.",
+      "reason": "reinvestment or purchase plan",
+      "rows": [
+        [
+          "0001628280-25-054849",
+          "8814327"
+        ],
+        [
+          "0001628280-25-056114",
+          "8820624"
+        ],
+        [
+          "0001628280-25-056115",
+          "8820216"
+        ],
+        [
+          "0001628280-25-056116",
+          "8820368"
+        ]
+      ],
+      "source": "https://stockanalysis.com/stocks/luck/dividend/",
+      "ticker": "LUCK"
+    },
+    "f8d187dcfe65b31d": {
+      "confidence": "high",
+      "filing_date": "2025-08-07",
+      "group": "random",
+      "issuer_cik": "0002058758",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001437749-25-024794",
+          "8737484"
+        ],
+        [
+          "0001437749-25-024828",
+          "8737575"
+        ],
+        [
+          "0001437749-25-024828",
+          "8737576"
+        ],
+        [
+          "0001437749-25-025411",
+          "8740335"
+        ]
+      ],
+      "source": "",
+      "ticker": "AVBC"
+    },
+    "f987db0ff98a2e36": {
+      "confidence": "high",
+      "filing_date": "2025-11-19",
+      "group": "random",
+      "issuer_cik": "0001793229",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001828369-25-000003",
+          "8802879"
+        ],
+        [
+          "0002033015-25-000003",
+          "8803426"
+        ],
+        [
+          "0002036762-25-000006",
+          "8807524"
+        ]
+      ],
+      "source": "",
+      "ticker": "CTEV"
+    },
+    "fb181669b38c6d1b": {
+      "confidence": "high",
+      "filing_date": "2025-07-16",
+      "group": "random",
+      "issuer_cik": "0000916789",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000916789-25-000043",
+          "8645623"
+        ],
+        [
+          "0000916789-25-000044",
+          "8645424"
+        ],
+        [
+          "0000916789-25-000046",
+          "8728520"
+        ]
+      ],
+      "source": "",
+      "ticker": "HELE"
+    },
+    "fddfe6480495a94a": {
+      "confidence": "high",
+      "filing_date": "2025-11-10",
+      "group": "random",
+      "issuer_cik": "0001513761",
+      "label": "real",
+      "note": "4 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001104659-25-107857",
+          "8795541"
+        ],
+        [
+          "0001104659-25-107865",
+          "8795128"
+        ],
+        [
+          "0001104659-25-108843",
+          "8796287"
+        ],
+        [
+          "0001104659-25-108845",
+          "8795917"
+        ]
+      ],
+      "source": "",
+      "ticker": "NCLH"
+    }
+  },
+  "method": "Read every row, role and footnote in the SEC archives. For shared prices, also searched the web for a matching offering or deal; sources were read as search summaries, not in full.",
+  "rule_version": "direct-purchase-v2",
+  "sample": 100,
+  "seed": 407
+}

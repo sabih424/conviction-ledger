@@ -107,6 +107,19 @@ the random sample estimates precision, and `--score` gives no figure until all 1
 labeled. Answers are saved in `labels/`, tied to the rule version and exact rows.
 This measures how many published clusters are real, not how many real ones were missed.
 
+`labels/ai-direct-purchase-v2.json` holds an AI first pass over the same clusters, with
+the evidence for each. It is a set of suggestions, not labels checked by a person. To
+test it, a person labels the first 25 random clusters without opening that file, then
+compares:
+
+```sh
+python -m ledger.label --first 25
+python -m ledger.label --compare
+```
+
+`--compare` refuses to run until all 25 are labeled. Any accuracy figure that uses the
+AI labels must say so, along with the agreement on those 25.
+
 ## Run the backend
 
 Use a fresh PostgreSQL database with a role that can create tables and views.
