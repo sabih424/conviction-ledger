@@ -12,11 +12,22 @@ Built with Python, FastAPI and PostgreSQL. The browser page has no dependencies.
 
 ## Accuracy
 
-Version 2 of the rule was right on **81 of 100** randomly chosen 2025 clusters (95%
-interval 72% to 87%). An AI labeled them, and a person who labeled the first 25 without
-seeing its answers agreed on all 25. Version 3 was then written to drop the share
-offerings, private deals and unlisted funds behind most of the misses. Its accuracy has
-to be measured on 2026 filings, which it hasn't seen yet.
+Measured on 2026 filings (Q1 to Q3) that version 3 of the rule had never seen, using 100
+random clusters from each version:
+
+| Rule | Real clusters | 95% interval |
+| --- | ---: | ---: |
+| Version 2 | 82 of 100 | 73% to 88% |
+| Version 3 | **95 of 100** | 89% to 98% |
+
+An AI labeled the clusters from the filings, their footnotes and public news of offerings,
+without seeing which version published each one. The author labeled 25 of them on a quick
+pass before seeing its answers, and all 25 matched. That supports the labels but is a small
+check, and the same AI helped write version 3. See [the evidence review](VALIDATION.md) for
+what version 3 still gets wrong.
+
+This is the share of published clusters that are real. It doesn't count real clusters that
+were missed, and it says nothing about returns.
 
 ## Try it
 
@@ -127,6 +138,7 @@ There are two sets. `2025` holds a fixed random sample of 100 version 2 clusters
 every other one that looked suspicious. Version 3 was written from those labels, so they
 can't measure it. `2026` holds the first 100 clusters of each version in one random
 order, from quarters that version 3 had never seen. It needs the 2026 Q1 to Q3 archives.
+The two samples share 84 clusters, so 116 were labeled.
 
 Answers are saved in `labels/`. Files that start with `ai-` hold an AI first pass with its
 evidence, not labels checked by a person. To test those, a person labels the first 25
@@ -138,7 +150,8 @@ python -m ledger.label --set 2025 --compare
 ```
 
 `--compare` refuses to run until all 25 are labeled. Any accuracy figure that uses the
-AI labels must say so, along with the agreement on those 25. This measures how many
+AI labels must say so, along with the agreement on those 25. Both labeled sets matched on
+all 25. This measures how many
 published clusters are real, not how many real ones were missed.
 
 ## Run the backend

@@ -1,0 +1,4132 @@
+{
+  "labeler": "AI first pass. Suggestions, not labels checked by a person.",
+  "labels": {
+    "00ee21a09f797d0d": {
+      "confidence": "high",
+      "filing_date": "2026-05-27",
+      "group": {
+        "samples": [
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000912562",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000912562-26-000118",
+          "8982357"
+        ],
+        [
+          "0000912562-26-000120",
+          "8982404"
+        ],
+        [
+          "0000912562-26-000120",
+          "8982405"
+        ],
+        [
+          "0000912562-26-000122",
+          "8986727"
+        ]
+      ],
+      "source": "",
+      "ticker": "ROCK"
+    },
+    "01c58fa0066fe889": {
+      "confidence": "high",
+      "filing_date": "2026-03-04",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001496099",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001580642-26-001326",
+          "8899155"
+        ],
+        [
+          "0001580642-26-001365",
+          "8904643"
+        ],
+        [
+          "0001580642-26-001365",
+          "8904644"
+        ],
+        [
+          "0001580642-26-001438",
+          "8902565"
+        ],
+        [
+          "0001580642-26-001438",
+          "8902566"
+        ]
+      ],
+      "source": "",
+      "ticker": "NMFC"
+    },
+    "02d36f25f0d2f988": {
+      "confidence": "high",
+      "filing_date": "2026-04-14",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000320187",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000320187-26-000043",
+          "8947059"
+        ],
+        [
+          "0000320187-26-000045",
+          "8948879"
+        ],
+        [
+          "0000320187-26-000049",
+          "8949836"
+        ]
+      ],
+      "source": "",
+      "ticker": "NKE"
+    },
+    "03426d01ae7b6c0a": {
+      "confidence": "high",
+      "filing_date": "2026-01-21",
+      "group": {
+        "samples": [
+          "direct-purchase-v2"
+        ],
+        "version_3": "changed"
+      },
+      "issuer_cik": "0001759138",
+      "label": "real",
+      "note": "7 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001193125-26-018316",
+          "8851825"
+        ],
+        [
+          "0001193125-26-018317",
+          "8851782"
+        ],
+        [
+          "0001193125-26-018318",
+          "8851946"
+        ],
+        [
+          "0001193125-26-018319",
+          "8851712"
+        ],
+        [
+          "0001193125-26-018323",
+          "8851947"
+        ],
+        [
+          "0001193125-26-018325",
+          "8851956"
+        ],
+        [
+          "0001193125-26-018327",
+          "8851437"
+        ]
+      ],
+      "source": "",
+      "ticker": "CABA"
+    },
+    "077bd74116fd4a8e": {
+      "confidence": "medium",
+      "filing_date": "2026-08-21",
+      "group": {
+        "samples": [
+          "direct-purchase-v2"
+        ],
+        "version_3": "dropped"
+      },
+      "issuer_cik": "0002001557",
+      "label": "real",
+      "note": "Averages match because each covers many trades that day between $1.46 and $1.59.",
+      "reason": "",
+      "rows": [
+        [
+          "0001628280-26-058332",
+          "9051950"
+        ],
+        [
+          "0001628280-26-058333",
+          "9052842"
+        ],
+        [
+          "0002001557-26-000156",
+          "9052096"
+        ]
+      ],
+      "source": "",
+      "ticker": "INV"
+    },
+    "09f1e1abb8ed8003": {
+      "confidence": "high",
+      "filing_date": "2026-09-16",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001341766",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001628280-26-061406",
+          "9066500"
+        ],
+        [
+          "0001628280-26-062057",
+          "9069567"
+        ],
+        [
+          "0001628280-26-062057",
+          "9069568"
+        ],
+        [
+          "0001628280-26-062134",
+          "9069361"
+        ]
+      ],
+      "source": "",
+      "ticker": "CELH"
+    },
+    "0d0adb98d6348b7c": {
+      "confidence": "high",
+      "filing_date": "2026-05-18",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001620533",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001396917-26-000003",
+          "8973517"
+        ],
+        [
+          "0001770993-26-000003",
+          "8975963"
+        ],
+        [
+          "0001786642-26-000004",
+          "8974882"
+        ]
+      ],
+      "source": "",
+      "ticker": "SHAK"
+    },
+    "0dc4a732f17d5845": {
+      "confidence": "high",
+      "filing_date": "2026-03-11",
+      "group": {
+        "samples": [
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001771515",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001670760-26-000002",
+          "8915475"
+        ],
+        [
+          "0001670760-26-000002",
+          "8915476"
+        ],
+        [
+          "0001779740-26-000002",
+          "8920317"
+        ],
+        [
+          "0001823561-26-000001",
+          "8919429"
+        ]
+      ],
+      "source": "",
+      "ticker": "GO"
+    },
+    "0dd01e3a312401c4": {
+      "confidence": "high",
+      "filing_date": "2026-09-30",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000039368",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001225208-26-008011",
+          "9077005"
+        ],
+        [
+          "0001225208-26-008015",
+          "9076546"
+        ],
+        [
+          "0001225208-26-008011",
+          "9077006"
+        ],
+        [
+          "0001225208-26-008012",
+          "9077322"
+        ]
+      ],
+      "source": "",
+      "ticker": "FUL"
+    },
+    "128159f629ac5308": {
+      "confidence": "high",
+      "filing_date": "2026-08-17",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001521332",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001193125-26-344586",
+          "9043270"
+        ],
+        [
+          "0001193125-26-346801",
+          "9044680"
+        ],
+        [
+          "0001193125-26-354007",
+          "9046939"
+        ]
+      ],
+      "source": "",
+      "ticker": "APTV"
+    },
+    "14f8b587b816d790": {
+      "confidence": "high",
+      "filing_date": "2026-05-12",
+      "group": {
+        "samples": [
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001703056",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001326278-26-000007",
+          "8970377"
+        ],
+        [
+          "0002059504-26-000005",
+          "8969264"
+        ],
+        [
+          "0001965228-26-000011",
+          "8969211"
+        ]
+      ],
+      "source": "",
+      "ticker": "ADT"
+    },
+    "15faf831c7cf9b13": {
+      "confidence": "high",
+      "filing_date": "2026-05-20",
+      "group": {
+        "samples": [
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001611647",
+      "label": "real",
+      "note": "4 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000929638-26-001796",
+          "8969036"
+        ],
+        [
+          "0000929638-26-001935",
+          "8981248"
+        ],
+        [
+          "0000929638-26-001936",
+          "8979538"
+        ],
+        [
+          "0000929638-26-001936",
+          "8979539"
+        ],
+        [
+          "0000929638-26-001936",
+          "8979540"
+        ],
+        [
+          "0000929638-26-001937",
+          "8980224"
+        ]
+      ],
+      "source": "",
+      "ticker": "FRPT"
+    },
+    "1ae71c5076630a2d": {
+      "confidence": "high",
+      "filing_date": "2026-06-15",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001430306",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001493152-26-027985",
+          "9000203"
+        ],
+        [
+          "0001493152-26-027986",
+          "9000202"
+        ],
+        [
+          "0001493152-26-028608",
+          "9004734"
+        ]
+      ],
+      "source": "",
+      "ticker": "TNXP"
+    },
+    "1fee749a46c5ecb7": {
+      "confidence": "high",
+      "filing_date": "2026-09-21",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000930236",
+      "label": "real",
+      "note": "4 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001862739-26-000004",
+          "9069795"
+        ],
+        [
+          "0001716998-26-000004",
+          "9070840"
+        ],
+        [
+          "0001487805-26-000004",
+          "9073967"
+        ],
+        [
+          "0001758710-26-000004",
+          "9072728"
+        ]
+      ],
+      "source": "",
+      "ticker": "RWT"
+    },
+    "223eadfb029ea97b": {
+      "confidence": "high",
+      "filing_date": "2026-08-18",
+      "group": {
+        "samples": [
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000843006",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001683168-26-006515",
+          "9047555"
+        ],
+        [
+          "0001683168-26-006517",
+          "9048027"
+        ],
+        [
+          "0001062993-26-004489",
+          "9048392"
+        ]
+      ],
+      "source": "",
+      "ticker": "ACCS"
+    },
+    "241b65f747ac0b6f": {
+      "confidence": "high",
+      "filing_date": "2026-06-10",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001520006",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001540655-26-000004",
+          "8987091"
+        ],
+        [
+          "0002020289-26-000004",
+          "8988927"
+        ],
+        [
+          "0001540655-26-000008",
+          "8989792"
+        ],
+        [
+          "0001540655-26-000010",
+          "8997919"
+        ],
+        [
+          "0001786877-26-000002",
+          "9000986"
+        ]
+      ],
+      "source": "",
+      "ticker": "MTDR"
+    },
+    "2502adbee98a2d17": {
+      "confidence": "high",
+      "filing_date": "2026-05-21",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0002035989",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0002068104-26-000003",
+          "8976715"
+        ],
+        [
+          "0002068104-26-000003",
+          "8976716"
+        ],
+        [
+          "0002068104-26-000004",
+          "8977885"
+        ],
+        [
+          "0002068104-26-000004",
+          "8977886"
+        ],
+        [
+          "0002068104-26-000004",
+          "8977887"
+        ],
+        [
+          "0002068104-26-000004",
+          "8977888"
+        ],
+        [
+          "0002068104-26-000004",
+          "8977889"
+        ],
+        [
+          "0002068104-26-000004",
+          "8977890"
+        ],
+        [
+          "0002069180-26-000001",
+          "8981014"
+        ],
+        [
+          "0002069180-26-000001",
+          "8981015"
+        ],
+        [
+          "0002069180-26-000001",
+          "8981016"
+        ],
+        [
+          "0002069148-26-000001",
+          "8979828"
+        ]
+      ],
+      "source": "",
+      "ticker": "AMRZ"
+    },
+    "27fa56662208a00f": {
+      "confidence": "high",
+      "filing_date": "2026-08-14",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001998768",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001213900-26-090365",
+          "9046419"
+        ],
+        [
+          "0001213900-26-090366",
+          "9046752"
+        ],
+        [
+          "0001213900-26-090367",
+          "9046525"
+        ]
+      ],
+      "source": "",
+      "ticker": "PAL"
+    },
+    "284bc4e3f8581098": {
+      "confidence": "high",
+      "filing_date": "2026-05-21",
+      "group": {
+        "samples": [
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000105319",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001193125-26-234376",
+          "8980700"
+        ],
+        [
+          "0001193125-26-234378",
+          "8983325"
+        ],
+        [
+          "0001193125-26-234377",
+          "8980189"
+        ]
+      ],
+      "source": "",
+      "ticker": "WW"
+    },
+    "2858e6e2c8d2a7c6": {
+      "confidence": "high",
+      "filing_date": "2026-03-17",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001551901",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001104659-26-029592",
+          "8928699"
+        ],
+        [
+          "0001104659-26-029593",
+          "8926557"
+        ],
+        [
+          "0001104659-26-029596",
+          "8928311"
+        ],
+        [
+          "0001104659-26-029596",
+          "8928312"
+        ],
+        [
+          "0001104659-26-029596",
+          "8928313"
+        ],
+        [
+          "0001104659-26-029596",
+          "8928314"
+        ]
+      ],
+      "source": "",
+      "ticker": "SCM"
+    },
+    "29b6e11bf20b03ca": {
+      "confidence": "high",
+      "filing_date": "2026-08-18",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001740332",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001104659-26-097540",
+          "9047878"
+        ],
+        [
+          "0002147248-26-000003",
+          "9047508"
+        ],
+        [
+          "0002148580-26-000003",
+          "9048132"
+        ]
+      ],
+      "source": "",
+      "ticker": "REZI"
+    },
+    "2bfd3f27521478de": {
+      "confidence": "high",
+      "filing_date": "2026-02-13",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001043277",
+      "label": "real",
+      "note": "4 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001437749-26-004141",
+          "8874893"
+        ],
+        [
+          "0001437749-26-004142",
+          "8875078"
+        ],
+        [
+          "0001437749-26-004143",
+          "8874218"
+        ],
+        [
+          "0001437749-26-004171",
+          "8873628"
+        ]
+      ],
+      "source": "",
+      "ticker": "CHRW"
+    },
+    "2d9b608e272113f8": {
+      "confidence": "high",
+      "filing_date": "2026-08-13",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001739104",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001374175-26-000005",
+          "9041228"
+        ],
+        [
+          "0001724169-26-000037",
+          "9040885"
+        ],
+        [
+          "0001566340-26-000006",
+          "9045455"
+        ]
+      ],
+      "source": "",
+      "ticker": "ELAN"
+    },
+    "2e3e77135f9b91ab": {
+      "confidence": "medium",
+      "filing_date": "2026-03-31",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001046179",
+      "label": "real",
+      "note": "Dates fall on a Sunday, which fits a Monday morning trade in Taipei given in US time. Prices differ between buyers.",
+      "reason": "",
+      "rows": [
+        [
+          "0001046179-26-000122",
+          "8933254"
+        ],
+        [
+          "0002113762-26-000002",
+          "8938054"
+        ],
+        [
+          "0001046179-26-000128",
+          "8935905"
+        ]
+      ],
+      "source": "",
+      "ticker": "TSM"
+    },
+    "3213950228c7fa62": {
+      "confidence": "high",
+      "filing_date": "2026-02-10",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001361113",
+      "label": "real",
+      "note": "4 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001628280-26-007023",
+          "8868422"
+        ],
+        [
+          "0001628280-26-007027",
+          "8868441"
+        ],
+        [
+          "0001628280-26-007032",
+          "8865706"
+        ],
+        [
+          "0001628280-26-007037",
+          "8869477"
+        ]
+      ],
+      "source": "",
+      "ticker": "VRNS"
+    },
+    "37878fa55704a524": {
+      "confidence": "high",
+      "filing_date": "2026-09-28",
+      "group": {
+        "samples": [
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000715446",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001493152-26-044250",
+          "9075924"
+        ],
+        [
+          "0001493152-26-044457",
+          "9076653"
+        ],
+        [
+          "0001493152-26-044458",
+          "9075307"
+        ]
+      ],
+      "source": "",
+      "ticker": "ANIX"
+    },
+    "379c1b159b86253e": {
+      "confidence": "high",
+      "filing_date": "2026-08-11",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000860748",
+      "label": "real",
+      "note": "4 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001208500-26-000004",
+          "9043023"
+        ],
+        [
+          "0001201007-26-000005",
+          "9042791"
+        ],
+        [
+          "0001641823-26-000009",
+          "9043294"
+        ],
+        [
+          "0001993636-26-000009",
+          "9043324"
+        ]
+      ],
+      "source": "",
+      "ticker": "KMPR"
+    },
+    "3eb04d87537a99a2": {
+      "confidence": "medium",
+      "filing_date": "2026-07-23",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001751783",
+      "label": "real",
+      "note": "Bought on the market near $11.95 the day after the $10.00 conversion offering completed.",
+      "reason": "",
+      "rows": [
+        [
+          "0001437749-26-024321",
+          "9032311"
+        ],
+        [
+          "0001437749-26-024321",
+          "9032312"
+        ],
+        [
+          "0001437749-26-024324",
+          "9032259"
+        ],
+        [
+          "0001437749-26-024326",
+          "9032333"
+        ],
+        [
+          "0001437749-26-024328",
+          "9032328"
+        ],
+        [
+          "0001437749-26-024328",
+          "9032329"
+        ]
+      ],
+      "source": "",
+      "ticker": "RBKB"
+    },
+    "4027afcf58a7fb02": {
+      "confidence": "high",
+      "filing_date": "2026-03-03",
+      "group": {
+        "samples": [
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001782524",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001193125-26-086754",
+          "8900378"
+        ],
+        [
+          "0001193125-26-088178",
+          "8906946"
+        ],
+        [
+          "0001193125-26-088178",
+          "8906947"
+        ],
+        [
+          "0001193125-26-088198",
+          "8903477"
+        ]
+      ],
+      "source": "",
+      "ticker": "MSDL"
+    },
+    "4063c36fe1c16545": {
+      "confidence": "high",
+      "filing_date": "2026-03-17",
+      "group": {
+        "samples": [
+          "direct-purchase-v2"
+        ],
+        "version_3": "dropped"
+      },
+      "issuer_cik": "0000031107",
+      "label": "not real",
+      "note": "Six of seven filers received shares under the Director's Fee Program, per their own footnotes.",
+      "reason": "conversion or compensation",
+      "rows": [
+        [
+          "0001498290-26-000002",
+          "8914039"
+        ],
+        [
+          "0001498290-26-000003",
+          "8919628"
+        ],
+        [
+          "0000031107-26-000016",
+          "8928664"
+        ],
+        [
+          "0000031107-26-000018",
+          "8929049"
+        ],
+        [
+          "0000031107-26-000020",
+          "8927886"
+        ],
+        [
+          "0000031107-26-000022",
+          "8928915"
+        ],
+        [
+          "0000031107-26-000024",
+          "8929036"
+        ],
+        [
+          "0000031107-26-000026",
+          "8926605"
+        ]
+      ],
+      "source": "",
+      "ticker": "EML"
+    },
+    "41b3cf104be8b308": {
+      "confidence": "high",
+      "filing_date": "2026-03-06",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001497770",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001104659-26-022861",
+          "8904401"
+        ],
+        [
+          "0001104659-26-023466",
+          "8903896"
+        ],
+        [
+          "0001104659-26-024734",
+          "8913705"
+        ]
+      ],
+      "source": "",
+      "ticker": "WD"
+    },
+    "41b74d03e0326ed9": {
+      "confidence": "high",
+      "filing_date": "2026-08-21",
+      "group": {
+        "samples": [
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000318833",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0002019046-26-000003",
+          "9046615"
+        ],
+        [
+          "0001733544-26-000004",
+          "9050184"
+        ],
+        [
+          "0001699604-26-000008",
+          "9052014"
+        ]
+      ],
+      "source": "",
+      "ticker": "TISI"
+    },
+    "421d09beda2c5930": {
+      "confidence": "high",
+      "filing_date": "2026-05-27",
+      "group": {
+        "samples": [
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000028823",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001368469-26-000006",
+          "8981104"
+        ],
+        [
+          "0001944597-26-000007",
+          "8981409"
+        ],
+        [
+          "0001917170-26-000009",
+          "8984154"
+        ]
+      ],
+      "source": "",
+      "ticker": "DBD"
+    },
+    "4308d7fd326c730e": {
+      "confidence": "high",
+      "filing_date": "2026-02-26",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000768899",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001778874-26-000006",
+          "8891653"
+        ],
+        [
+          "0001643325-26-000009",
+          "8895249"
+        ],
+        [
+          "0001816171-26-000008",
+          "8894795"
+        ]
+      ],
+      "source": "",
+      "ticker": "TBI"
+    },
+    "45ce30b5e5cbd7f2": {
+      "confidence": "high",
+      "filing_date": "2026-05-18",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001579733",
+      "label": "real",
+      "note": "6 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001193125-26-227110",
+          "8973213"
+        ],
+        [
+          "0001193125-26-229078",
+          "8976241"
+        ],
+        [
+          "0001193125-26-229079",
+          "8974486"
+        ],
+        [
+          "0001193125-26-229080",
+          "8976460"
+        ],
+        [
+          "0001193125-26-229081",
+          "8975248"
+        ],
+        [
+          "0001193125-26-229082",
+          "8974724"
+        ]
+      ],
+      "source": "",
+      "ticker": "VITL"
+    },
+    "46928ee3a176b6d6": {
+      "confidence": "high",
+      "filing_date": "2026-08-18",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001660334",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0002043558-26-000005",
+          "9049511"
+        ],
+        [
+          "0001579649-26-000005",
+          "9048222"
+        ],
+        [
+          "0002043558-26-000005",
+          "9049512"
+        ],
+        [
+          "0002046750-26-000004",
+          "9048746"
+        ]
+      ],
+      "source": "",
+      "ticker": "VRCA"
+    },
+    "49a82674b0d87a72": {
+      "confidence": "high",
+      "filing_date": "2026-04-06",
+      "group": {
+        "samples": [
+          "direct-purchase-v2"
+        ],
+        "version_3": "dropped"
+      },
+      "issuer_cik": "0000945394",
+      "label": "not real",
+      "note": "Every buyer paid $1.20, the public offering price, on the closing date.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0001104659-26-039052",
+          "8942545"
+        ],
+        [
+          "0001104659-26-039055",
+          "8942181"
+        ],
+        [
+          "0001104659-26-039769",
+          "8945468"
+        ],
+        [
+          "0001104659-26-039770",
+          "8945452"
+        ]
+      ],
+      "source": "https://www.businesswire.com/news/home/20260331096846/en/Service-Properties-Trust-Announces-Pricing-of-500-Million-Underwritten-Public-Offering-of-Common-Shares/",
+      "ticker": "NASDAQ:SVC"
+    },
+    "4a76f5d24afea112": {
+      "confidence": "high",
+      "filing_date": "2026-05-20",
+      "group": {
+        "samples": [
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000704440",
+      "label": "not real",
+      "note": "One filing gives the share count, 1,191, as the price. The amendment says $3.92. At that price the three purchases total about $45,000, under the $100,000 floor.",
+      "reason": "data error",
+      "rows": [
+        [
+          "0001161697-26-000110",
+          "8973567"
+        ],
+        [
+          "0001161697-26-000110",
+          "8973568"
+        ],
+        [
+          "0001161697-26-000113",
+          "8976617"
+        ],
+        [
+          "0001161697-26-000122",
+          "8983639"
+        ]
+      ],
+      "source": "https://quantisnow.com/insight/amendment-chief-executive-officer-tharby-linda-m-bought-4669-worth-6565344",
+      "ticker": "KRMD"
+    },
+    "4ddda2f904261f7d": {
+      "confidence": "high",
+      "filing_date": "2026-02-18",
+      "group": {
+        "samples": [
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001137774",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001137774-26-000016",
+          "8868549"
+        ],
+        [
+          "0001137774-26-000046",
+          "8871569"
+        ],
+        [
+          "0001137774-26-000061",
+          "8878310"
+        ]
+      ],
+      "source": "",
+      "ticker": "PRU"
+    },
+    "4fd153f7aa7e0358": {
+      "confidence": "high",
+      "filing_date": "2026-08-13",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000793952",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001027730-26-000004",
+          "9036578"
+        ],
+        [
+          "0001732105-26-000006",
+          "9042744"
+        ],
+        [
+          "0001908625-26-000010",
+          "9045648"
+        ]
+      ],
+      "source": "",
+      "ticker": "HOG"
+    },
+    "51b7fe2941d3a9da": {
+      "confidence": "high",
+      "filing_date": "2026-06-15",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001535778",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001830330-26-000004",
+          "8997887"
+        ],
+        [
+          "0001830330-26-000004",
+          "8997888"
+        ],
+        [
+          "0001414109-26-000014",
+          "9001347"
+        ],
+        [
+          "0001414109-26-000014",
+          "9001348"
+        ],
+        [
+          "0001645027-26-000006",
+          "9005137"
+        ]
+      ],
+      "source": "",
+      "ticker": "MSIF"
+    },
+    "55979130f3550665": {
+      "confidence": "medium",
+      "filing_date": "2026-05-12",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001882782",
+      "label": "not real",
+      "note": "One of three buyers paid $18.00, the IPO price. The other two paid $20.00 on the first trading day, which leaves two market buyers.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0001012975-26-000417",
+          "8969656"
+        ],
+        [
+          "0001193125-26-217600",
+          "8968698"
+        ],
+        [
+          "0001193125-26-217607",
+          "8967929"
+        ]
+      ],
+      "source": "https://www.renaissancecapital.com/IPO-Center/News/118875/autoimmune-diseases-biotech-odyssey-therapeutics-prices-upsized-ipo-at-18",
+      "ticker": "ODTX"
+    },
+    "58523b34b9509209": {
+      "confidence": "high",
+      "filing_date": "2026-08-07",
+      "group": {
+        "samples": [
+          "direct-purchase-v2"
+        ],
+        "version_3": "dropped"
+      },
+      "issuer_cik": "0002131524",
+      "label": "not real",
+      "note": "Every buyer paid $18.00, the IPO price.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0001470831-26-000796",
+          "9040638"
+        ],
+        [
+          "0001470831-26-000798",
+          "9039637"
+        ],
+        [
+          "0001470831-26-000799",
+          "9040418"
+        ],
+        [
+          "0001470831-26-000800",
+          "9039879"
+        ],
+        [
+          "0001470831-26-000801",
+          "9042516"
+        ],
+        [
+          "0001470831-26-000804",
+          "9039788"
+        ]
+      ],
+      "source": "https://www.renaissancecapital.com/IPO-Center/News/120936/cardiovascular-diseases-biotech-braveheart-bio-prices-upsized-ipo-at-18",
+      "ticker": "BRVE"
+    },
+    "5b0a34b6addfa4f0": {
+      "confidence": "high",
+      "filing_date": "2026-08-05",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000885725",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001225208-26-006882",
+          "9036614"
+        ],
+        [
+          "0001225208-26-006950",
+          "9038999"
+        ],
+        [
+          "0001225208-26-006951",
+          "9038515"
+        ]
+      ],
+      "source": "",
+      "ticker": "BSX"
+    },
+    "5bf69f3088583e4d": {
+      "confidence": "medium",
+      "filing_date": "2026-09-03",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0002035989",
+      "label": "not real",
+      "note": "One of three buyers has 5.47 shares dated Aug 27, 2026, the day after the dividend was paid. That leaves two market buyers.",
+      "reason": "reinvestment or purchase plan",
+      "rows": [
+        [
+          "0002035989-26-000074",
+          "9056561"
+        ],
+        [
+          "0002035989-26-000076",
+          "9058710"
+        ],
+        [
+          "0002035989-26-000078",
+          "9063126"
+        ],
+        [
+          "0002035989-26-000078",
+          "9063127"
+        ],
+        [
+          "0002035989-26-000078",
+          "9063128"
+        ]
+      ],
+      "source": "https://investors.amrize.com/news/detail/136/amrize-reports-second-quarter-2026-results",
+      "ticker": "AMRZ"
+    },
+    "5cc0b6ee7f2cbf6b": {
+      "confidence": "high",
+      "filing_date": "2026-05-20",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001579733",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001193125-26-231003",
+          "8977561"
+        ],
+        [
+          "0001193125-26-231005",
+          "8977022"
+        ],
+        [
+          "0001193125-26-232767",
+          "8983363"
+        ]
+      ],
+      "source": "",
+      "ticker": "VITL"
+    },
+    "5deac4fb3587ec74": {
+      "confidence": "high",
+      "filing_date": "2026-03-17",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001982518",
+      "label": "real",
+      "note": "4 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001628280-26-018729",
+          "8926486"
+        ],
+        [
+          "0001628280-26-018730",
+          "8926713"
+        ],
+        [
+          "0001628280-26-018732",
+          "8929234"
+        ],
+        [
+          "0001628280-26-018735",
+          "8927099"
+        ]
+      ],
+      "source": "",
+      "ticker": "SDHC"
+    },
+    "5ee1c23b6c482f5f": {
+      "confidence": "high",
+      "filing_date": "2026-05-13",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001533615",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001104659-26-059537",
+          "8970081"
+        ],
+        [
+          "0001104659-26-059532",
+          "8969840"
+        ],
+        [
+          "0001104659-26-059532",
+          "8969841"
+        ],
+        [
+          "0001104659-26-060453",
+          "8970763"
+        ]
+      ],
+      "source": "",
+      "ticker": "XRN"
+    },
+    "600d6c9df7a42701": {
+      "confidence": "high",
+      "filing_date": "2026-06-10",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001487428",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000945621-26-000816",
+          "9001068"
+        ],
+        [
+          "0001437749-26-020103",
+          "9001499"
+        ],
+        [
+          "0001437749-26-020166",
+          "9000970"
+        ]
+      ],
+      "source": "",
+      "ticker": "HRZN"
+    },
+    "6238347c8af01530": {
+      "confidence": "high",
+      "filing_date": "2026-08-25",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0002035989",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001874231-26-000007",
+          "9045947"
+        ],
+        [
+          "0002035989-26-000069",
+          "9049403"
+        ],
+        [
+          "0002035989-26-000071",
+          "9055271"
+        ]
+      ],
+      "source": "",
+      "ticker": "AMRZ"
+    },
+    "696571bdb41e27ea": {
+      "confidence": "high",
+      "filing_date": "2026-08-17",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001533615",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001104659-26-094437",
+          "9042716"
+        ],
+        [
+          "0001104659-26-095430",
+          "9044981"
+        ],
+        [
+          "0001104659-26-096150",
+          "9045100"
+        ],
+        [
+          "0001104659-26-096149",
+          "9045267"
+        ],
+        [
+          "0001104659-26-097945",
+          "9047518"
+        ]
+      ],
+      "source": "",
+      "ticker": "XRN"
+    },
+    "69790b1e28be45a9": {
+      "confidence": "high",
+      "filing_date": "2026-08-31",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001158172",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001851666-26-000004",
+          "9053688"
+        ],
+        [
+          "0001853874-26-000012",
+          "9056526"
+        ],
+        [
+          "0001466605-26-000007",
+          "9059317"
+        ]
+      ],
+      "source": "",
+      "ticker": "SCOR"
+    },
+    "6bc591575cdab93d": {
+      "confidence": "high",
+      "filing_date": "2026-05-19",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000917251",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001348490-26-000004",
+          "8974729"
+        ],
+        [
+          "0001748303-26-000006",
+          "8974897"
+        ],
+        [
+          "0001528153-26-000007",
+          "8976948"
+        ]
+      ],
+      "source": "",
+      "ticker": "ADC"
+    },
+    "6bcc86f4b0b5ff58": {
+      "confidence": "high",
+      "filing_date": "2026-06-17",
+      "group": {
+        "samples": [
+          "direct-purchase-v2"
+        ],
+        "version_3": "dropped"
+      },
+      "issuer_cik": "0000031107",
+      "label": "not real",
+      "note": "Four of five filers received shares under the Director's Fee Program, per their own footnotes.",
+      "reason": "conversion or compensation",
+      "rows": [
+        [
+          "0001498290-26-000005",
+          "8998786"
+        ],
+        [
+          "0001498290-26-000006",
+          "8997621"
+        ],
+        [
+          "0001498290-26-000007",
+          "9004270"
+        ],
+        [
+          "0001498290-26-000007",
+          "9004271"
+        ],
+        [
+          "0001498290-26-000008",
+          "9007412"
+        ],
+        [
+          "0001654954-26-006043",
+          "9009417"
+        ],
+        [
+          "0001654954-26-006045",
+          "9006501"
+        ],
+        [
+          "0001654954-26-006047",
+          "9007242"
+        ],
+        [
+          "0001654954-26-006053",
+          "9009262"
+        ]
+      ],
+      "source": "",
+      "ticker": "EML"
+    },
+    "6dcb9bb037a1d9c3": {
+      "confidence": "high",
+      "filing_date": "2026-01-30",
+      "group": {
+        "samples": [
+          "direct-purchase-v2"
+        ],
+        "version_3": "dropped"
+      },
+      "issuer_cik": "0002066337",
+      "label": "not real",
+      "note": "Unlisted fund: no ticker, and every buyer paid $25.00 on the same day.",
+      "reason": "unlisted fund at a set price",
+      "rows": [
+        [
+          "0001999371-26-002168",
+          "8856860"
+        ],
+        [
+          "0001999371-26-002171",
+          "8856393"
+        ],
+        [
+          "0001999371-26-002175",
+          "8857162"
+        ]
+      ],
+      "source": "",
+      "ticker": "NONE"
+    },
+    "6edc86b382bcae8f": {
+      "confidence": "high",
+      "filing_date": "2026-08-14",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001964333",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001208842-26-000008",
+          "9036069"
+        ],
+        [
+          "0001964493-26-000008",
+          "9040771"
+        ],
+        [
+          "0001945031-26-000013",
+          "9045381"
+        ]
+      ],
+      "source": "",
+      "ticker": "BHRB"
+    },
+    "7803961d97fef5af": {
+      "confidence": "high",
+      "filing_date": "2026-04-28",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000890564",
+      "label": "real",
+      "note": "4 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001677400-26-000006",
+          "8956327"
+        ],
+        [
+          "0001677400-26-000006",
+          "8956328"
+        ],
+        [
+          "0002027211-26-000004",
+          "8957193"
+        ],
+        [
+          "0001958707-26-000004",
+          "8956531"
+        ],
+        [
+          "0002059253-26-000008",
+          "8957198"
+        ]
+      ],
+      "source": "",
+      "ticker": "EFOR"
+    },
+    "784b69c787d05728": {
+      "confidence": "high",
+      "filing_date": "2026-06-15",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000818479",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000818479-26-000208",
+          "9005847"
+        ],
+        [
+          "0000818479-26-000209",
+          "9005557"
+        ],
+        [
+          "0000818479-26-000211",
+          "9005950"
+        ]
+      ],
+      "source": "",
+      "ticker": "XRAY"
+    },
+    "79bc77f4fb30f9ee": {
+      "confidence": "high",
+      "filing_date": "2026-02-05",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000813623",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001398344-26-002027",
+          "8857977"
+        ],
+        [
+          "0001398344-26-002216",
+          "8862741"
+        ],
+        [
+          "0001398344-26-002216",
+          "8862742"
+        ],
+        [
+          "0001398344-26-002336",
+          "8864473"
+        ],
+        [
+          "0001398344-26-002336",
+          "8864474"
+        ]
+      ],
+      "source": "",
+      "ticker": "SWZ"
+    },
+    "7a6838d4aec44624": {
+      "confidence": "high",
+      "filing_date": "2026-05-13",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001973266",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001193125-26-221732",
+          "8970618"
+        ],
+        [
+          "0001193125-26-221732",
+          "8970619"
+        ],
+        [
+          "0001193125-26-221759",
+          "8970420"
+        ],
+        [
+          "0001193125-26-221759",
+          "8970421"
+        ],
+        [
+          "0001193125-26-221765",
+          "8972447"
+        ],
+        [
+          "0001193125-26-221765",
+          "8972448"
+        ]
+      ],
+      "source": "",
+      "ticker": "TKO"
+    },
+    "7c9d36b5005a6c6f": {
+      "confidence": "high",
+      "filing_date": "2026-05-27",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0002007587",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001193125-26-239278",
+          "8984564"
+        ],
+        [
+          "0001193125-26-241904",
+          "8985424"
+        ],
+        [
+          "0001193125-26-242276",
+          "8985882"
+        ]
+      ],
+      "source": "",
+      "ticker": "AII"
+    },
+    "7cd4ce20d26dbbaf": {
+      "confidence": "low",
+      "filing_date": "2026-08-18",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001822523",
+      "label": "unsure",
+      "note": "Two of three buyers are Leonard and Robyn Tannenbaum, who are married. Their trades differ in size and price, and the filings don't say whether they decided separately.",
+      "reason": "",
+      "rows": [
+        [
+          "0001628280-26-057405",
+          "9046941"
+        ],
+        [
+          "0001628280-26-057419",
+          "9047961"
+        ],
+        [
+          "0001628280-26-057654",
+          "9048737"
+        ]
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/1822523/000114036125035139/ny20054262x1_def14a.htm",
+      "ticker": "AFCG"
+    },
+    "8100a21e450f9508": {
+      "confidence": "high",
+      "filing_date": "2026-03-10",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0002067876",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001628280-26-016141",
+          "8916199"
+        ],
+        [
+          "0001628280-26-016554",
+          "8918613"
+        ],
+        [
+          "0001628280-26-016564",
+          "8920183"
+        ]
+      ],
+      "source": "",
+      "ticker": "VSNT"
+    },
+    "817ccff15690d84d": {
+      "confidence": "high",
+      "filing_date": "2026-06-03",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001513761",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001104659-26-065152",
+          "8980298"
+        ],
+        [
+          "0001104659-26-066326",
+          "8984558"
+        ],
+        [
+          "0001104659-26-070113",
+          "8993230"
+        ]
+      ],
+      "source": "",
+      "ticker": "NCLH"
+    },
+    "843bc4ccdcf7bcf0": {
+      "confidence": "high",
+      "filing_date": "2026-05-11",
+      "group": {
+        "samples": [
+          "direct-purchase-v2"
+        ],
+        "version_3": "dropped"
+      },
+      "issuer_cik": "0001489993",
+      "label": "not real",
+      "note": "Every buyer paid $15.00, the IPO price.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0001628280-26-033807",
+          "8968427"
+        ],
+        [
+          "0001628280-26-033808",
+          "8968183"
+        ],
+        [
+          "0001628280-26-033810",
+          "8967824"
+        ],
+        [
+          "0001628280-26-033820",
+          "8968483"
+        ]
+      ],
+      "source": "https://www.renaissancecapital.com/IPO-Center/News/118869/nerve-stimulation-device-maker-mobia-medical-prices-ipo-at-15-the-midpoint",
+      "ticker": "MOBI"
+    },
+    "84e733f10affbe4c": {
+      "confidence": "high",
+      "filing_date": "2026-06-23",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001701758",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001628280-26-044640",
+          "9011498"
+        ],
+        [
+          "0001628280-26-044642",
+          "9011245"
+        ],
+        [
+          "0001628280-26-044914",
+          "9012890"
+        ]
+      ],
+      "source": "",
+      "ticker": "LOVE"
+    },
+    "8a16d21fe0992ce6": {
+      "confidence": "high",
+      "filing_date": "2026-03-10",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000724004",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000724004-26-000021",
+          "8917140"
+        ],
+        [
+          "0000724004-26-000022",
+          "8920832"
+        ],
+        [
+          "0000724004-26-000023",
+          "8917421"
+        ]
+      ],
+      "source": "",
+      "ticker": "MLAB"
+    },
+    "8a8d3c0f9264de49": {
+      "confidence": "high",
+      "filing_date": "2026-05-06",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000076605",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001209929-26-000006",
+          "8962058"
+        ],
+        [
+          "0001380659-26-000006",
+          "8962681"
+        ],
+        [
+          "0002015612-26-000006",
+          "8962192"
+        ]
+      ],
+      "source": "",
+      "ticker": "PATK"
+    },
+    "8b2b95969af7d7a2": {
+      "confidence": "high",
+      "filing_date": "2026-06-09",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001941365",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001193125-26-254050",
+          "8991709"
+        ],
+        [
+          "0001628280-26-041287",
+          "8997638"
+        ],
+        [
+          "0001628280-26-041887",
+          "9000297"
+        ]
+      ],
+      "source": "",
+      "ticker": "MBC"
+    },
+    "8d00bd8f98914ea5": {
+      "confidence": "high",
+      "filing_date": "2026-06-08",
+      "group": {
+        "samples": [
+          "direct-purchase-v2"
+        ],
+        "version_3": "dropped"
+      },
+      "issuer_cik": "0002110105",
+      "label": "not real",
+      "note": "Every buyer paid $60.00, the IPO price.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0001628280-26-041621",
+          "8998209"
+        ],
+        [
+          "0001628280-26-041622",
+          "8997444"
+        ],
+        [
+          "0001628280-26-041623",
+          "8997324"
+        ],
+        [
+          "0001628280-26-041624",
+          "8999475"
+        ],
+        [
+          "0001628280-26-041626",
+          "8998214"
+        ],
+        [
+          "0001628280-26-041627",
+          "8999173"
+        ],
+        [
+          "0001628280-26-041628",
+          "8999340"
+        ],
+        [
+          "0001628280-26-041630",
+          "8996846"
+        ],
+        [
+          "0001628280-26-041632",
+          "8997163"
+        ],
+        [
+          "0001628280-26-041633",
+          "8997703"
+        ],
+        [
+          "0001628280-26-041635",
+          "8998417"
+        ]
+      ],
+      "source": "https://www.renaissancecapital.com/IPO-Center/News/119558/quantum-computer-developer-quantinuum-prices-further-upsized-ipo-at-60",
+      "ticker": "QNT"
+    },
+    "91f9a8c2f5e7a9b1": {
+      "confidence": "high",
+      "filing_date": "2026-02-13",
+      "group": {
+        "samples": [
+          "direct-purchase-v2"
+        ],
+        "version_3": "dropped"
+      },
+      "issuer_cik": "0001134765",
+      "label": "not real",
+      "note": "The company named all five as buyers in a private placement at $0.20 that closed that day.",
+      "reason": "private or negotiated deal",
+      "rows": [
+        [
+          "0000897069-26-000321",
+          "8875012"
+        ],
+        [
+          "0000897069-26-000323",
+          "8874367"
+        ],
+        [
+          "0000897069-26-000326",
+          "8873738"
+        ],
+        [
+          "0000897069-26-000328",
+          "8874992"
+        ],
+        [
+          "0000897069-26-000330",
+          "8874983"
+        ]
+      ],
+      "source": "https://www.accessnewswire.com/newsroom/en/business-and-professional-services/charlies-holdings-otcqb-chuc-closes-capital-raise-with-officers-1138025",
+      "ticker": "CHUC"
+    },
+    "9465632c68467e23": {
+      "confidence": "high",
+      "filing_date": "2026-03-23",
+      "group": {
+        "samples": [
+          "direct-purchase-v2"
+        ],
+        "version_3": "dropped"
+      },
+      "issuer_cik": "0000740806",
+      "label": "not real",
+      "note": "Eight of 14 filers bought from the company with a quarterly retainer, per their own footnotes. The other six got the same price on the same day.",
+      "reason": "conversion or compensation",
+      "rows": [
+        [
+          "0001354631-26-000002",
+          "8934030"
+        ],
+        [
+          "0001375820-26-000001",
+          "8933303"
+        ],
+        [
+          "0001491981-26-000003",
+          "8933437"
+        ],
+        [
+          "0001659019-26-000003",
+          "8933727"
+        ],
+        [
+          "0001723494-26-000001",
+          "8933849"
+        ],
+        [
+          "0001800327-26-000002",
+          "8933305"
+        ],
+        [
+          "0001850778-26-000002",
+          "8933499"
+        ],
+        [
+          "0001851081-26-000002",
+          "8934048"
+        ],
+        [
+          "0001851105-26-000003",
+          "8933331"
+        ],
+        [
+          "0001918349-26-000003",
+          "8934056"
+        ],
+        [
+          "0001918426-26-000002",
+          "8933551"
+        ],
+        [
+          "0002005814-26-000001",
+          "8933229"
+        ],
+        [
+          "0002042741-26-000001",
+          "8934000"
+        ],
+        [
+          "0002109627-26-000006",
+          "8933654"
+        ]
+      ],
+      "source": "",
+      "ticker": "fmbm"
+    },
+    "978f0deaaee6d132": {
+      "confidence": "high",
+      "filing_date": "2026-05-12",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001635327",
+      "label": "real",
+      "note": "4 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001185941-26-000006",
+          "8967955"
+        ],
+        [
+          "0001192870-26-000008",
+          "8969019"
+        ],
+        [
+          "0002012791-26-000009",
+          "8968782"
+        ],
+        [
+          "0002091147-26-000009",
+          "8968169"
+        ]
+      ],
+      "source": "",
+      "ticker": "FLUT"
+    },
+    "984f9d39f0fcab2a": {
+      "confidence": "high",
+      "filing_date": "2026-09-17",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000034956",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001193125-26-392319",
+          "9069304"
+        ],
+        [
+          "0001871714-26-000002",
+          "9069614"
+        ],
+        [
+          "0001871714-26-000002",
+          "9069615"
+        ],
+        [
+          "0001193125-26-394831",
+          "9071451"
+        ]
+      ],
+      "source": "",
+      "ticker": "TENX"
+    },
+    "9cbc781d098942dc": {
+      "confidence": "high",
+      "filing_date": "2026-03-11",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0002035989",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0002035989-26-000027",
+          "8914830"
+        ],
+        [
+          "0002069377-26-000001",
+          "8914299"
+        ],
+        [
+          "0002035989-26-000030",
+          "8918540"
+        ]
+      ],
+      "source": "",
+      "ticker": "AMRZ"
+    },
+    "a10795cd301256b0": {
+      "confidence": "high",
+      "filing_date": "2026-08-11",
+      "group": {
+        "samples": [
+          "direct-purchase-v2"
+        ],
+        "version_3": "dropped"
+      },
+      "issuer_cik": "0000887151",
+      "label": "not real",
+      "note": "Every buyer paid $4.00 on March 7, 2025, the price and expected closing date of the public offering. The filings came more than a year late.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0001437749-26-024215",
+          "9031464"
+        ],
+        [
+          "0001437749-26-024417",
+          "9033032"
+        ],
+        [
+          "0001437749-26-027117",
+          "9043044"
+        ]
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/887151/000121390025022822/ea023392501ex99-1_capstone.htm",
+      "ticker": "CAPS"
+    },
+    "a8a3c299214e7a35": {
+      "confidence": "high",
+      "filing_date": "2026-05-21",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001842731",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001976408-26-000456",
+          "8974772"
+        ],
+        [
+          "0001976408-26-000461",
+          "8977811"
+        ],
+        [
+          "0001976408-26-000461",
+          "8977812"
+        ],
+        [
+          "0001976408-26-000461",
+          "8977813"
+        ],
+        [
+          "0001976408-26-000463",
+          "8982809"
+        ]
+      ],
+      "source": "",
+      "ticker": "SMWB"
+    },
+    "aab57c2cd683f61c": {
+      "confidence": "high",
+      "filing_date": "2026-08-26",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001488139",
+      "label": "real",
+      "note": "4 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001628280-26-055891",
+          "9043365"
+        ],
+        [
+          "0001628280-26-058967",
+          "9056164"
+        ],
+        [
+          "0001628280-26-059096",
+          "9056281"
+        ],
+        [
+          "0001628280-26-059097",
+          "9056588"
+        ],
+        [
+          "0001628280-26-059098",
+          "9056416"
+        ]
+      ],
+      "source": "",
+      "ticker": "AMRC"
+    },
+    "ae99952c860088e6": {
+      "confidence": "high",
+      "filing_date": "2026-03-11",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001000753",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001000753-26-000033",
+          "8920759"
+        ],
+        [
+          "0001000753-26-000034",
+          "8917933"
+        ],
+        [
+          "0001000753-26-000035",
+          "8920103"
+        ]
+      ],
+      "source": "",
+      "ticker": "NSP"
+    },
+    "aef00cd4861be04d": {
+      "confidence": "high",
+      "filing_date": "2026-08-19",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001843162",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001193125-26-356876",
+          "9051604"
+        ],
+        [
+          "0001193125-26-356878",
+          "9050500"
+        ],
+        [
+          "0001193125-26-357041",
+          "9050558"
+        ]
+      ],
+      "source": "",
+      "ticker": "LIEN"
+    },
+    "afc48d5b9bed9d10": {
+      "confidence": "high",
+      "filing_date": "2026-09-17",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001095435",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001171843-26-006009",
+          "9067872"
+        ],
+        [
+          "0001171843-26-006025",
+          "9067368"
+        ],
+        [
+          "0001171843-26-006026",
+          "9067876"
+        ],
+        [
+          "0001171843-26-006099",
+          "9072373"
+        ],
+        [
+          "0001171843-26-006099",
+          "9072374"
+        ]
+      ],
+      "source": "",
+      "ticker": "ALP"
+    },
+    "b025b570c924e170": {
+      "confidence": "high",
+      "filing_date": "2026-06-16",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001500881",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001193125-26-267756",
+          "9002985"
+        ],
+        [
+          "0001193125-26-271394",
+          "9005946"
+        ],
+        [
+          "0001193125-26-271394",
+          "9005947"
+        ],
+        [
+          "0001193125-26-272756",
+          "9009427"
+        ]
+      ],
+      "source": "",
+      "ticker": "EU"
+    },
+    "b0ed153d7bdb95fc": {
+      "confidence": "high",
+      "filing_date": "2026-05-29",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000843006",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001062993-26-002799",
+          "8978854"
+        ],
+        [
+          "0001683168-26-004067",
+          "8974368"
+        ],
+        [
+          "0001062993-26-002799",
+          "8978855"
+        ],
+        [
+          "0001062993-26-002889",
+          "8986655"
+        ],
+        [
+          "0001683168-26-004362",
+          "8987660"
+        ]
+      ],
+      "source": "",
+      "ticker": "ACCS"
+    },
+    "b743539c1ce8dd44": {
+      "confidence": "high",
+      "filing_date": "2026-08-04",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001402829",
+      "label": "real",
+      "note": "4 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001370423-26-000003",
+          "9037483"
+        ],
+        [
+          "0001555362-26-000007",
+          "9037339"
+        ],
+        [
+          "0002021289-26-000008",
+          "9038179"
+        ],
+        [
+          "0002099433-26-000003",
+          "9036727"
+        ]
+      ],
+      "source": "",
+      "ticker": "ORN"
+    },
+    "b783cc68c3aa73dc": {
+      "confidence": "high",
+      "filing_date": "2026-03-19",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001089872",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001193125-26-096208",
+          "8913327"
+        ],
+        [
+          "0001193125-26-096210",
+          "8913266"
+        ],
+        [
+          "0001193125-26-098195",
+          "8913436"
+        ],
+        [
+          "0001193125-26-101703",
+          "8917611"
+        ],
+        [
+          "0001193125-26-109871",
+          "8927594"
+        ],
+        [
+          "0001193125-26-113518",
+          "8929993"
+        ],
+        [
+          "0001193125-26-115674",
+          "8930993"
+        ]
+      ],
+      "source": "",
+      "ticker": "GAIA"
+    },
+    "ba37c19a1760fab1": {
+      "confidence": "high",
+      "filing_date": "2026-02-27",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001280784",
+      "label": "real",
+      "note": "4 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001505910-26-000004",
+          "8896446"
+        ],
+        [
+          "0001605860-26-000002",
+          "8898387"
+        ],
+        [
+          "0001768773-26-000003",
+          "8898209"
+        ],
+        [
+          "0001902313-26-000003",
+          "8897028"
+        ]
+      ],
+      "source": "",
+      "ticker": "HTGC"
+    },
+    "beab13abb3595f53": {
+      "confidence": "high",
+      "filing_date": "2026-05-04",
+      "group": {
+        "samples": [
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000064040",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001657890-26-000008",
+          "8959246"
+        ],
+        [
+          "0002033834-26-000014",
+          "8960926"
+        ],
+        [
+          "0001853497-26-000004",
+          "8961455"
+        ]
+      ],
+      "source": "",
+      "ticker": "SPGI"
+    },
+    "bfacdd87017ab137": {
+      "confidence": "high",
+      "filing_date": "2026-06-08",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0002104052",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0002104052-26-000071",
+          "8994146"
+        ],
+        [
+          "0002104052-26-000072",
+          "8993034"
+        ],
+        [
+          "0002104052-26-000079",
+          "8997145"
+        ]
+      ],
+      "source": "",
+      "ticker": "NVRI"
+    },
+    "c0a1b06aba0b0021": {
+      "confidence": "high",
+      "filing_date": "2026-08-18",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001635077",
+      "label": "real",
+      "note": "5 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001683168-26-006512",
+          "9046106"
+        ],
+        [
+          "0001683168-26-006513",
+          "9047283"
+        ],
+        [
+          "0001683168-26-006514",
+          "9046069"
+        ],
+        [
+          "0001683168-26-006516",
+          "9047566"
+        ],
+        [
+          "0001683168-26-006545",
+          "9048075"
+        ]
+      ],
+      "source": "",
+      "ticker": "ACON"
+    },
+    "c2fa086cf101434a": {
+      "confidence": "high",
+      "filing_date": "2026-02-03",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000718413",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001654954-26-000836",
+          "8858249"
+        ],
+        [
+          "0001654954-26-000843",
+          "8858674"
+        ],
+        [
+          "0001654954-26-000843",
+          "8858675"
+        ],
+        [
+          "0001654954-26-000861",
+          "8859762"
+        ]
+      ],
+      "source": "",
+      "ticker": "CMTV"
+    },
+    "c3928f3c3a3366c6": {
+      "confidence": "high",
+      "filing_date": "2026-06-04",
+      "group": {
+        "samples": [
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001593984",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001178913-26-003002",
+          "8988715"
+        ],
+        [
+          "0001178913-26-003036",
+          "8990002"
+        ],
+        [
+          "0001178913-26-003036",
+          "8990003"
+        ],
+        [
+          "0001178913-26-003036",
+          "8990004"
+        ],
+        [
+          "0001178913-26-003106",
+          "8995990"
+        ],
+        [
+          "0001178913-26-003106",
+          "8995991"
+        ]
+      ],
+      "source": "",
+      "ticker": "MDWD"
+    },
+    "c85b78151ee2ad80": {
+      "confidence": "high",
+      "filing_date": "2026-05-07",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001828161",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001193125-26-210608",
+          "8964932"
+        ],
+        [
+          "0001193125-26-210624",
+          "8964209"
+        ],
+        [
+          "0001193125-26-212344",
+          "8966122"
+        ]
+      ],
+      "source": "",
+      "ticker": "FTCI"
+    },
+    "c94ab100b7685829": {
+      "confidence": "high",
+      "filing_date": "2026-02-02",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001944013",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001944013-26-000030",
+          "8860211"
+        ],
+        [
+          "0001944013-26-000033",
+          "8858672"
+        ],
+        [
+          "0001944013-26-000033",
+          "8858673"
+        ],
+        [
+          "0001944013-26-000035",
+          "8859513"
+        ]
+      ],
+      "source": "",
+      "ticker": "CR"
+    },
+    "cb63a6b016d09a7a": {
+      "confidence": "high",
+      "filing_date": "2026-03-04",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001860742",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001860742-26-000050",
+          "8901922"
+        ],
+        [
+          "0001860742-26-000051",
+          "8904074"
+        ],
+        [
+          "0001860742-26-000053",
+          "8905115"
+        ]
+      ],
+      "source": "",
+      "ticker": "BLCO"
+    },
+    "cb73a9a2131f37b1": {
+      "confidence": "high",
+      "filing_date": "2026-02-09",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0002041385",
+      "label": "real",
+      "note": "4 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0002041385-26-000011",
+          "8867696"
+        ],
+        [
+          "0002041385-26-000012",
+          "8865435"
+        ],
+        [
+          "0002041385-26-000013",
+          "8869675"
+        ],
+        [
+          "0002041385-26-000014",
+          "8865310"
+        ]
+      ],
+      "source": "",
+      "ticker": "RAL"
+    },
+    "d257d57b74d9cad3": {
+      "confidence": "high",
+      "filing_date": "2026-05-21",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000885725",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001225208-26-005546",
+          "8981722"
+        ],
+        [
+          "0001225208-26-005546",
+          "8981723"
+        ],
+        [
+          "0001225208-26-005547",
+          "8981598"
+        ],
+        [
+          "0001225208-26-005548",
+          "8982031"
+        ]
+      ],
+      "source": "",
+      "ticker": "BSX"
+    },
+    "d4208cbd1c861142": {
+      "confidence": "high",
+      "filing_date": "2026-02-17",
+      "group": {
+        "samples": [
+          "direct-purchase-v2"
+        ],
+        "version_3": "dropped"
+      },
+      "issuer_cik": "0001840877",
+      "label": "not real",
+      "note": "Every buyer paid $0.40 and got $0.40 warrants, matching the public offering expected to close that day.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0000914190-26-000024",
+          "8876655"
+        ],
+        [
+          "0000914190-26-000025",
+          "8875916"
+        ],
+        [
+          "0000914190-26-000026",
+          "8878602"
+        ],
+        [
+          "0000914190-26-000027",
+          "8876751"
+        ],
+        [
+          "0000914190-26-000028",
+          "8876376"
+        ]
+      ],
+      "source": "https://www.newsfilecorp.com/release/283548/Envoy-Medical-Announces-Pricing-of-Up-to-78.0-Million-Upsized-Public-Offering",
+      "ticker": "COCH"
+    },
+    "d4888ed108287f3c": {
+      "confidence": "high",
+      "filing_date": "2026-09-01",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000101538",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001104659-26-103384",
+          "9058587"
+        ],
+        [
+          "0001104659-26-103998",
+          "9058900"
+        ],
+        [
+          "0001104659-26-104378",
+          "9060282"
+        ]
+      ],
+      "source": "",
+      "ticker": "UAMY"
+    },
+    "d5cc06032a096bba": {
+      "confidence": "high",
+      "filing_date": "2026-02-24",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001433642",
+      "label": "real",
+      "note": "4 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001628280-26-011059",
+          "8889715"
+        ],
+        [
+          "0001628280-26-011063",
+          "8891553"
+        ],
+        [
+          "0001628280-26-011067",
+          "8893264"
+        ],
+        [
+          "0001628280-26-011067",
+          "8893265"
+        ],
+        [
+          "0001628280-26-011070",
+          "8889958"
+        ]
+      ],
+      "source": "",
+      "ticker": "HLNE"
+    },
+    "d65a01677a67db1d": {
+      "confidence": "high",
+      "filing_date": "2026-09-02",
+      "group": {
+        "samples": [
+          "direct-purchase-v2"
+        ],
+        "version_3": "dropped"
+      },
+      "issuer_cik": "0001576789",
+      "label": "not real",
+      "note": "All six filers bought through the employee share purchase plan, per their own footnotes.",
+      "reason": "reinvestment or purchase plan",
+      "rows": [
+        [
+          "0001628280-26-059977",
+          "9060354"
+        ],
+        [
+          "0001628280-26-059979",
+          "9061051"
+        ],
+        [
+          "0001628280-26-059982",
+          "9060421"
+        ],
+        [
+          "0001628280-26-059984",
+          "9060858"
+        ],
+        [
+          "0001628280-26-059986",
+          "9060882"
+        ],
+        [
+          "0001628280-26-059988",
+          "9061492"
+        ]
+      ],
+      "source": "",
+      "ticker": "WIX"
+    },
+    "d89da03de7ca2bb3": {
+      "confidence": "high",
+      "filing_date": "2026-04-06",
+      "group": {
+        "samples": [
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001326190",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001251779-26-000007",
+          "8939464"
+        ],
+        [
+          "0001698665-26-000005",
+          "8939444"
+        ],
+        [
+          "0001409939-26-000002",
+          "8945613"
+        ]
+      ],
+      "source": "",
+      "ticker": "ALT"
+    },
+    "d92d848e61096ccb": {
+      "confidence": "high",
+      "filing_date": "2026-08-13",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001872789",
+      "label": "real",
+      "note": "4 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000947871-26-000786",
+          "9046020"
+        ],
+        [
+          "0000947871-26-000787",
+          "9045554"
+        ],
+        [
+          "0000947871-26-000788",
+          "9045770"
+        ],
+        [
+          "0000947871-26-000789",
+          "9045505"
+        ]
+      ],
+      "source": "",
+      "ticker": "EMBC"
+    },
+    "db3bf4849e8d3b93": {
+      "confidence": "high",
+      "filing_date": "2026-06-08",
+      "group": {
+        "samples": [
+          "direct-purchase-v2"
+        ],
+        "version_3": "dropped"
+      },
+      "issuer_cik": "0002091017",
+      "label": "not real",
+      "note": "Every buyer paid $13.50, the IPO price.",
+      "reason": "company offering or IPO",
+      "rows": [
+        [
+          "0001140361-26-024486",
+          "8998776"
+        ],
+        [
+          "0001140361-26-024490",
+          "8998103"
+        ],
+        [
+          "0001140361-26-024494",
+          "8997300"
+        ],
+        [
+          "0001140361-26-024500",
+          "8997697"
+        ],
+        [
+          "0001140361-26-024502",
+          "8997646"
+        ]
+      ],
+      "source": "https://www.barchart.com/story/news/2294935/sunshine-silver-mining-refining-announces-pricing-of-initial-public-offering",
+      "ticker": "SSMR"
+    },
+    "dd72bf0b89a6c5c8": {
+      "confidence": "high",
+      "filing_date": "2026-06-26",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001170010",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001170010-26-000067",
+          "9013028"
+        ],
+        [
+          "0001170010-26-000068",
+          "9014004"
+        ],
+        [
+          "0001170010-26-000073",
+          "9014957"
+        ]
+      ],
+      "source": "",
+      "ticker": "KMX"
+    },
+    "e6614e312b9d9963": {
+      "confidence": "medium",
+      "filing_date": "2026-05-18",
+      "group": {
+        "samples": [
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001973062",
+      "label": "real",
+      "note": "Bought on the first trading day at different prices, all under the $4.00 IPO price.",
+      "reason": "",
+      "rows": [
+        [
+          "0001493152-26-024293",
+          "8976771"
+        ],
+        [
+          "0001493152-26-024293",
+          "8976772"
+        ],
+        [
+          "0001493152-26-024294",
+          "8975058"
+        ],
+        [
+          "0001493152-26-024296",
+          "8975062"
+        ]
+      ],
+      "source": "",
+      "ticker": "VIDA"
+    },
+    "e7d8a59d26de61e8": {
+      "confidence": "high",
+      "filing_date": "2026-05-01",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001932393",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001323134-26-000014",
+          "8959738"
+        ],
+        [
+          "0001465175-26-000015",
+          "8959134"
+        ],
+        [
+          "0001593636-26-000008",
+          "8959783"
+        ]
+      ],
+      "source": "",
+      "ticker": "GEHC"
+    },
+    "e88469b4c4910c78": {
+      "confidence": "high",
+      "filing_date": "2026-02-27",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001571283",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001233000-26-000006",
+          "8897542"
+        ],
+        [
+          "0001743632-26-000002",
+          "8897758"
+        ],
+        [
+          "0001823297-26-000004",
+          "8896773"
+        ]
+      ],
+      "source": "",
+      "ticker": "REXR"
+    },
+    "ece837233f5003b4": {
+      "confidence": "high",
+      "filing_date": "2026-04-29",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001091667",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001398905-26-000010",
+          "8957298"
+        ],
+        [
+          "0001504089-26-000005",
+          "8957528"
+        ],
+        [
+          "0001563441-26-000011",
+          "8957769"
+        ]
+      ],
+      "source": "",
+      "ticker": "CHTR"
+    },
+    "ee5dd796f7c6a345": {
+      "confidence": "high",
+      "filing_date": "2026-08-12",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000078003",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001225208-26-006943",
+          "9038346"
+        ],
+        [
+          "0001225208-26-006944",
+          "9039261"
+        ],
+        [
+          "0001225208-26-007083",
+          "9044400"
+        ]
+      ],
+      "source": "",
+      "ticker": "PFE"
+    },
+    "efcde03cb16d8b31": {
+      "confidence": "high",
+      "filing_date": "2026-03-25",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001432133",
+      "label": "real",
+      "note": "4 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001628280-26-020113",
+          "8931068"
+        ],
+        [
+          "0001628280-26-020381",
+          "8933861"
+        ],
+        [
+          "0001628280-26-020711",
+          "8935081"
+        ],
+        [
+          "0001628280-26-020745",
+          "8935653"
+        ],
+        [
+          "0001628280-26-021012",
+          "8934689"
+        ],
+        [
+          "0001628280-26-021014",
+          "8934599"
+        ]
+      ],
+      "source": "",
+      "ticker": "KLTR"
+    },
+    "f1b51833e3d248f3": {
+      "confidence": "high",
+      "filing_date": "2026-03-04",
+      "group": {
+        "samples": [
+          "direct-purchase-v2"
+        ],
+        "version_3": "dropped"
+      },
+      "issuer_cik": "0001916099",
+      "label": "not real",
+      "note": "Unlisted fund: no ticker, and every buyer paid the same price on the same day.",
+      "reason": "unlisted fund at a set price",
+      "rows": [
+        [
+          "0001193125-26-091625",
+          "8904374"
+        ],
+        [
+          "0001193125-26-091633",
+          "8907650"
+        ],
+        [
+          "0001193125-26-091636",
+          "8901810"
+        ],
+        [
+          "0001193125-26-091638",
+          "8904318"
+        ]
+      ],
+      "source": "",
+      "ticker": "NONE"
+    },
+    "f4345430f3e6c7f6": {
+      "confidence": "high",
+      "filing_date": "2026-08-17",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001306830",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001800013-26-000003",
+          "9044443"
+        ],
+        [
+          "0002000487-26-000003",
+          "9045250"
+        ],
+        [
+          "0002000660-26-000004",
+          "9046279"
+        ],
+        [
+          "0002000660-26-000004",
+          "9046280"
+        ],
+        [
+          "0002000660-26-000004",
+          "9046281"
+        ]
+      ],
+      "source": "",
+      "ticker": "CE"
+    },
+    "f4ef762740c75ba4": {
+      "confidence": "high",
+      "filing_date": "2026-04-28",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0000737468",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0000737468-26-000066",
+          "8957172"
+        ],
+        [
+          "0000737468-26-000066",
+          "8957173"
+        ],
+        [
+          "0000737468-26-000071",
+          "8957705"
+        ],
+        [
+          "0000737468-26-000072",
+          "8957632"
+        ]
+      ],
+      "source": "",
+      "ticker": "WASH"
+    },
+    "f6a36a13bd8d1292": {
+      "confidence": "high",
+      "filing_date": "2026-05-29",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001928446",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001628280-26-036061",
+          "8975681"
+        ],
+        [
+          "0001628280-26-036851",
+          "8980210"
+        ],
+        [
+          "0001628280-26-037613",
+          "8983859"
+        ],
+        [
+          "0001628280-26-039044",
+          "8987577"
+        ]
+      ],
+      "source": "",
+      "ticker": "GRNT"
+    },
+    "faf8f8ffd075a78a": {
+      "confidence": "high",
+      "filing_date": "2026-09-22",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001638290",
+      "label": "real",
+      "note": "3 buyers traded at different prices or on different days, and no footnote points to anything but market purchases.",
+      "reason": "",
+      "rows": [
+        [
+          "0001193125-26-393042",
+          "9069923"
+        ],
+        [
+          "0001193125-26-393047",
+          "9069928"
+        ],
+        [
+          "0001193125-26-393047",
+          "9069929"
+        ],
+        [
+          "0001193125-26-397254",
+          "9073819"
+        ]
+      ],
+      "source": "",
+      "ticker": "MCFT"
+    },
+    "febddcda2d576f94": {
+      "confidence": "high",
+      "filing_date": "2026-08-12",
+      "group": {
+        "samples": [
+          "direct-purchase-v2",
+          "direct-purchase-v3"
+        ],
+        "version_3": "same"
+      },
+      "issuer_cik": "0001583771",
+      "label": "not real",
+      "note": "Every buyer paid $0.05 and got $0.06 warrants, matching the private placement that closed Aug 3, 2026.",
+      "reason": "private or negotiated deal",
+      "rows": [
+        [
+          "0001493152-26-037490",
+          "9043814"
+        ],
+        [
+          "0001493152-26-037493",
+          "9043974"
+        ],
+        [
+          "0001493152-26-037496",
+          "9043957"
+        ],
+        [
+          "0001493152-26-037500",
+          "9044822"
+        ]
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/0001583771/000149315226035940/form8-k.htm",
+      "ticker": "HEPA"
+    }
+  },
+  "method": "Read every row, role and footnote in the SEC archives without seeing which rule published each cluster. The same AI wrote version 3. For shared prices, also searched the web for a matching offering or deal; most sources were read as search results or summaries, not in full.",
+  "rule_versions": [
+    "direct-purchase-v2",
+    "direct-purchase-v3"
+  ],
+  "sample": 100,
+  "seed": 407
+}

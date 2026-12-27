@@ -23,9 +23,48 @@ On the clusters it was written from, version 3 keeps all 81 real ones in the ran
 sample and 2 of the 16 that were not real. That shows the rule fits its own examples. It
 does not measure accuracy, which needs clusters the rule has not seen.
 
-What it still gets wrong: Tharimmune (June 23, 2025) mixed a placement with small market
-purchases, and Lucky Strike (December 9, 2025) included reinvested dividends with no
-footnote. Both pass.
+Two of the wrong ones still pass. Tharimmune (June 23, 2025) mixed a placement with small
+market purchases, and Lucky Strike (December 9, 2025) included reinvested dividends with
+no footnote.
+
+## Version 3 on 2026 filings
+
+Version 3 was committed before any 2026 filing was opened and has not changed since. In
+the 140,206 original Form 4s from January to September 2026, version 2 finds 231 clusters
+at 200 companies and version 3 finds 197 at 171. The order was set by a fixed random seed,
+also committed first. The first 100 clusters of each version were labeled, 116 in total.
+
+| | Version 2 | Version 3 |
+| --- | ---: | ---: |
+| Real | 82 | 95 |
+| Not real | 17 | 4 |
+| Can't tell | 1 | 1 |
+| 95% interval for real | 73% to 88% | 89% to 98% |
+
+Of the 17 that were not real in the version 2 sample, version 3 drops 14. It also costs
+something. Of the 82 real ones it drops 1, Innventure (August 21), where three insiders
+reported the same average price for ordinary market trades, and it trims buyers from
+another, Cabaletta Bio (January 21).
+
+What version 3 got wrong in its own sample:
+
+- **Odyssey Therapeutics (May 12):** one of three buyers bought in the IPO, and the other
+  two bought on the market.
+- **Amrize (September 3):** one of three buyers has 5.47 shares dated the day after a
+  dividend was paid, with no footnote.
+- **Hepion (August 12):** a private placement at $0.05, below the $0.10 limit of the
+  same-price check.
+- **KORU Medical (May 20):** the filer typed the share count as the price. The real total
+  is about $45,000, under the $100,000 floor.
+
+The one it can't tell is Advanced Flower Capital (August 18), where two of the three buyers
+are married. Fixing any of these needs a new version and filings that nobody has looked at.
+
+**How far to trust the labels.** An AI made them from the archives, with web searches for
+offerings, and most of those sources were read as summaries. It did not see which version
+published a cluster, but the same AI helped write version 3. The author labeled the first 25
+in a quick pass before seeing its answers and agreed on all of them: 22 real and 3 not. A
+perfect 25 is still consistent with a true agreement rate as low as 87%.
 
 ## Version 2
 
