@@ -1,16 +1,39 @@
-# Evidence review · direct-purchase-v2
+# Evidence review
 
 **Question:** can the research screen be reproduced from the 2025 SEC archives, and
 where can a numeric purchase code mislead us? These cases were deliberately
 selected to probe hard cases, not randomly sampled to estimate accuracy.
 
-## Version change
+## Version 3
+
+Version 2 published 365 clusters for 2025. An AI first pass labeled a fixed random 100 of
+them: 81 real, 16 not real and 3 unsure. A person labeled the first 25 without seeing
+those answers and agreed on all 25. Most of the wrong ones were share offerings, private
+deals and unlisted funds. Version 3 was written from those labels and publishes
+**307 clusters at 230 companies, 1,276 rows from 1,040 filings**.
+
+- **No listed ticker:** all 17 such clusters were labeled not real.
+- **Trade notes:** wording found in 2025 filings that version 2 missed, such as
+  "Securities Purchase Agreement", "registered direct offering" and "Director Stock
+  Purchase Plan". Notes that only explain a currency conversion do not count.
+- **One shared price:** three or more buyers at one price on one day. The trades in the
+  Hudson Pacific, Hoyne Bancorp and Exzeo offerings all look like this.
+
+On the clusters it was written from, version 3 keeps all 81 real ones in the random
+sample and 2 of the 16 that were not real. That shows the rule fits its own examples. It
+does not measure accuracy, which needs clusters the rule has not seen.
+
+What it still gets wrong: Tharimmune (June 23, 2025) mixed a placement with small market
+purchases, and Lucky Strike (December 9, 2025) included reinvested dividends with no
+footnote. Both pass.
+
+## Version 2
 
 The original direct-only report
 contained 371 candidates at 279 issuers. `direct-purchase-v2` excludes a
 further 272 purchase rows across the four archives. Exactly six episodes
 disappear; all other published episode memberships and amounts are unchanged.
-The revised result is **365 candidates, 276 issuers, 1,594 rows from 1,356 filings**.
+The version 2 result was **365 candidates, 276 issuers, 1,594 rows from 1,356 filings**.
 
 - SPG: January 2, April 2, July 1 and October 1 filing episodes. The
   [January filing](https://www.sec.gov/Archives/edgar/data/1063761/0001415889-25-000033.txt)

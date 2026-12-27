@@ -18,7 +18,7 @@ python -m ledger.release 2026-12-18 --archives data --originals data/originals -
 
 This runs the unit and PostgreSQL suites, rebuilds the historical report and
 its independent window comparison, checks the XML examples against source,
-replays database revisions, and compares every weekday's filing accessions to
+replays database revisions, and compares every filing day's accessions to
 the loaded daily indexes. It does not call the SEC or publish anything. Exit
 0 prints a checksum for the new file. Exit 2 with `built: false` means
 coverage is incomplete or the selected day has no filings. A failed check

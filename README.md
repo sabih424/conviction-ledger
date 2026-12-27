@@ -1,13 +1,22 @@
 # Conviction Ledger
 
-Explore candidate insider purchase clusters and replay the evidence that made them
-qualify. Use the offline study or run the [PostgreSQL worker and API](#run-the-backend).
-This is not a returns backtest or a claim that purchases are independent or predictive.
+Finds companies where three or more insiders bought stock within 14 days, using the
+Form 4 reports that officers and directors file with the SEC. Every cluster links to the
+original filings, and the page can replay how it formed one filing at a time.
 
-Set `LEDGER_DISPLAY_NAME` before starting the API or
-building an HTML preview only if you need a temporary alternate label. The setting never
-changes the SEC client identity, database keys, evidence or rule version. See
-[Release checklist](RELEASE.md) for the local build and public launch criteria.
+It covers all of 2025 from the SEC's quarterly archives and can follow new filings from
+EDGAR. It counts and explains purchases. It makes no claim about returns, and nothing
+here shows that following these purchases beats the market.
+
+Built with Python, FastAPI and PostgreSQL. The browser page has no dependencies.
+
+## Accuracy
+
+Version 2 of the rule was right on **81 of 100** randomly chosen 2025 clusters (95%
+interval 72% to 87%). An AI labeled them, and a person who labeled the first 25 without
+seeing its answers agreed on all 25. Version 3 was then written to drop the share
+offerings, private deals and unlisted funds behind most of the misses. Its accuracy has
+to be measured on 2026 filings, which it hasn't seen yet.
 
 ## Try it
 
@@ -35,7 +44,7 @@ python -m http.server 8765 --bind 127.0.0.1 --directory dist
   The six excerpts in `examples/` preserve the relevant SEC header fields, ownership
   XML, rows and notes; addresses, signatures and other exhibits were removed.
   These examples are selected cases, not complete issuer histories.
-- **Methodology:** compare seven precomputed rules, run the browser's independent
+- **Methodology:** compare seven precomputed thresholds, run the browser's independent
   row-level consistency checks and download the evidence JSON. The browser does not
   fetch or verify original SEC documents or tune thresholds against future prices.
 
@@ -48,17 +57,26 @@ In the four 2025 [SEC quarterly insider archives](https://www.sec.gov/data-resea
 | Original Form 4 submissions | 169,537 |
 | With a Table I P row | 12,187 |
 | With P and at least one officer/director | 9,930 |
-| Submissions with a passing purchase | 6,708 |
-| Passing purchase rows | 9,507 |
-| Candidate clusters | 365 |
-| Distinct issuers with clusters | 276 |
+| Submissions with a passing purchase | 6,218 |
+| Passing purchase rows | 9,007 |
+| Clusters | 307 |
+| Distinct companies with clusters | 230 |
 
-The base screen yielded 394 episodes without footnote checks, 387 after
-private-purchase checks, 371 after screening for offerings, and 365 after
-trade-specific reinvestment and compensation exclusions. These are
-separate runs; changing eligibility can shift episode timing and membership.
-Annual frequency is not steady: January had 12 candidates and May had 63.
-It makes sense to offer a searchable archive even when there is nothing new.
+What each group of checks removes, in order:
+
+| After | Clusters |
+| --- | ---: |
+| No footnote checks | 394 |
+| Private purchase notes | 387 |
+| Offering notes | 371 |
+| Reinvestment and compensation notes (version 2) | 365 |
+| Listed ticker and version 3 deal notes | 339 |
+| Three or more buyers at one price on one day (version 3) | 307 |
+
+These are separate runs, and changing one check can shift when a cluster forms and who is
+in it. Clusters are uneven through the year: January had 4 and May had 60. Eight clusters
+include a filing that the buyer later amended. They are flagged, and the correction is
+not applied.
 
 ### Reproduce the counts
 
@@ -90,35 +108,38 @@ source rows of all qualifying episodes. It shares the classifier, so it cannot
 establish classification accuracy. The last command compares the six parsed
 excerpts with original SEC complete-submission files saved under the same filenames.
 Each command exits nonzero on disagreement. See [the validation notes](VALIDATION.md)
-for source examples and the version change.
+for source examples and the version changes.
 
-### Measure accuracy by hand
+### Label clusters and measure accuracy
 
 ```sh
 python -m pip install -r server-requirements.txt
-python -m ledger.label
-python -m ledger.label --score
+python -m ledger.label --set 2026
+python -m ledger.label --set 2026 --score
+python -m ledger.label --set 2026 --score --ai
 ```
 
-The first `ledger.label` command serves a local page at `http://127.0.0.1:8792` that shows one cluster
-at a time from the SEC archives in `data/`. A person marks it real, not real or can't tell. A fixed
-random sample of 100 comes first, then every other cluster that looks suspicious. Only
-the random sample estimates precision, and `--score` gives no figure until all 100 are
-labeled. Answers are saved in `labels/`, tied to the rule version and exact rows.
-This measures how many published clusters are real, not how many real ones were missed.
+The first `ledger.label` command serves a local page at `http://127.0.0.1:8792` that shows
+one cluster at a time from the SEC archives in `data/`. A person marks it real, not real
+or can't tell. The page never shows which rule published a cluster.
 
-`labels/ai-direct-purchase-v2.json` holds an AI first pass over the same clusters, with
-the evidence for each. It is a set of suggestions, not labels checked by a person. To
-test it, a person labels the first 25 random clusters without opening that file, then
-compares:
+There are two sets. `2025` holds a fixed random sample of 100 version 2 clusters, then
+every other one that looked suspicious. Version 3 was written from those labels, so they
+can't measure it. `2026` holds the first 100 clusters of each version in one random
+order, from quarters that version 3 had never seen. It needs the 2026 Q1 to Q3 archives.
+
+Answers are saved in `labels/`. Files that start with `ai-` hold an AI first pass with its
+evidence, not labels checked by a person. To test those, a person labels the first 25
+without opening the file, then compares:
 
 ```sh
-python -m ledger.label --first 25
-python -m ledger.label --compare
+python -m ledger.label --set 2025 --first 25
+python -m ledger.label --set 2025 --compare
 ```
 
 `--compare` refuses to run until all 25 are labeled. Any accuracy figure that uses the
-AI labels must say so, along with the agreement on those 25.
+AI labels must say so, along with the agreement on those 25. This measures how many
+published clusters are real, not how many real ones were missed.
 
 ## Run the backend
 
@@ -145,10 +166,11 @@ verification: inspect `/api/stats` for failed or pending jobs.
 
 - [Browser](http://127.0.0.1:8766/) serves the **2025** archive from PostgreSQL.
   The guided examples always use the same six local excerpts. [SEC monitor](http://127.0.0.1:8766/#monitor)
-  displays actual `edgar` submissions separately, including screening decisions,
-  amendments and timing. Refresh reads the database, never the SEC.
-- `/api/monitor?day=2026-12-18` returns one filing day's processed submissions
-  and the count matched to the last imported index. Omit `day` for the latest
+  shows live clusters found in the `edgar` filings loaded so far, then one day's
+  submissions with screening decisions, amendments and timing. It says when filings
+  are missing from the 14 days before the selected date. Refresh reads the database, never the SEC.
+- `/api/monitor?day=2026-12-18` returns the clusters disclosed by the end of that day,
+  its processed submissions and the count matched to the last imported index. Omit `day` for the latest
   imported date. An unindexed date has **unknown** coverage, not 100%.
 - [API docs](http://127.0.0.1:8766/docs) describe read-only endpoints. `/health`
   checks the study is loaded; it does not indicate current SEC coverage.
@@ -190,9 +212,9 @@ saved bytes, or queues the download again if there are none. `ingest` also accep
 a local copy of a filing whose download failed.
 
 `watch` runs in the foreground until stopped. It starts a new poll about ten
-minutes after each pass on weekdays, between 6:00 AM and 10:15 PM ET, and
-checks for an unimported previous-weekday master index. It does not model SEC
-holidays. Missing indexes are reported as unavailable; recheck older gaps
+minutes after each pass on filing days, between 6:00 AM and 10:15 PM ET, and
+checks for an unimported master index from the previous filing day. Weekends, federal
+holidays and the one-off closures listed in `ledger/holidays.py` are skipped. Missing indexes are reported as unavailable; recheck older gaps
 manually with `poll --day`. Only one scheduler runs per database. HTTP
 401/403/429 or three consecutive feed errors pause the schedule and exit
 nonzero. If a manual `poll` or `backfill` is downloading, it waits for the next pass;
@@ -227,8 +249,9 @@ python -m ledger.worker coverage 2026-12-18
 for those dates in batches of up to 50. It uses the same database lock, request
 pacing and retry rules as `poll`. Run it outside scheduled polling hours. Rerun
 after an interruption; it uses committed data and does not retry terminal failures.
-`coverage` is read-only. Both exit 2 on incomplete coverage, including a missing
-weekday index (possible holiday), a missing filing or an unexpected accession.
+`coverage` is read-only. EDGAR holidays don't count against a window unless a filing or
+an index for that day turns up. Both exit 2 on incomplete coverage, including a missing
+index, a missing filing or an unexpected accession.
 The [coverage API](http://127.0.0.1:8766/api/coverage?through=2026-12-18) and
 the monitor show this breakdown. These are **filing** dates, not **transaction**
 dates. A complete filing window does not establish that every trade is known.
@@ -278,8 +301,10 @@ python -m unittest discover -s integration -v
    offering, IPO, directed share program or subscription agreement triggers
    exclusion. For dividend reinvestments, employee stock purchase plans and
    compensation language we use notes linked to trade date, coding or amounts,
-   not notes attached only to holdings. These are text heuristics, not a
-   determination of venue or intent.
+   not notes attached only to holdings. Version 3 reads those same trade notes for
+   other private deals, offerings, note conversions, purchase plans and director pay,
+   and leaves out companies with no listed ticker, which are mostly unlisted funds.
+   These are text heuristics, not a determination of venue or intent.
    [Form 4 instructions 8–10](https://www.sec.gov/about/forms/form4.pdf) explain
    P, amendments and plan flags.
 3. Use accession + source row key (XML ordinal or TSV surrogate) for identity,
@@ -287,7 +312,11 @@ python -m unittest discover -s integration -v
    Batch by acceptance timestamp for XML or filing day for bulk. Recheck
    transaction-date windows on each disclosure, including late filings.
 4. A window from day D through D+13 inclusive needs three distinct reporting CIKs
-   and an aggregate reported value of at least $100,000. Process qualifying windows
+   and an aggregate reported value of at least $100,000. When three or more people
+   report the same price on the same day, those purchases count for nothing, because
+   that is what a share offering or a negotiated block looks like. Only purchases
+   disclosed so far are compared, and prices under $0.10 are exempt because the
+   archives round to a cent. Process qualifying windows
    in order of transaction end date. Freeze membership at first detection; retire
    trade dates through that window's end for the issuer. This prevents repeated
    alerts from the same trades but can suppress an overlapping or very late cluster.
@@ -303,6 +332,8 @@ python -m unittest discover -s integration -v
 - All 2,555 amendments were held out, not applied to original rows. Joint filings,
   indirect transactions and plan-flagged documents can contain valid purchases we miss.
   Missing venue information, related buyers and recurring plans can produce false positives.
+  The same-price check can drop a real cluster in a thinly traded stock whose buyers
+  all paid one market price.
 - Next: expand manual labeling, implement line-level corrections, verify
   multi-day coverage and measure ongoing latency before enabling notifications.
   The offline engine retains history in memory and revisits pending purchases;
