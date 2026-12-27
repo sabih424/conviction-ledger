@@ -352,3 +352,5 @@ python -m unittest discover -s integration -v
   multi-day coverage and measure ongoing latency before enabling notifications.
   The offline engine retains history in memory and revisits pending purchases;
   it has not been load-tested as a continuous service.
+
+MIT licensed.
