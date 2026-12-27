@@ -89,8 +89,14 @@ class LabelTests(TestCase):
         queue = build_queue(data, invented(data))
         path = Path(self.enterContext(TemporaryDirectory())) / "labels/v.json"
         first = queue[0]["id"]
-        with TestClient(create_app(queue, path, HEADER)) as client:
-            self.assertIn("Label clusters", client.get("/").text)
+        with TestClient(
+            create_app(queue, path, HEADER), base_url="http://127.0.0.1"
+        ) as client:
+            page = client.get("/")
+            self.assertIn("Label clusters", page.text)
+            self.assertIn(
+                "frame-ancestors 'none'", page.headers["Content-Security-Policy"]
+            )
             # The labeler must not see why a cluster was chosen.
             self.assertNotIn("group", client.get("/queue").json()[0])
             for body, status in [
@@ -115,8 +121,13 @@ class LabelTests(TestCase):
             self.assertEqual(
                 client.get("/queue", headers={"Host": "evil.example"}).status_code, 400
             )
+            self.assertEqual(
+                client.get("/queue", headers={"Host": "testserver"}).status_code, 400
+            )
         self.assertEqual(load(path, HEADER)[first]["group"], "random")
-        with TestClient(create_app(queue, path, HEADER)) as client:
+        with TestClient(
+            create_app(queue, path, HEADER), base_url="http://127.0.0.1"
+        ) as client:
             answer = client.get("/queue").json()[0]["answer"]
             self.assertEqual(answer["reason"], "data error")
         with self.assertRaisesRegex(ValueError, "different rule version"):

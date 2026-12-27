@@ -23,6 +23,10 @@ FETCH_LOCK = -774193
 BLOCKED = {401, 403, 429}
 
 
+class TooLarge(ValueError):
+    """A response over the size limit. Asking again would not help."""
+
+
 class Busy(RuntimeError):
     """Another process holds a lock that this one needs."""
 
@@ -107,7 +111,7 @@ def fetch(client, path):
         body = bytearray()
         for chunk in response.iter_bytes():
             if len(body) + len(chunk) > 32 * 1024 * 1024:
-                raise ValueError("SEC response exceeds 32 MiB")
+                raise TooLarge("SEC response exceeds 32 MiB")
             body.extend(chunk)
         return bytes(body)
 
@@ -138,8 +142,11 @@ def download(db, client, limit, *, filing_day=None):
                 else None
             )
             attempts = job["attempts"] + 1
+            oversized = isinstance(exc, TooLarge)
             retry = status in BLOCKED or (
-                attempts < 5 and (status in {None, 404} or status >= 500)
+                attempts < 5
+                and not oversized
+                and (status in {None, 404} or status >= 500)
             )
             db.execute(
                 """UPDATE inbox SET state=%s, attempts=%s, error=%s,
@@ -153,6 +160,8 @@ def download(db, client, limit, *, filing_day=None):
                     accession,
                 ),
             )
+            if oversized:
+                continue
             if status in BLOCKED or status is None or status >= 500:
                 raise
             continue

@@ -527,6 +527,62 @@ class BackendTests(TestCase):
         with self.assertRaisesRegex(ValueError, "Conflicting bytes"):
             enqueue(self.db, "edgar", FIRST, b"changed")
 
+    def test_oversized_filing_is_held_out_and_the_pass_continues(self):
+        second = "0001062993-23-009999"
+        pair = ATOM.replace(b"</feed>", ATOM.split(b"\n")[1] + b"</feed>").replace(
+            FIRST.encode(), second.encode(), 1
+        )
+
+        def respond(request):
+            if request.url.path.endswith("browse-edgar"):
+                return httpx.Response(200, content=pair)
+            size = 33 * 1024 * 1024 if second in request.url.path else 10
+            return httpx.Response(200, content=b"x" * size)
+
+        client_type = httpx.Client
+        with (
+            patch(
+                "ledger.discovery.httpx.Client",
+                lambda **kw: client_type(transport=httpx.MockTransport(respond), **kw),
+            ),
+            patch("ledger.discovery.time.sleep"),
+        ):
+            self.assertEqual(poll(self.db, None, 5)["downloaded"], 1)
+        states = {
+            r["accession"]: (r["state"], r["raw"] is None)
+            for r in self.db.execute("SELECT accession,state,raw FROM inbox")
+        }
+        self.assertEqual(states[second], ("failed", True))
+        self.assertEqual(states[FIRST], ("pending", False))
+
+    def test_filing_the_database_refuses_does_not_block_the_queue(self):
+        for sample in SAMPLES[:2]:
+            enqueue(self.db, "edgar", sample.stem, sample.read_bytes())
+        real = publish
+
+        def refuse(db, source, issuer, cause, *args):
+            if cause == FIRST:
+                raise psycopg.errors.ProgramLimitExceeded("too large")
+            return real(db, source, issuer, cause, *args)
+
+        with patch("ledger.store.publish", refuse):
+            self.assertEqual(drain(self.db), {"processed": 1, "failed": 1})
+        self.assertEqual(
+            [r["accession"] for r in self.db.execute("SELECT accession FROM filings")],
+            [SAMPLES[1].stem],
+        )
+
+    def test_api_rejects_extreme_values(self):
+        with TestClient(app) as client:
+            for path in (
+                "coverage?through=9999-12-31",
+                "coverage?through=0001-01-01",
+                "monitor?day=9999-12-31",
+                "clusters?ticker=%00",
+                "clusters?offset=99999999999999999999",
+            ):
+                self.assertEqual(client.get("/api/" + path).status_code, 422, path)
+
     def test_unexpected_parse_error_does_not_block_the_queue(self):
         for sample in SAMPLES[:2]:
             enqueue(self.db, "edgar", sample.stem, sample.read_bytes())

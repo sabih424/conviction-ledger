@@ -1,5 +1,6 @@
 import json
 import os
+import time
 import unittest
 from dataclasses import replace
 from datetime import date, timedelta
@@ -135,6 +136,30 @@ class FilingTests(unittest.TestCase):
         self.assertEqual(decide("", ticker="NONE"), "no listed ticker")
         row = replace(FIRST, trade_notes=("a private sale",))
         self.assertEqual(classify(SCHW, row, PREVIOUS_VERSION), ELIGIBLE)
+
+    def test_long_whitespace_is_parsed_in_linear_time(self):
+        raw = EXAMPLES[0].read_text(encoding="utf-8")
+        gap = " " * 3_000_000
+        started = time.monotonic()
+        padded = raw.replace("<ownershipDocument>", "<ownershipDocument>" + gap, 1)
+        self.assertEqual(parse(padded), SCHW)
+        with self.assertRaisesRegex(ValueError, "No XML"):
+            parse(raw.replace("<XML>", "<XML>" + gap, 1).replace("</XML>", ""))
+        self.assertLess(time.monotonic() - started, 5)
+
+    def test_rejects_notes_that_multiply_and_impossible_filing_dates(self):
+        raw = EXAMPLES[0].read_text(encoding="utf-8")
+        note = f'<footnotes><footnote id="F1">{"x" * 5_000_000}</footnote></footnotes>'
+        cited = raw.replace("</ownershipDocument>", note + "</ownershipDocument>")
+        cited = cited.replace(
+            "</transactionShares>", '<footnoteId id="F1"/></transactionShares>', 1
+        )
+        with self.assertRaisesRegex(ValueError, "Notes too large"):
+            parse(cited)
+        with self.assertRaisesRegex(ValueError, "out of range"):
+            parse(
+                raw.replace("FILED AS OF DATE:\t\t2023", "FILED AS OF DATE:\t\t9999", 1)
+            )
 
     def test_rejects_dtd_and_missing_metadata(self):
         raw = EXAMPLES[0].read_text(encoding="utf-8")

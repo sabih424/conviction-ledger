@@ -276,16 +276,18 @@ class Label(BaseModel):
 def create_app(queue, path, header):
     app = FastAPI(title="Cluster labels", docs_url=None, redoc_url=None)
     # Local tool: refuse other host names, which blocks DNS rebinding.
-    app.add_middleware(
-        TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"]
-    )
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
     by_id = {e["id"]: e for e in queue}
     labels = load(path, header)
     lock = Lock()
 
     @app.get("/", response_class=HTMLResponse)
     def page():
-        return (ROOT / "web/label.html").read_text(encoding="utf-8")
+        # Another site must not frame this page and borrow clicks on it.
+        return HTMLResponse(
+            (ROOT / "web/label.html").read_text(encoding="utf-8"),
+            headers={"Content-Security-Policy": "frame-ancestors 'none'"},
+        )
 
     @app.get("/queue")
     def show():

@@ -18,6 +18,7 @@ from .verify import validate
 from .window import coverage
 
 Source = Literal["study-2025", "examples", "edgar"]
+FilingDay = Annotated[date, Query(ge=date(1993, 1, 1), le=date(2100, 12, 31))]
 
 
 @asynccontextmanager
@@ -43,6 +44,7 @@ def connection():
     with app.state.pool.connection() as db:
         db.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
         db.execute("SET LOCAL TIME ZONE 'UTC'")
+        db.execute("SET LOCAL statement_timeout = '15s'")
         yield db
 
 
@@ -83,7 +85,7 @@ def health(db: DB):
 
 
 @app.get("/api/monitor")
-def monitor(db: DB, day: date | None = None):
+def monitor(db: DB, day: FilingDay | None = None):
     """One SEC filing day, with unique accession coverage if an index was loaded."""
     result = snapshot(db, day)
     if day and result["day"] not in result["days"]:
@@ -92,7 +94,7 @@ def monitor(db: DB, day: date | None = None):
 
 
 @app.get("/api/coverage")
-def window_coverage(db: DB, through: date):
+def window_coverage(db: DB, through: FilingDay):
     """Compare two weeks of original EDGAR accession sets without making SEC requests."""
     return coverage(db, through)
 
@@ -122,10 +124,10 @@ def stats(db: DB):
 def clusters(
     db: DB,
     source: Source = "study-2025",
-    ticker: str | None = None,
-    since: date | None = None,
+    ticker: Annotated[str | None, Query(max_length=40, pattern=r"^[ -~]*$")] = None,
+    since: FilingDay | None = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 25,
-    offset: Annotated[int, Query(ge=0)] = 0,
+    offset: Annotated[int, Query(ge=0, le=1_000_000)] = 0,
 ):
     """Order by filing day, then stable episode ID. The default is the 2025 archive."""
     args = {

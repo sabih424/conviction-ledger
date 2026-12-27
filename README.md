@@ -210,7 +210,8 @@ python -m ledger.worker drain
 python -m ledger.worker watch --limit 200
 ```
 
-`ingest` takes local complete submissions named `ACCESSION.txt`. A normal poll
+`ingest` takes local complete submissions named `ACCESSION.txt`. It can't tell where a
+file came from, so use only files you downloaded from sec.gov. A normal poll
 discovers the latest Atom page; a dated poll adds missed 4/4-A submissions
 from that day's master index. Both download from the shared backlog, oldest
 first, up to the limit. Repeat bounded passes to drain large days. A database

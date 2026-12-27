@@ -233,6 +233,32 @@ def reclassify(db):
     }
 
 
+def record(db, source, filing, doc):
+    """Save one filing and its issuer's new revision, in the caller's transaction."""
+    db.execute(
+        """INSERT INTO filings(source,accession,issuer,accepted_at,form,evidence,rule_version)
+           VALUES (%s,%s,%s,%s,%s,%s,%s)""",
+        (
+            source,
+            filing.accession,
+            filing.issuer,
+            filing.accepted,
+            filing.form,
+            Jsonb(doc),
+            RULE_VERSION,
+        ),
+    )
+    history = [
+        r["evidence"]
+        for r in db.execute(
+            "SELECT evidence FROM filings WHERE source=%s AND issuer=%s ORDER BY accepted_at,accession",
+            (source, filing.issuer),
+        )
+    ]
+    review = any(f["form"] == "4/A" for f in history)
+    publish(db, source, filing.issuer, filing.accession, project(history), review)
+
+
 def process_one(db):
     """No network while locked. A process crash rolls the claim and all writes back."""
     with db.transaction():
@@ -272,28 +298,16 @@ def process_one(db):
                 (f"Issuer needs reclassify: {type(exc).__name__}", source, accession),
             )
             return "failed"
-        db.execute(
-            """INSERT INTO filings(source,accession,issuer,accepted_at,form,evidence,rule_version)
-               VALUES (%s,%s,%s,%s,%s,%s,%s)""",
-            (
-                source,
-                accession,
-                filing.issuer,
-                filing.accepted,
-                filing.form,
-                Jsonb(doc),
-                RULE_VERSION,
-            ),
-        )
-        history = [
-            r["evidence"]
-            for r in db.execute(
-                "SELECT evidence FROM filings WHERE source=%s AND issuer=%s ORDER BY accepted_at,accession",
-                (source, filing.issuer),
+        try:
+            with db.transaction():
+                record(db, source, filing, doc)
+        except (psycopg.DataError, psycopg.errors.ProgramLimitExceeded) as exc:
+            # The database refused this document's content. Retrying cannot help.
+            db.execute(
+                "UPDATE inbox SET state='failed',error=%s WHERE source=%s AND accession=%s",
+                (f"Not storable: {type(exc).__name__}", source, accession),
             )
-        ]
-        review = any(f["form"] == "4/A" for f in history)
-        publish(db, source, filing.issuer, accession, project(history), review)
+            return "failed"
         db.execute(
             "UPDATE inbox SET state='processed',error=NULL WHERE source=%s AND accession=%s",
             (source, accession),

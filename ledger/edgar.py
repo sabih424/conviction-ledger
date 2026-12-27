@@ -9,6 +9,8 @@ from defusedxml.ElementTree import fromstring
 from .signals import Filing, Owner, Row, number
 
 EASTERN = ZoneInfo("America/New_York")
+# Every row keeps its own copy of the notes it cites, so limit the total.
+MAX_NOTES = 8_000_000
 
 
 def flag(text):
@@ -88,10 +90,10 @@ def parse(raw: str) -> Filing:
     accession = required(r"ACCESSION NUMBER:\s*(\d{10}-\d{2}-\d{6})")
     stamp = required(r"<ACCEPTANCE-DATETIME>(\d{14})")
     filed = required(r"FILED AS OF DATE:\s*(\d{8})")
-    xml = re.search(r"<XML>\s*(.*?)\s*</XML>", documents, re.DOTALL)
-    if not xml:
+    xml, closed, _ = documents.partition("<XML>")[2].partition("</XML>")
+    if not closed:
         raise ValueError(f"No XML in {accession}")
-    root = fromstring(xml[1], forbid_dtd=True)
+    root = fromstring(xml.strip(), forbid_dtd=True)
     form = text(root, "documentType")
     issuer = text(root, "issuer/issuerCik")
     if (
@@ -104,16 +106,26 @@ def parse(raw: str) -> Filing:
         f.attrib["id"]: "".join(f.itertext())
         for f in root.findall("footnotes/footnote")
     }
-    rows = root.findall("nonDerivativeTable/nonDerivativeTransaction")
+    rows = tuple(
+        transaction(node, i, notes)
+        for i, node in enumerate(
+            root.findall("nonDerivativeTable/nonDerivativeTransaction"), 1
+        )
+    )
+    if sum(len(n) for r in rows for n in r.notes + r.trade_notes) > MAX_NOTES:
+        raise ValueError(f"Notes too large in {accession}")
+    day = date.fromisoformat(filed)
+    if not 1993 <= day.year <= 2100:
+        raise ValueError(f"Filing date out of range in {accession}")
     return Filing(
         accession,
         cik(issuer),
         text(root, "issuer/issuerTradingSymbol"),
-        date.fromisoformat(filed),
+        day,
         datetime.strptime(stamp, "%Y%m%d%H%M%S").replace(tzinfo=EASTERN),
         form,
         flag(text(root, "aff10b5One")),
         tuple(owner(node) for node in root.findall("reportingOwner")),
-        tuple(transaction(node, i, notes) for i, node in enumerate(rows, 1)),
+        rows,
         text(root, "issuer/issuerName"),
     )
