@@ -134,6 +134,7 @@ def project(documents):
                     r["key"],
                     date.fromisoformat(r["traded"]),
                     Decimal(r["value"]),
+                    Decimal(r["price"]),
                 )
                 observations.append((datetime.fromisoformat(d["accepted"]), buy))
     events = []
@@ -159,6 +160,7 @@ def project(documents):
                         "owner": by_id[b.accession]["owners"][0]["name"],
                         "traded": b.traded.isoformat(),
                         "filed": by_id[b.accession]["filed"],
+                        "price": str(b.price),
                         "value": str(b.value),
                     }
                     for b in signal.members

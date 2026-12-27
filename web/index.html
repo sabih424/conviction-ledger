@@ -130,7 +130,7 @@
     #monitor #liveClusters .grid {
       grid-template-columns: 1.1fr 3fr 0.6fr 1.65fr 24px;
     }
-    #liveClusters .tag {
+    summary .tag {
       margin-left: 8px;
       font-size: 12px;
       padding: 2px 8px;
@@ -656,8 +656,13 @@
           notes for private transactions and offerings. We check trade-specific
           notes for dividend reinvestment and compensation programs, ignoring
           notes attached only to the balance held afterwards. We hold out
-          plan-flagged filings and amendments. A missing flag is not proof of
-          discretion.
+          plan-flagged filings, amendments and companies with no listed ticker.
+          A missing flag is not proof of discretion.
+        </p>
+        <p>
+          When three or more buyers report the same price on the same day, we
+          treat it as one deal, such as a share offering, and count none of
+          them. That can drop a real cluster whose buyers paid one market price.
         </p>
         <p id="contrast"></p>
       </div>
@@ -814,7 +819,13 @@
             `<div class="row"><strong>${esc(r.owner)}</strong><span>Traded ${esc(r.traded)}</span><span>Filed ${esc(r.filed)}</span><span>${usd(r.value)}</span>${link(s.issuer_cik, r.accession)}</div>`,
         )
         .join("");
-      return `<details><summary class="grid"><span>${esc(s.filing_date)}</span><span><strong>${esc(s.ticker)}</strong>${esc(s.company)}${tags}</span><span>${s.buyers}</span><b>${usd(s.reported_value)}</b><span>+</span></summary><div class="detail"><small>CIK ${esc(s.issuer_cik)} · ${s.rows.length} qualifying purchase rows</small>${detail}<p>${esc(note)}</p></div></details>`;
+      const amended = (s.amended_by || [])
+        .map(
+          (a) =>
+            `<div class="row"><strong>Amendment</strong>${link(s.issuer_cik, a)}</div>`,
+        )
+        .join("");
+      return `<details><summary class="grid"><span>${esc(s.filing_date)}</span><span><strong>${esc(s.ticker)}</strong>${esc(s.company)}${tags}</span><span>${s.buyers}</span><b>${usd(s.reported_value)}</b><span>+</span></summary><div class="detail"><small>CIK ${esc(s.issuer_cik)} · ${s.rows.length} qualifying purchase rows</small>${detail}${amended}<p>${esc(note)}</p></div></details>`;
     }
     function refresh(p = 0) {
       page = p;
@@ -843,7 +854,17 @@
       $("heading").textContent =
         `${rows.length} candidate${rows.length === 1 ? "" : "s"}`;
       $("list").innerHTML =
-        batch.map((s) => item(s)).join("") ||
+        batch
+          .map((s) =>
+            item(
+              s,
+              s.amended_by.length
+                ? "A buyer later amended one of these filings. The correction is not applied here, so check it before relying on the values."
+                : undefined,
+              s.amended_by.length ? '<b class="tag">Amended</b>' : "",
+            ),
+          )
+          .join("") ||
         '<p class="box">No matches. Try a different issuer or reset the filters.</p>';
       $("range").textContent = rows.length
         ? `${start + 1}–${start + batch.length} of ${rows.length}`
@@ -911,7 +932,7 @@
     $("funnel").textContent =
       `Of ${fmt(n.original_form_4)} original Form 4s, ${fmt(n.filings_with_table_i_p)} included a Table I purchase code. ${fmt(n.candidate_filings)} filings contributed eligible rows. Code P includes both open-market and private purchases.`;
     $("contrast").textContent =
-      `${data.rule_version}: ${data.episodes_before_note_screens} candidates before note checks, ${data.episodes_before_offering_screen} after private purchase checks, ${data.episodes_before_program_screen} after offering checks and ${all.length} after reinvestment and compensation checks.`;
+      `${data.rule_version}: ${data.episodes_before_note_screens} candidates before note checks, ${data.episodes_before_offering_screen} after private purchase checks, ${data.episodes_before_program_screen} after offering checks and ${data.episodes_under_version_2} after reinvestment and compensation checks, which was version 2. Version 3 adds ticker and deal checks, leaving ${data.episodes_before_same_price_screen}, and the same-price check, leaving ${all.length}.`;
     $("sources").innerHTML = data.sources
       .map((s) => `<p>${esc(s.archive)}<br><code>${esc(s.sha256)}</code></p>`)
       .join("");
@@ -963,6 +984,17 @@
             Date.parse(s.filing_date) ||
           total < 100000n * 10n ** BigInt(scale) ||
           amounts.reduce((a, b) => a + b, 0n) !== total
+        )
+          throw Error();
+        const sharing = {};
+        for (const r of s.rows)
+          (sharing[`${r.traded} ${r.price}`] ??= new Set()).add(r.owner_cik);
+        if (
+          s.rows.some(
+            (r) =>
+              Number(r.price) >= 0.1 &&
+              sharing[`${r.traded} ${r.price}`].size >= 3,
+          )
         )
           throw Error();
         s.rows.forEach((r, i) => {

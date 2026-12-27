@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 from .demo import ROOT
 from .edgar import parse
-from .signals import ELIGIBLE, RULE_VERSION, Rule, classify, purchase
+from .signals import BASELINE, COARSE, ELIGIBLE, RULE_VERSION, classify, purchase
 from .study import read_quarter, study
 
 
@@ -26,7 +26,7 @@ def validate(report):
     used = set()
     months = Counter()
     issuers = set()
-    rule = Rule()
+    rule = BASELINE
     for event in report["baseline"]:
         rows = event["rows"]
         owners = {r["owner_cik"] for r in rows}
@@ -37,6 +37,16 @@ def validate(report):
             total == Decimal(event["reported_value"]) >= rule.floor, "Value mismatch"
         )
         require((max(dates) - min(dates)).days < rule.days, "Outside window")
+        for traded, price in {(r["traded"], r["price"]) for r in rows}:
+            same = {
+                r["owner_cik"]
+                for r in rows
+                if (r["traded"], r["price"]) == (traded, price)
+            }
+            require(
+                len(same) < rule.same_price or Decimal(price) < COARSE,
+                "Buyers share one price",
+            )
         require(
             max(r["filed"] for r in rows) == event["filing_date"],
             "Disclosure date mismatch",
@@ -76,7 +86,7 @@ def reference(observations):
     Shares classification with the main detector but not its sliding-window code.
     Compare exact source membership, not just the number of episodes.
     """
-    rule = Rule()
+    rule = BASELINE
     by_issuer = defaultdict(list)
     for when, buy in observations:
         by_issuer[buy.issuer].append((when, buy))
@@ -91,7 +101,19 @@ def reference(observations):
                 members = [
                     b
                     for b in history
-                    if b.traded > through and 0 <= (end - b.traded).days < rule.days
+                    if b.traded > through
+                    and 0 <= (end - b.traded).days < rule.days
+                    and (
+                        b.price < COARSE
+                        or len(
+                            {
+                                o.owner
+                                for o in history
+                                if (o.traded, o.price) == (b.traded, b.price)
+                            }
+                        )
+                        < rule.same_price
+                    )
                 ]
                 if (
                     len({b.owner for b in members}) >= rule.buyers

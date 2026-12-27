@@ -7,16 +7,23 @@ from fastapi.testclient import TestClient
 
 from ledger.demo import ROOT
 from ledger.label import (
+    PREVIOUS_VERSION,
     RULE_VERSION,
     SAMPLE,
+    SETS,
     build_queue,
     compare,
     create_app,
+    holdout_queue,
     interval,
     load,
+    read_queue,
     score,
+    score_holdout,
     suspect,
 )
+
+HEADER = SETS["2025"]["header"]
 
 
 def report():
@@ -41,6 +48,8 @@ def invented(data):
 class LabelTests(TestCase):
     def test_sample_is_fixed_and_separate_from_suspects(self):
         data = report()
+        for event in data["baseline"][::3]:
+            event["ticker"] = "NONE"
         queue = build_queue(data, invented(data))
         data["baseline"].reverse()
         self.assertEqual(
@@ -80,7 +89,7 @@ class LabelTests(TestCase):
         queue = build_queue(data, invented(data))
         path = Path(self.enterContext(TemporaryDirectory())) / "labels/v.json"
         first = queue[0]["id"]
-        with TestClient(create_app(queue, path)) as client:
+        with TestClient(create_app(queue, path, HEADER)) as client:
             self.assertIn("Label clusters", client.get("/").text)
             # The labeler must not see why a cluster was chosen.
             self.assertNotIn("group", client.get("/queue").json()[0])
@@ -106,13 +115,12 @@ class LabelTests(TestCase):
             self.assertEqual(
                 client.get("/queue", headers={"Host": "evil.example"}).status_code, 400
             )
-        self.assertEqual(load(path)[first]["group"], "random")
-        with TestClient(create_app(queue, path)) as client:
+        self.assertEqual(load(path, HEADER)[first]["group"], "random")
+        with TestClient(create_app(queue, path, HEADER)) as client:
             answer = client.get("/queue").json()[0]["answer"]
             self.assertEqual(answer["reason"], "data error")
-        path.write_text(path.read_text().replace("direct-purchase-v2", "other"))
         with self.assertRaisesRegex(ValueError, "different rule version"):
-            load(path)
+            load(path, SETS["2026"]["header"])
 
     def test_score_uses_only_a_complete_random_sample(self):
         def item(label, group="random"):
@@ -144,15 +152,62 @@ class LabelTests(TestCase):
         self.assertEqual(result["different"][0]["ai"]["label"], "not real")
 
     def test_ai_suggestions_cover_the_queue_and_are_marked(self):
-        path = ROOT / f"labels/ai-{RULE_VERSION}.json"
+        path = ROOT / f"labels/ai-{PREVIOUS_VERSION}.json"
         self.assertIn(
             "not labels checked", json.loads(path.read_text("utf-8"))["labeler"]
         )
-        labels = load(path)
-        data = report()
-        sample = {e["id"] for e in build_queue(data, invented(data))[:SAMPLE]}
+        labels = load(path, HEADER)
         random = {i for i, v in labels.items() if v["group"] == "random"}
-        self.assertEqual(random, sample)
+        self.assertEqual(len(random), SAMPLE)
+        if (ROOT / "data/2025q4_form345.zip").exists():
+            queue = read_queue("2025", ROOT / "data")
+            self.assertEqual({e["id"] for e in queue}, set(labels))
+            self.assertEqual({e["id"] for e in queue[:SAMPLE]}, random)
         for v in labels.values():
             self.assertEqual(v["label"] == "not real", bool(v["reason"]))
             self.assertTrue(v["note"])
+
+    def test_holdout_samples_both_rules_and_scores_them_side_by_side(self):
+        new = report()
+        found = invented(new)
+        old = {"baseline": new["baseline"][:]}
+        # Version 3 drops the first cluster and trims a row from the second.
+        whole = old["baseline"][1]
+        new["baseline"] = [
+            {**whole, "rows": whole["rows"][1:]},
+            *old["baseline"][2:],
+        ]
+        queue = holdout_queue(old, new, found)
+        self.assertEqual(
+            [e["id"] for e in queue],
+            [e["id"] for e in holdout_queue(old, new, found)],
+        )
+        for version in (PREVIOUS_VERSION, RULE_VERSION):
+            chosen = [e for e in queue if version in e["group"]["samples"]]
+            self.assertEqual(len(chosen), SAMPLE)
+
+        small = holdout_queue(
+            {"baseline": old["baseline"][:4]}, {"baseline": new["baseline"][:3]}, found
+        )
+        self.assertEqual(
+            sorted(e["group"]["version_3"] for e in small),
+            ["changed", "dropped", "same", "same", "same"],
+        )
+        labels = {
+            e["id"]: {
+                "group": e["group"],
+                "label": "not real" if e["group"]["version_3"] == "dropped" else "real",
+            }
+            for e in small
+        }
+        result = score_holdout(labels)
+        self.assertIsNone(result[RULE_VERSION]["precision"])
+        self.assertEqual(result[PREVIOUS_VERSION]["not real"], 1)
+        self.assertEqual(result[RULE_VERSION]["not real"], 0)
+        self.assertEqual(
+            result["version_2_not_real_clusters_in_version_3"], {"dropped": 1}
+        )
+        labels = {e["id"]: {"group": e["group"], "label": "real"} for e in queue}
+        self.assertEqual(
+            score_holdout(labels)[RULE_VERSION]["precision"]["confirmed_real"], 1
+        )

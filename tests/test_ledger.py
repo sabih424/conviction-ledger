@@ -12,7 +12,16 @@ from defusedxml.common import DTDForbidden
 
 from ledger.demo import ROOT, build, render, replay
 from ledger.edgar import flag, parse, trade_date
-from ledger.signals import ELIGIBLE, Buy, Rule, classify, detect, number
+from ledger.signals import (
+    ELIGIBLE,
+    PREVIOUS_VERSION,
+    RULES,
+    Buy,
+    Rule,
+    classify,
+    detect,
+    number,
+)
 
 EXAMPLES = sorted((ROOT / "examples").glob("*.txt"))
 SCHW = parse(EXAMPLES[0].read_text(encoding="utf-8"))
@@ -100,6 +109,33 @@ class FilingTests(unittest.TestCase):
         for text in ["NaN", "", "Infinity", "unknown", "1E999999", "1E-999999"]:
             self.assertIsNone(number(text))
 
+    def test_version_3_reads_trade_notes_for_deals_and_ignores_currency_notes(self):
+        def decide(note, attached=True, **edits):
+            row = replace(FIRST, notes=(note,), trade_notes=(note,) if attached else ())
+            return classify(replace(SCHW, **edits), row)
+
+        # Wording from 2025 filings.
+        for note, reason in {
+            "Represents a private purchase of common stock": "private deal note",
+            "Purchased pursuant to a Securities Purchase Agreement": "private deal note",
+            "purchased these shares in a PIPE offering": "private deal note",
+            "in a registered direct offering of common stock": "offering or conversion note",
+            "at a conversion price of $26.00 per share": "offering or conversion note",
+            "Shares purchased through the Director Stock Purchase Plan.": "plan or director pay note",
+            "acquired from the issuer with proceeds of a quarterly retainer": "plan or director pay note",
+        }.items():
+            self.assertEqual(decide(note), reason)
+            self.assertEqual(decide(note, attached=False), ELIGIBLE)
+        for note in (
+            "Converted into US Dollars at the conversion rate of the trade date",
+            "Weighted average price; purchased in multiple transactions",
+            "Acquired in the open market under the Insider Trading Policy",
+        ):
+            self.assertEqual(decide(note), ELIGIBLE)
+        self.assertEqual(decide("", ticker="NONE"), "no listed ticker")
+        row = replace(FIRST, trade_notes=("a private sale",))
+        self.assertEqual(classify(SCHW, row, PREVIOUS_VERSION), ELIGIBLE)
+
     def test_rejects_dtd_and_missing_metadata(self):
         raw = EXAMPLES[0].read_text(encoding="utf-8")
         with self.assertRaises(DTDForbidden):
@@ -116,7 +152,7 @@ class FilingTests(unittest.TestCase):
 DAY = date(2025, 1, 1)
 
 
-def obs(i, *, traded=0, known=15, amount=30000, owner=None, issuer="x"):
+def obs(i, *, traded=0, known=15, amount=30000, owner=None, issuer="x", price=None):
     return DAY + timedelta(days=known), Buy(
         issuer,
         owner or str(i),
@@ -124,6 +160,7 @@ def obs(i, *, traded=0, known=15, amount=30000, owner=None, issuer="x"):
         "I:1",
         DAY + timedelta(days=traded),
         Decimal(amount),
+        Decimal(price or i),
     )
 
 
@@ -166,6 +203,24 @@ class SignalTests(unittest.TestCase):
         later = [obs(i, traded=40, known=42, amount=50000) for i in range(4, 7)]
         self.assertEqual(len(list(detect(data + later))), 2)
 
+    def test_buyers_at_one_shared_price_count_for_nothing(self):
+        deal = [obs(i, price=9, amount=50000) for i in (1, 2, 3)]
+        self.assertFalse(list(detect(deal)))
+        self.assertEqual(len(list(detect(deal, RULES[PREVIOUS_VERSION]))), 1)
+        market = [obs(i, traded=1, amount=50000) for i in (4, 5, 6)]
+        (signal,) = detect(deal + market)
+        self.assertEqual({b.owner for b in signal.members}, {"4", "5", "6"})
+        # Two buyers can share a price by chance, and tiny prices are too coarse.
+        self.assertEqual(len(list(detect([*deal[:2], market[0]]))), 1)
+        coarse = [obs(i, price="0.07", amount=50000) for i in (1, 2, 3)]
+        self.assertEqual(len(list(detect(coarse))), 1)
+
+    def test_later_shared_price_does_not_undo_a_signal(self):
+        first = [obs(1, price=9), obs(2, price=9), obs(3, price=8, amount=50000)]
+        (signal,) = detect(first)
+        late = [obs(i, price=9, known=20) for i in (4, 5)]
+        self.assertEqual(list(detect(first + late)), [signal])
+
     def test_invalid_rule(self):
         with self.assertRaises(ValueError):
             Rule(days=0)
@@ -184,8 +239,9 @@ class ArchiveTests(unittest.TestCase):
         episodes = data["baseline"]
         self.assertEqual(len(episodes), sum(data["baseline_by_filing_month"].values()))
         self.assertEqual(data["episodes_before_program_screen"], 371)
-        self.assertEqual(len(episodes), 365)
-        self.assertEqual(len({s["issuer_cik"] for s in episodes}), 276)
+        self.assertEqual(data["episodes_under_version_2"], 365)
+        self.assertEqual(len(episodes), 307)
+        self.assertEqual(len({s["issuer_cik"] for s in episodes}), 230)
         used = set()
         for episode in episodes:
             rows = episode["rows"]

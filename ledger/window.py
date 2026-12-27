@@ -7,16 +7,16 @@ import httpx
 from .discovery import discover_day, download, sec_client
 from .edgar import EASTERN
 from .holidays import closed
-from .signals import Rule
+from .signals import BASELINE
 from .store import drain
 
 
 def filing_days(through: date):
     """Every weekday in the window, including the holidays that EDGAR is closed."""
-    start = through - timedelta(days=Rule().days - 1)
+    start = through - timedelta(days=BASELINE.days - 1)
     return [
         day
-        for i in range(Rule().days)
+        for i in range(BASELINE.days)
         if (day := start + timedelta(days=i)).weekday() < 5
     ]
 
@@ -58,7 +58,7 @@ def coverage(db, through: date):
         )
     expected = [d for d in records if not d["closed"]]
     return {
-        "start": (through - timedelta(days=Rule().days - 1)).isoformat(),
+        "start": (through - timedelta(days=BASELINE.days - 1)).isoformat(),
         "through": through.isoformat(),
         "complete": all(d["complete"] for d in expected),
         "days_matched": sum(d["complete"] for d in records),

@@ -11,6 +11,13 @@ from ledger.verify import reference, validate
 
 
 class VerificationTests(unittest.TestCase):
+    def test_reject_shared_price(self):
+        report = json.loads((ROOT / "study-2025.json").read_text(encoding="utf8"))
+        for row in report["baseline"][0]["rows"]:
+            row.update(traded=report["baseline"][0]["filing_date"], price="5")
+        with self.assertRaisesRegex(ValueError, "share one price"):
+            validate(report)
+
     def test_reference_detects_same_episodes_after_late_filings(self):
         random = Random(723)
         observations = []
@@ -25,6 +32,7 @@ class VerificationTests(unittest.TestCase):
                 "I:1",
                 trade,
                 Decimal(random.randrange(1, 90000)),
+                Decimal(random.randrange(1, 4)),
             )
             observations.append((reported, buy))
         expected = reference(observations)
@@ -42,7 +50,8 @@ class VerificationTests(unittest.TestCase):
     def test_future_disclosures_cannot_change_the_past(self):
         trade = date(2025, 5, 1)
         buys = [
-            Buy("1", str(i), str(i), "I:1", trade, Decimal(50000)) for i in range(3)
+            Buy("1", str(i), str(i), "I:1", trade, Decimal(50000), Decimal(i + 1))
+            for i in range(3)
         ]
         observations = [(trade, b) for b in buys]
         extra = replace(buys[0], accession="late", value=Decimal(1_000_000))

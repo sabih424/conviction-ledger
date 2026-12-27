@@ -9,7 +9,7 @@ from ledger.study import study
 def fixture(path, first, last):
     """Two artificial quarterly files let a single episode span the boundary."""
     submissions = [
-        "ACCESSION_NUMBER\tDOCUMENT_TYPE\tISSUERCIK\tISSUERNAME\tISSUERTRADINGSYMBOL\tFILING_DATE\tAFF10B5ONE"
+        "ACCESSION_NUMBER\tDOCUMENT_TYPE\tISSUERCIK\tISSUERNAME\tISSUERTRADINGSYMBOL\tFILING_DATE\tAFF10B5ONE\tDATE_OF_ORIG_SUB"
     ]
     owners = ["ACCESSION_NUMBER\tRPTOWNERCIK\tRPTOWNERNAME\tRPTOWNER_RELATIONSHIP"]
     rows = [
@@ -19,9 +19,12 @@ def fixture(path, first, last):
     for i in range(first, last + 1):
         filed = "31-MAR-2025" if i < 3 else "01-APR-2025"
         form = "4/A" if i == 6 else "4"
-        submissions.append(f"{i}\t{form}\t111\tTest Company\tXYZ\t{filed}\t0")
-        owners.append(f"{i}\t{i}\tTest {i}\tDirector,Officer")
-        rows.append(f"{i}\t1\tP\tCommon Stock\t{filed}\tA\tD\t10000\t4\tF1, F2")
+        original = "31-MAR-2025" if i == 6 else ""
+        submissions.append(
+            f"{i}\t{form}\t111\tTest Company\tXYZ\t{filed}\t0\t{original}"
+        )
+        owners.append(f"{i}\t{1 if i == 6 else i}\tTest {i}\tDirector,Officer")
+        rows.append(f"{i}\t1\tP\tCommon Stock\t{filed}\tA\tD\t10000\t{4 + i}\tF1, F2")
         notes.append(f"{i}\tF1\tUnrelated note")
         if i != 5:
             note = "directed share program" if i == 4 else "ordinary purchase"
@@ -51,7 +54,9 @@ class StudyTests(TestCase):
                 data["table_i_p_rows_by_first_decision"]["offering language"], 1
             )
             (event,) = data["baseline"]
-            self.assertEqual(event["reported_value"], "120000")
+            self.assertEqual(event["reported_value"], "180000")
             self.assertEqual(event["filing_date"], "2025-04-01")
+            # Filing 6 amends filing 1. It is flagged, and its rows are not used.
+            self.assertEqual(event["amended_by"], ["6"])
             with self.assertRaisesRegex(ValueError, "Duplicate submission"):
                 study([a, a])

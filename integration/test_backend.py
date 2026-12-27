@@ -135,13 +135,13 @@ class BackendTests(TestCase):
         with TestClient(app) as client:
             self.assertEqual(client.get("/health").status_code, 200)
             self.assertIn("Insider purchase clusters", client.get("/").text)
-            self.assertEqual(client.get("/api/clusters").json()["total"], 365)
+            self.assertEqual(client.get("/api/clusters").json()["total"], 307)
             self.assertEqual(client.get("/api/clusters?ticker=unh").json()["total"], 1)
             self.assertEqual(
                 client.get("/api/clusters?since=2026-01-01").json()["total"], 0
             )
             self.assertEqual(
-                len(client.get("/api/clusters?offset=360").json()["items"]), 5
+                len(client.get("/api/clusters?offset=302").json()["items"]), 5
             )
             self.assertEqual(client.get("/api/clusters?limit=101").status_code, 422)
             self.assertEqual(client.post("/api/clusters").status_code, 405)

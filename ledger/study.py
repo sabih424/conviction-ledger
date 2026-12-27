@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 from collections import Counter, defaultdict
+from dataclasses import replace
 from datetime import date
 from hashlib import file_digest
 from io import TextIOWrapper
@@ -13,11 +14,12 @@ from zipfile import ZipFile
 from .edgar import flag
 from .signals import (
     ELIGIBLE,
+    PREVIOUS_VERSION,
     RULE_VERSION,
+    RULES,
     Filing,
     Owner,
     Row,
-    Rule,
     classify,
     detect,
     number,
@@ -63,9 +65,22 @@ TRADE_NOTES = {
 }
 
 
-def read_quarter(archive, counts, seen):
+NOTE_SCREENS = (
+    "private purchase language",
+    "offering language",
+    "reinvestment or compensation language",
+)
+VERSION_3_SCREENS = (
+    "no listed ticker",
+    "private deal note",
+    "offering or conversion note",
+    "plan or director pay note",
+)
+
+
+def read_quarter(archive, counts, seen, amendments=None):
     # Only retain related tables for original Form 4s with Table I purchase codes.
-    submissions = {}
+    submissions, amended = {}, {}
     for accession, s in table(archive, "SUBMISSION"):
         if s["DOCUMENT_TYPE"] not in {"4", "4/A"}:
             continue
@@ -74,6 +89,7 @@ def read_quarter(archive, counts, seen):
         seen.add(accession)
         if s["DOCUMENT_TYPE"] == "4/A":
             counts["amendments_held_out"] += 1
+            amended[accession] = s
         else:
             counts["original_form_4"] += 1
             submissions[accession] = s
@@ -91,6 +107,10 @@ def read_quarter(archive, counts, seen):
             owners[a].append(
                 Owner(o["RPTOWNERCIK"], o["RPTOWNERNAME"], roles, eligible)
             )
+        elif a in amended and amendments is not None and amended[a]["DATE_OF_ORIG_SUB"]:
+            s = amended[a]
+            original = sec_date(s["DATE_OF_ORIG_SUB"]).isoformat()
+            amendments[s["ISSUERCIK"], o["RPTOWNERCIK"], original].add(a)
     notes = {}
     for a, n in table(archive, "FOOTNOTES"):
         if a in purchases:
@@ -145,10 +165,15 @@ def read_quarter(archive, counts, seen):
         )
 
 
-def study(paths):
+def study(paths, version=RULE_VERSION):
+    """Screen the archives. The previous version is kept only for comparison."""
+    rule = RULES[version]
     seen = set()
     counts, reasons = Counter(), Counter()
-    candidates, private, offerings, programs = [], [], [], []
+    candidates = []
+    # Rows removed by one screen each, to count what every screen changes.
+    removed = {reason: [] for reason in (*NOTE_SCREENS, *VERSION_3_SCREENS)}
+    amendments = defaultdict(set)
     evidence = {}
     sources = []
     for path in sorted(paths):
@@ -158,62 +183,65 @@ def study(paths):
             {"archive": path.name, "bytes": path.stat().st_size, "sha256": digest}
         )
         with ZipFile(path) as archive:
-            for f in read_quarter(archive, counts, seen):
+            for f in read_quarter(archive, counts, seen, amendments):
                 if len(f.owners) > 1:
                     counts["joint_filings_with_table_i_p"] += 1
                 if any(o.eligible for o in f.owners):
                     counts["filings_with_table_i_p_and_eligible_role"] += 1
                 for row in f.rows:
-                    reason = classify(f, row)
+                    reason = classify(f, row, version)
                     reasons[reason] += 1
                     if reason == ELIGIBLE:
                         buy = purchase(f, row)
                         candidates.append((f.filed, buy))
                         evidence[buy] = f
-                    elif row.ownership == "D" and not f.plan:
-                        if reason == "private purchase language":
-                            private.append((f.filed, purchase(f, row)))
-                        elif reason == "offering language":
-                            offerings.append((f.filed, purchase(f, row)))
-                        elif reason == "reinvestment or compensation language":
-                            programs.append((f.filed, purchase(f, row)))
+                    elif row.ownership == "D" and not f.plan and reason in removed:
+                        removed[reason].append((f.filed, purchase(f, row)))
 
     counts["candidate_filings"] = len({b.accession for _, b in candidates})
     counts["candidate_issuers"] = len({b.issuer for _, b in candidates})
-    baseline = list(detect(candidates))
+    baseline = list(detect(candidates, rule))
     variations = []
-    for rule in [
-        Rule(2),
-        Rule(),
-        Rule(4),
-        Rule(days=7),
-        Rule(days=30),
-        Rule(floor=50_000),
-        Rule(floor=250_000),
+    for change in [
+        {"buyers": 2},
+        {},
+        {"buyers": 4},
+        {"days": 7},
+        {"days": 30},
+        {"floor": 50_000},
+        {"floor": 250_000},
     ]:
-        signals = list(detect(candidates, rule))
+        varied = replace(rule, **change)
+        signals = list(detect(candidates, varied))
         variations.append(
             {
-                "buyers": rule.buyers,
-                "days": rule.days,
-                "floor": rule.floor,
+                "buyers": varied.buyers,
+                "days": varied.days,
+                "floor": varied.floor,
                 "episodes": len(signals),
                 "issuers": len({s.issuer for s in signals}),
             }
         )
+
+    def before(*screens):
+        """Episodes if these screens and the same-price check had not run."""
+        rows = candidates + [r for name in screens for r in removed[name]]
+        return len(list(detect(rows, RULES[PREVIOUS_VERSION])))
+
+    _, offering, program = NOTE_SCREENS
     return {
-        "rule_version": RULE_VERSION,
+        "rule_version": version,
         "sources": sources,
         "filings_and_coverage": dict(counts),
         "table_i_p_rows_by_first_decision": dict(reasons),
         "thresholds": variations,
-        "episodes_before_program_screen": len(list(detect(candidates + programs))),
-        "episodes_before_offering_screen": len(
-            list(detect(candidates + programs + offerings))
+        "episodes_before_note_screens": before(*removed),
+        "episodes_before_offering_screen": before(
+            offering, program, *VERSION_3_SCREENS
         ),
-        "episodes_before_note_screens": len(
-            list(detect(candidates + programs + offerings + private))
-        ),
+        "episodes_before_program_screen": before(program, *VERSION_3_SCREENS),
+        "episodes_under_version_2": before(*VERSION_3_SCREENS),
+        "episodes_before_same_price_screen": before(),
         "baseline_by_filing_month": dict(
             sorted(Counter(s.known_at.isoformat()[:7] for s in baseline).items())
         ),
@@ -225,6 +253,16 @@ def study(paths):
                 "filing_date": s.known_at.isoformat(),
                 "buyers": s.buyers,
                 "reported_value": str(s.total),
+                # Corrections by the same buyers. They are flagged, never applied.
+                "amended_by": sorted(
+                    {
+                        accession
+                        for b in s.members
+                        for accession in amendments.get(
+                            (b.issuer, b.owner, evidence[b].filed.isoformat()), ()
+                        )
+                    }
+                ),
                 "rows": [
                     {
                         "accession": b.accession,
@@ -233,6 +271,7 @@ def study(paths):
                         "owner_cik": b.owner,
                         "traded": b.traded.isoformat(),
                         "filed": evidence[b].filed.isoformat(),
+                        "price": str(b.price),
                         "value": str(b.value),
                     }
                     for b in s.members
