@@ -23,11 +23,12 @@ from ledger.api import app
 from ledger.demo import ROOT
 from ledger.discovery import FETCH_LOCK, atom_entries, daily_entries, discover, poll
 from ledger.edgar import EASTERN
+from ledger.holidays import previous_filing_day
 from ledger.monitor import (
     cycle,
     next_poll,
-    previous_weekday,
     set_state,
+    snapshot,
     verify_day,
     watch,
 )
@@ -267,6 +268,88 @@ class BackendTests(TestCase):
             self.assertEqual(item["accession"], FIRST)
             self.assertNotIn("raw", item)
 
+    def test_monitor_shows_live_clusters_only_from_disclosures_so_far(self):
+        import_study(self.db)
+        for sample in SAMPLES[:3]:
+            enqueue(self.db, "edgar", sample.stem, sample.read_bytes())
+        later = "0001062993-23-009999"
+        amended = (
+            SAMPLES[0]
+            .read_text()
+            .replace(FIRST, later)
+            .replace("<documentType>4<", "<documentType>4/A<")
+            .replace("20230314190546", "20230315110000")
+            .replace("FILED AS OF DATE:\t\t20230314", "FILED AS OF DATE:\t\t20230315")
+        )
+        with TestClient(app) as client:
+
+            def view(day):
+                return client.get(f"/api/monitor?day={day}").json()
+
+            drain(self.db)
+            (cluster,) = view("2023-03-14")["clusters"]
+            self.assertEqual((cluster["ticker"], cluster["buyers"]), ("SCHW", 3))
+            self.assertEqual(cluster["filing_date"], "2023-03-14")
+            self.assertFalse(cluster["review_required"])
+            self.assertEqual(
+                client.get(f"/api/clusters/{cluster['id']}").json()["source"], "edgar"
+            )
+            enqueue(self.db, "edgar", later, amended.encode())
+            drain(self.db)
+            self.assertTrue(view("2023-03-14")["clusters"][0]["review_required"])
+            # A day before the third disclosure must not show the cluster.
+            early = date(2023, 3, 13)
+            discover(
+                self.db,
+                daily_entries(
+                    DAILY.replace(b"20230314", b"20230313").replace(
+                        b"2023-03-14", b"2023-03-13"
+                    ),
+                    early,
+                ),
+                early.isoformat(),
+            )
+            self.assertEqual(view(early)["clusters"], [])
+        # The study and the guided examples never appear as live clusters.
+        self.db.execute(
+            "DELETE FROM episodes e USING revisions r WHERE r.id=e.revision AND r.source='edgar'"
+        )
+        self.assertEqual(snapshot(self.db)["clusters"], [])
+
+    def test_holidays_do_not_block_coverage(self):
+        through = date(2026, 12, 4)
+        thanksgiving = date(2026, 11, 26)
+
+        def index(day, accession):
+            discover(self.db, [("316709", accession)], day.isoformat())
+            raw = (
+                SAMPLES[0]
+                .read_text()
+                .replace(FIRST, accession)
+                .replace("20230314", day.strftime("%Y%m%d"))
+                .replace("2023-03-14", day.isoformat())
+            )
+            enqueue(self.db, "edgar", accession, raw.encode())
+
+        for i, day in enumerate(filing_days(through), 1):
+            if day != thanksgiving:
+                index(day, f"0001062993-26-{i:06}")
+        drain(self.db)
+        window = coverage(self.db, through)
+        self.assertTrue(window["complete"])
+        self.assertEqual((window["days_matched"], window["days_expected"]), (9, 9))
+        self.assertEqual(
+            [d["day"] for d in window["days"] if d["closed"]], ["2026-11-26"]
+        )
+        # The SEC having filings that day would prove the calendar wrong.
+        self.db.execute(
+            "INSERT INTO daily_members VALUES (%s,'0001062993-26-009999')",
+            (thanksgiving,),
+        )
+        window = coverage(self.db, through)
+        self.assertFalse(window["complete"])
+        self.assertEqual(window["days_expected"], 10)
+
     def test_verify_day_compares_accessions_not_only_counts(self):
         day = date(2023, 3, 14)
         for sample in SAMPLES[:2]:
@@ -352,7 +435,7 @@ class BackendTests(TestCase):
         self.assertEqual(
             next_poll(datetime(2026, 12, 18, 22, 10, tzinfo=EASTERN)), monday
         )
-        self.assertEqual(previous_weekday(monday.date()), date(2026, 12, 18))
+        self.assertEqual(previous_filing_day(monday.date()), date(2026, 12, 18))
         with patch("ledger.monitor.poll") as run:
             sunday = datetime(2026, 12, 20, 12, tzinfo=EASTERN)
             cycle(self.db, sunday, 10)
@@ -363,6 +446,14 @@ class BackendTests(TestCase):
             run.assert_not_called()
             cycle(self.db, monday, 10)
             run.assert_called_once_with(self.db, None, 10)
+            run.reset_mock()
+            christmas = datetime(2026, 12, 25, 12, tzinfo=EASTERN)
+            cycle(self.db, christmas, 10)
+            run.assert_called_once_with(self.db, date(2026, 12, 24), 10)
+        self.assertEqual(
+            next_poll(datetime(2026, 12, 24, 22, 10, tzinfo=EASTERN)),
+            datetime(2026, 12, 28, 6, tzinfo=EASTERN),
+        )
 
     def test_watch_stops_on_sec_throttling_and_processes_saved_documents(self):
         self.seed()

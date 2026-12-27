@@ -127,6 +127,18 @@
     #monitor .grid > :nth-child(3)::after {
       content: "";
     }
+    #monitor #liveClusters .grid {
+      grid-template-columns: 1.1fr 3fr 0.6fr 1.65fr 24px;
+    }
+    #liveClusters .tag {
+      margin-left: 8px;
+      font-size: 12px;
+      padding: 2px 8px;
+    }
+    #liveCoverage {
+      margin: 0 0 14px;
+      font-size: 14px;
+    }
     #meter {
       width: 100%;
       accent-color: var(--teal);
@@ -389,6 +401,12 @@
         padding: 12px;
         font-size: 14px;
       }
+      #monitor #liveClusters .grid {
+        grid-template-columns: 1fr 1fr 22px;
+      }
+      #monitor #liveClusters .grid > :nth-child(3)::after {
+        content: " buyers";
+      }
       .grid > :nth-child(2) {
         grid-column: 1/3;
         grid-row: 1;
@@ -512,8 +530,8 @@
         </div>
       </div>
       <p>
-        Original Form 4 filings and amendments. A qualifying purchase alone does
-        not establish an insider cluster.
+        Clusters found in the filings loaded from EDGAR, then every filing for
+        the selected day.
       </p>
       <p id="monitorStatus" role="status"></p>
       <div id="dayResults" hidden>
@@ -545,11 +563,24 @@
           <p id="windowRange"></p>
           <div id="windowDays"></div>
           <p>
-            Each day compares unique filings against the SEC index. Missing
-            weekday indexes, including possible holidays, stay unverified. Full
-            filing coverage does not rule out late trades or corrections.
+            Each day compares unique filings against the SEC index. EDGAR
+            holidays are skipped. Any other missing weekday index stays
+            unverified. Full filing coverage does not rule out late trades or
+            corrections.
           </p>
         </details>
+        <div class="row tools">
+          <h2 id="liveHeading" aria-live="polite"></h2>
+          <button id="moreClusters" hidden>Show all</button>
+        </div>
+        <p id="liveCoverage"></p>
+        <div class="panel" id="liveClusters" style="margin: 0">
+          <div class="grid label">
+            <span>Filing date</span><span>Issuer</span><span>Buyers</span
+            ><span>Reported value</span><span></span>
+          </div>
+          <div id="liveList"></div>
+        </div>
         <div class="row tools">
           <h2 id="matches" aria-live="polite"></h2>
           <div class="row">
@@ -772,14 +803,18 @@
       };
       $("bars").append(b);
     }
-    function item(s) {
+    function item(
+      s,
+      note = "Estimates from quarterly data. See the original filings for prices and context.",
+      tags = "",
+    ) {
       const detail = s.rows
         .map(
           (r) =>
             `<div class="row"><strong>${esc(r.owner)}</strong><span>Traded ${esc(r.traded)}</span><span>Filed ${esc(r.filed)}</span><span>${usd(r.value)}</span>${link(s.issuer_cik, r.accession)}</div>`,
         )
         .join("");
-      return `<details><summary class="grid"><span>${esc(s.filing_date)}</span><span><strong>${esc(s.ticker)}</strong>${esc(s.company)}</span><span>${s.buyers}</span><b>${usd(s.reported_value)}</b><span>+</span></summary><div class="detail"><small>CIK ${esc(s.issuer_cik)} · ${s.rows.length} qualifying purchase rows</small>${detail}<p>Estimates from quarterly data. See the original filings for prices and context.</p></div></details>`;
+      return `<details><summary class="grid"><span>${esc(s.filing_date)}</span><span><strong>${esc(s.ticker)}</strong>${esc(s.company)}${tags}</span><span>${s.buyers}</span><b>${usd(s.reported_value)}</b><span>+</span></summary><div class="detail"><small>CIK ${esc(s.issuer_cik)} · ${s.rows.length} qualifying purchase rows</small>${detail}<p>${esc(note)}</p></div></details>`;
     }
     function refresh(p = 0) {
       page = p;
@@ -808,7 +843,7 @@
       $("heading").textContent =
         `${rows.length} candidate${rows.length === 1 ? "" : "s"}`;
       $("list").innerHTML =
-        batch.map(item).join("") ||
+        batch.map((s) => item(s)).join("") ||
         '<p class="box">No matches. Try a different issuer or reset the filters.</p>';
       $("range").textContent = rows.length
         ? `${start + 1}–${start + batch.length} of ${rows.length}`
@@ -1032,25 +1067,52 @@
       $("windowPanel").hidden = !w;
       if (!w) return;
       $("windowSummary").textContent =
-        `14-day filing coverage · ${w.days_matched} of ${w.days_expected} weekdays verified`;
+        `14-day filing coverage · ${w.days_matched} of ${w.days_expected} filing days verified`;
       $("windowRange").textContent =
         `${w.start} to ${w.through} · ${fmt(w.matched)} of ${fmt(w.indexed)} known index entries matched.`;
       $("windowDays").innerHTML = w.days
         .map((d) => {
-          const status = !d.indexed
-            ? "No index"
-            : `${fmt(d.matched)} / ${fmt(d.indexed)}`;
+          const status = d.closed
+            ? "EDGAR closed"
+            : !d.indexed
+              ? "No index"
+              : `${fmt(d.matched)} / ${fmt(d.indexed)}`;
           const problem = d.extra
             ? `${d.extra} extra`
             : d.failed
               ? `${d.failed} failed`
               : "";
           return `<div><b>${esc(d.day.slice(5))}</b>
-          <progress max="${d.indexed || 1}" value="${d.matched}" aria-label="${esc(d.day)}"></progress>
+          ${d.closed ? "" : `<progress max="${d.indexed || 1}" value="${d.matched}" aria-label="${esc(d.day)}"></progress>`}
           <small>${status}${problem ? ` · ${problem}` : ""}</small></div>`;
         })
         .join("");
     }
+    function showClusters(all = false) {
+      const { clusters, day, window: w } = dayData;
+      $("liveHeading").textContent =
+        `${fmt(clusters.length)} live cluster${clusters.length === 1 ? "" : "s"} through ${day}`;
+      $("liveCoverage").textContent = w.complete
+        ? "Every filing in the 14 days to this date is loaded."
+        : `Only ${w.days_matched} of ${w.days_expected} filing days are complete in the 14 days to this date, so clusters may be missing.`;
+      $("liveList").innerHTML =
+        clusters
+          .slice(0, all ? undefined : 12)
+          .map((s) =>
+            item(
+              s,
+              `Qualified ${eastern(s.accepted_at)} ET. See the original filings for prices and context.`,
+              (s.filing_date === day ? '<b class="tag">New</b>' : "") +
+                (s.review_required
+                  ? '<b class="tag">Amended, needs review</b>'
+                  : ""),
+            ),
+          )
+          .join("") ||
+        '<p class="box">No clusters in the filings loaded so far.</p>';
+      $("moreClusters").hidden = all || clusters.length <= 12;
+    }
+    $("moreClusters").onclick = () => showClusters(true);
     async function loadDay(day = "") {
       const ticket = ++requestNumber;
       $("monitorStatus").textContent = "Loading filing evidence…";
@@ -1094,6 +1156,7 @@
         }
         const { indexed, matched, failed } = view.coverage;
         showWindow(view.window);
+        showClusters();
         const selected = view.window?.days.find((d) => d.day === view.day);
         $("fileCount").textContent = fmt(view.items.length);
         $("buyCount").textContent = fmt(

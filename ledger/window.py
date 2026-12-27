@@ -6,12 +6,13 @@ import httpx
 
 from .discovery import discover_day, download, sec_client
 from .edgar import EASTERN
+from .holidays import closed
 from .signals import Rule
 from .store import drain
 
 
 def filing_days(through: date):
-    # Fail closed on a missing weekday index, including possible SEC holidays.
+    """Every weekday in the window, including the holidays that EDGAR is closed."""
     start = through - timedelta(days=Rule().days - 1)
     return [
         day
@@ -50,13 +51,18 @@ def coverage(db, through: date):
         complete = (
             row["indexed"] > 0 and row["matched"] == row["indexed"] and not row["extra"]
         )
-        records.append({**row, "day": day.isoformat(), "complete": complete})
+        # Any record for a holiday means the calendar is wrong, so check that day.
+        holiday = closed(day) and not row["indexed"] and not row["extra"]
+        records.append(
+            {**row, "day": day.isoformat(), "complete": complete, "closed": holiday}
+        )
+    expected = [d for d in records if not d["closed"]]
     return {
         "start": (through - timedelta(days=Rule().days - 1)).isoformat(),
         "through": through.isoformat(),
-        "complete": all(d["complete"] for d in records),
+        "complete": all(d["complete"] for d in expected),
         "days_matched": sum(d["complete"] for d in records),
-        "days_expected": len(records),
+        "days_expected": len(expected),
         "indexed": sum(d["indexed"] for d in records),
         "matched": sum(d["matched"] for d in records),
         "days": records,
@@ -69,7 +75,7 @@ def backfill(db, through: date):
         raise ValueError("Backfill requires a past filing day")
     drain(db)
     for record in coverage(db, through)["days"]:
-        if record["indexed"]:
+        if record["indexed"] or record["closed"]:
             continue
         day = date.fromisoformat(record["day"])
         try:

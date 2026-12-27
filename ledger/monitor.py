@@ -9,19 +9,13 @@ import psycopg
 
 from .discovery import BLOCKED, Busy, daily_entries, poll, user_agent
 from .edgar import EASTERN
-from .signals import ELIGIBLE
+from .holidays import accepts_filings, previous_filing_day
+from .signals import ELIGIBLE, RULE_VERSION
 from .store import drain
 from .window import coverage
 
 WATCH_LOCK = -774194
 INTERVAL = timedelta(minutes=10)
-
-
-def previous_weekday(day):
-    day -= timedelta(days=1)
-    while day.weekday() > 4:
-        day -= timedelta(days=1)
-    return day
 
 
 def next_poll(now):
@@ -31,9 +25,9 @@ def next_poll(now):
         target = (target + timedelta(days=1)).replace(
             hour=6, minute=0, second=0, microsecond=0
         )
-    if target.hour < 6 or target.weekday() >= 5:
+    if target.hour < 6 or not accepts_filings(target.date()):
         target = target.replace(hour=6, minute=0, second=0, microsecond=0)
-        while target.weekday() >= 5:
+        while not accepts_filings(target.date()):
             target += timedelta(days=1)
     return target
 
@@ -48,11 +42,12 @@ def set_state(db, status, scheduled=None):
 
 
 def cycle(db, now, limit):
-    """Reconcile the previous weekday once an index exists, not on every pass."""
+    """Reconcile the previous filing day once an index exists, not on every pass."""
     try:
-        if now.weekday() < 5 and 6 <= now.hour and (now.hour, now.minute) <= (22, 15):
+        opened = 6 <= now.hour and (now.hour, now.minute) <= (22, 15)
+        if opened and accepts_filings(now.date()):
             poll(db, None, limit)
-        day = previous_weekday(now.date())
+        day = previous_filing_day(now.date())
         if not db.execute(
             "SELECT 1 FROM daily_members WHERE filing_day=%s LIMIT 1", (day,)
         ).fetchone():
@@ -61,7 +56,7 @@ def cycle(db, now, limit):
             except httpx.HTTPStatusError as exc:
                 if exc.response.status_code != 404:
                     raise
-                # EDGAR holidays and indexes that have not yet been published.
+                # Not published yet, or a closure that the holiday calendar lacks.
                 return "Index unavailable"
         return "Scheduled"
     finally:
@@ -149,6 +144,20 @@ def verify_day(db, day, raw):
     return {"day": day.isoformat(), "matched": len(loaded)}
 
 
+def live_clusters(db, through):
+    """Current EDGAR clusters disclosed by the end of a day, newest first."""
+    return [
+        {**r["payload"], "id": r["id"], "review_required": r["review_required"]}
+        for r in db.execute(
+            """SELECT e.id,e.payload,r.review_required
+               FROM episodes e JOIN current_revisions r ON r.id=e.revision
+               WHERE r.source='edgar' AND r.rule_version=%s AND e.filed<=%s
+               ORDER BY e.accepted_at DESC,e.id DESC""",
+            (RULE_VERSION, through),
+        )
+    ]
+
+
 def snapshot(db, day: date | None = None):
     """Summarize exactly one day of SEC evidence, excluding examples and study data."""
     dates = db.execute(
@@ -217,5 +226,6 @@ def snapshot(db, day: date | None = None):
             key: today.get(key, 0) for key in ("indexed", "matched", "failed")
         },
         "window": window,
+        "clusters": live_clusters(db, selected) if selected else [],
         "items": items,
     }
