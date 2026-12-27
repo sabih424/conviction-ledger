@@ -1,10 +1,10 @@
-# CAVE 407
+# Conviction Ledger
 
 Explore candidate insider purchase clusters and replay the evidence that made them
 qualify. Use the offline study or run the [PostgreSQL worker and API](#run-the-backend).
 This is not a returns backtest or a claim that purchases are independent or predictive.
 
-The product name is **CAVE 407**. Set `LEDGER_DISPLAY_NAME` before starting the API or
+Set `LEDGER_DISPLAY_NAME` before starting the API or
 building an HTML preview only if you need a temporary alternate label. The setting never
 changes the SEC client identity, database keys, evidence or rule version. See
 [Release checklist](RELEASE.md) for the local build and public launch criteria.

@@ -46,7 +46,7 @@ fix the parser, then reprocess the saved bytes with `reparse ACCESSION`.
 3. **Opt-in delivery.** Use a separate provider and sender identity, never the
    SEC contact. Test confirmation, unsubscribe, duplicate suppression, retries,
    and corrections against a local mail sink before any real delivery.
-4. **Hosting.** The name is CAVE 407. Approve the host and any cost before deployment. Verify
+4. **Hosting.** The name is Conviction Ledger. Approve the host and any cost before deployment. Verify
    least-privilege roles, secret isolation, backup restoration, worker restart,
    health checks, stale-data warnings and a rollback. Record the public URL
    and test the complete first-visit flow on desktop and phone.

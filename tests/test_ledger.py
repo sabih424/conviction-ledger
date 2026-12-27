@@ -229,10 +229,10 @@ class SignalTests(unittest.TestCase):
 class ArchiveTests(unittest.TestCase):
     def test_preview_name_is_escaped_and_does_not_modify_study(self):
         with patch.dict(os.environ, {"LEDGER_DISPLAY_NAME": "Third <Filer> & Co"}):
-            html = render({"source": "CAVE 407"})
+            html = render({"source": "Conviction Ledger"})
         self.assertEqual(html.count("Third &lt;Filer&gt; &amp; Co"), 2)
         self.assertNotIn("__BRAND__", html)
-        self.assertIn('"source":"CAVE 407"', html)
+        self.assertIn('"source":"Conviction Ledger"', html)
 
     def test_all_published_episodes_reconcile(self):
         data = json.loads((ROOT / "study-2025.json").read_text(encoding="utf-8"))
